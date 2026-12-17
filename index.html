@@ -1644,27 +1644,6 @@
         endTurnBtn.disabled = isRolling || !hasRolledThisTurn || !isMyTurn;
       }
 
-      renderRolePanel();
-      updateControls();
-    }
-
-    function updateControls() {
-      const active = players[currentPlayerIndex];
-      const isMyTurn = currentRole === 'admin' || (currentRole === 'player' && active && active.id === activeViewerPlayerId);
-      const rollBtn = document.getElementById('rollBtn');
-      const moveManualBtn = document.getElementById('moveManualBtn');
-      const virtualBox = document.getElementById('virtualDiceBox');
-      const manualBox = document.getElementById('manualDiceBox');
-
-      virtualBox.classList.toggle('hidden', manualDiceMode);
-      rollBtn.classList.toggle('hidden', manualDiceMode);
-      manualBox.classList.toggle('hidden', !manualDiceMode);
-      moveManualBtn.classList.toggle('hidden', !manualDiceMode);
-
-      rollBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
-      moveManualBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
-      document.getElementById('endTurnBtn').disabled = isRolling || !hasRolledThisTurn || !isMyTurn;
-
       const roomBadge = document.getElementById('roomBadge');
       if (roomCode) {
         roomBadge.classList.remove('hidden');
@@ -1854,7 +1833,6 @@
           addLog(`🏁 <b>${player.name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!`);
         }
         renderBoard(player.id);
-        saveRoomState();
         await new Promise(r => setTimeout(r, 170));
       }
 
@@ -1919,6 +1897,7 @@
             owner.money += rent;
           }
           addLog(`💸 <b>${player.name}</b> pagou <b>${formatMoney(rent)}</b> de aluguel em <b>${space.name}</b> para <b>${owner ? owner.name : ''}</b>.`);
+          saveRoomState();
           renderPlayers();
           showActionModal(
             `💸 Aluguel em ${space.name}`,
@@ -1933,6 +1912,7 @@
       } else if (space.type === 'tax') {
         if (digitalMoney) player.money -= space.amount;
         addLog(`🏛️ <b>${player.name}</b> pagou <b>${formatMoney(space.amount)}</b> de ${space.name}.`);
+        saveRoomState();
         renderPlayers();
         showActionModal(
           `${space.icon} ${space.name}`,
@@ -1943,6 +1923,7 @@
         player.pos = 8;
         player.inJail = true;
         addLog(`🚨 <b>${player.name}</b> foi direto para a Cadeia!`);
+        saveRoomState();
         renderBoard(player.id);
         renderPlayers();
         showActionModal('🚨 Cadeia!', `<b>${player.name}</b> foi para a Cadeia.`, `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`);
@@ -2376,15 +2357,25 @@
       }
 
       // 1) Try loading from cloud first (real-time across phones/internet)
+      let cloudErrMsg = '';
       if (rc && cloudReady && window.__arneirozCloud) {
         try {
           const remote = await window.__arneirozCloud.fetchRoom(rc);
           if (remote && remote.players && remote.players.length) {
             applyLoadedState(remote);
+          } else {
+            cloudErrMsg = `Sala ${rc} não encontrada na nuvem. Peça para o Admin/TV conferir se a sala está criada.`;
           }
         } catch (e) {
           console.warn('Erro ao buscar sala na nuvem:', e);
+          if (e && e.code === 'permission-denied') {
+            cloudErrMsg = 'Permissão negada no Firebase Firestore. Confira as Regras do banco.';
+          } else {
+            cloudErrMsg = 'Não foi possível conectar à sala online agora.';
+          }
         }
+      } else if (rc && !cloudReady) {
+        cloudErrMsg = 'Aguardando conexão online com o Firebase...';
       }
 
       // 2) Fallback to localStorage (same browser/device)
@@ -2398,7 +2389,7 @@
 
       const found = players.find(p => (p.accessCode || '').toUpperCase() === ac);
       if (!found) {
-        err.textContent = 'Código pessoal não encontrado nesta sala. Confira o código da sala e o seu código no Painel Admin/TV.';
+        err.textContent = cloudErrMsg || 'Código pessoal não encontrado nesta sala. Confira o código da sala e o seu código no Painel Admin/TV.';
         err.classList.remove('hidden');
         return;
       }
@@ -2573,6 +2564,14 @@
 
         cloudReady = true;
         updateSyncBadge('🟢 Online em Tempo Real • Pronto para TV + Celulares', true);
+
+        // If Admin already created a room before cloud finished connecting, sync it now
+        if (roomCode && players.length) {
+          if (currentRole === 'admin') {
+            saveRoomState();
+          }
+          subscribeToCloudRoom(roomCode);
+        }
       } catch (err) {
         console.error('Cloud sync init error:', err);
         if (err && err.code === 'auth/configuration-not-found') {
