@@ -1092,7 +1092,7 @@
           Crie uma sala na TV como Administrador ou entre com seu código secreto de jogador.
         </p>
         <div id="syncStatusPill" class="pill-tag" style="display: inline-block; margin-top: 8px;">
-          💾 Modo Local • Pronto para jogar offline ou online
+          ⏳ Conectando sincronização online em tempo real...
         </div>
       </div>
 
@@ -1329,11 +1329,42 @@
     let logs = [];
     let lastDie1 = 3;
     let lastDie2 = 5;
+    let cloudUnsubscribe = null;
+    let cloudReady = false;
+    let isApplyingRemote = false;
     const STORAGE_KEY = 'arneiroz_monopoly_room_v1';
 
     /* =====================================================================
-       PERSISTENCE (localStorage sync across tabs on same device/browser)
+       PERSISTENCE (Real-time Cloud Sync + localStorage fallback)
        ===================================================================== */
+    function updateSyncBadge(text, ok = false) {
+      const pill = document.getElementById('syncStatusPill');
+      if (!pill) return;
+      pill.textContent = text;
+      pill.style.background = ok ? 'var(--sage-strong)' : 'var(--bg-cream-2)';
+      pill.style.color = ok ? 'var(--sage-deep)' : 'var(--ink-muted)';
+    }
+
+    function subscribeToCloudRoom(code) {
+      if (!cloudReady || !window.__arneirozCloud || !code) return;
+      const cleanCode = code.trim().toUpperCase();
+      if (cloudUnsubscribe) {
+        try { cloudUnsubscribe(); } catch (_) {}
+        cloudUnsubscribe = null;
+      }
+      cloudUnsubscribe = window.__arneirozCloud.subscribeRoom(cleanCode, (remoteData) => {
+        if (!remoteData) return;
+        isApplyingRemote = true;
+        applyLoadedState(remoteData);
+        renderDie('die1', lastDie1);
+        renderDie('die2', lastDie2);
+        renderBoard();
+        renderPlayers();
+        renderLogs();
+        isApplyingRemote = false;
+      });
+    }
+
     function saveRoomState() {
       try {
         if (!roomCode || !players.length) return;
@@ -1347,10 +1378,14 @@
           manualDiceMode,
           lastDie1,
           lastDie2,
-          logs
+          logs,
+          updatedAt: Date.now()
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         localStorage.setItem(STORAGE_KEY + '_' + roomCode.toUpperCase(), JSON.stringify(payload));
+        if (!isApplyingRemote && cloudReady && window.__arneirozCloud) {
+          window.__arneirozCloud.saveRoom(roomCode.toUpperCase(), payload);
+        }
       } catch (e) {
         // Ignore storage errors (private mode / quota)
       }
@@ -2307,6 +2342,7 @@
       currentRole = 'admin';
       activeViewerPlayerId = null;
       saveRoomState();
+      subscribeToCloudRoom(roomCode);
       closeModal('accessModal');
       openSetupModal();
     }
@@ -2316,11 +2352,12 @@
       currentRole = 'admin';
       activeViewerPlayerId = null;
       saveSetupAndStart();
+      subscribeToCloudRoom(roomCode);
       closeModal('accessModal');
       openProfileSwitcherModal();
     }
 
-    function joinAsPlayer() {
+    async function joinAsPlayer() {
       let rc = (document.getElementById('joinRoomInput').value || '').trim().toUpperCase();
       const ac = (document.getElementById('joinAccessInput').value || '').trim().toUpperCase();
       const newName = (document.getElementById('joinNameInput').value || '').trim();
@@ -2338,9 +2375,21 @@
         rc = 'ARN-' + rc.slice(3);
       }
 
-      // Try loading latest saved room from localStorage (supports another tab on same browser)
+      // 1) Try loading from cloud first (real-time across phones/internet)
+      if (rc && cloudReady && window.__arneirozCloud) {
+        try {
+          const remote = await window.__arneirozCloud.fetchRoom(rc);
+          if (remote && remote.players && remote.players.length) {
+            applyLoadedState(remote);
+          }
+        } catch (e) {
+          console.warn('Erro ao buscar sala na nuvem:', e);
+        }
+      }
+
+      // 2) Fallback to localStorage (same browser/device)
       const saved = loadRoomState(rc);
-      if (saved && saved.players && saved.players.length) {
+      if ((!players.length || (rc && roomCode.toUpperCase() !== rc)) && saved && saved.players && saved.players.length) {
         const matchesRoom = !rc || (saved.roomCode || '').toUpperCase() === rc;
         if (matchesRoom) {
           applyLoadedState(saved);
@@ -2349,7 +2398,7 @@
 
       const found = players.find(p => (p.accessCode || '').toUpperCase() === ac);
       if (!found) {
-        err.textContent = 'Código pessoal não encontrado nesta sala. Confira o código no Painel Admin/TV ou se está no mesmo navegador.';
+        err.textContent = 'Código pessoal não encontrado nesta sala. Confira o código da sala e o seu código no Painel Admin/TV.';
         err.classList.remove('hidden');
         return;
       }
@@ -2363,6 +2412,7 @@
       if (newName) found.name = newName;
       currentRole = 'player';
       activeViewerPlayerId = found.id;
+      subscribeToCloudRoom(roomCode);
       saveRoomState();
       closeModal('accessModal');
       renderBoard();
@@ -2450,6 +2500,90 @@
         } catch (_) {}
       }
     });
+  </script>
+
+  <!-- REAL-TIME CLOUD SYNC MODULE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'arneiroz-monopoly';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAK8yf8cOTzw11GdHreZu6v-CDoPpv26Ak",
+      authDomain: "banco-imobiliario-arneiroz.firebaseapp.com",
+      projectId: "banco-imobiliario-arneiroz",
+      storageBucket: "banco-imobiliario-arneiroz.firebasestorage.app",
+      messagingSenderId: "568160734346",
+      appId: "1:568160734346:web:19b1638fcb168a512af173",
+      measurementId: "G-WQEKV0189N"
+    };
+
+    async function initCloudSync() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Rule 3: Auth BEFORE any Firestore query
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } catch (tokenErr) {
+            console.warn('Custom token failed, falling back to anonymous auth:', tokenErr);
+            await signInAnonymously(auth);
+          }
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) {
+          updateSyncBadge('💾 Modo Local • Falha na autenticação online', false);
+          return;
+        }
+
+        // Rule 1: Strict public path /artifacts/{appId}/public/data/rooms/{roomCode}
+        const roomRef = (code) => doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+
+        window.__arneirozCloud = {
+          async fetchRoom(code) {
+            if (!auth.currentUser) return null;
+            const snap = await getDoc(roomRef(code));
+            return snap.exists() ? snap.data() : null;
+          },
+          async saveRoom(code, payload) {
+            if (!auth.currentUser) return;
+            await setDoc(roomRef(code), payload);
+          },
+          subscribeRoom(code, onUpdate) {
+            if (!auth.currentUser) return null;
+            return onSnapshot(
+              roomRef(code),
+              (snap) => {
+                if (snap.exists()) onUpdate(snap.data());
+              },
+              (err) => {
+                console.error('Erro na sincronização em tempo real:', err);
+              }
+            );
+          }
+        };
+
+        cloudReady = true;
+        updateSyncBadge('🟢 Online em Tempo Real • Pronto para TV + Celulares', true);
+      } catch (err) {
+        console.error('Cloud sync init error:', err);
+        if (err && err.code === 'auth/configuration-not-found') {
+          updateSyncBadge('⚠️ Ative Authentication → Anônimo no Firebase Console (usando Modo Local)', false);
+        } else {
+          updateSyncBadge('💾 Modo Local • Usando sincronização local', false);
+        }
+      }
+    }
+
+    initCloudSync();
   </script>
 </body>
 </html>
