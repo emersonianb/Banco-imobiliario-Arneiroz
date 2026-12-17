@@ -1472,8 +1472,13 @@
     function applyLoadedState(data) {
       if (!data) return false;
       roomCode = data.roomCode || roomCode;
-      players = Array.isArray(data.players) ? data.players : players;
-      ownership = data.ownership || {};
+      players = Array.isArray(data.players) ? data.players.map(p => ({
+        ...p,
+        id: Number(p.id),
+        money: Number(p.money),
+        pos: Number(p.pos) || 0
+      })) : players;
+      ownership = normalizeOwnership(data.ownership || {});
       currentPlayerIndex = Number(data.currentPlayerIndex) || 0;
       hasRolledThisTurn = Boolean(data.hasRolledThisTurn);
       if (typeof data.digitalMoney === 'boolean') digitalMoney = data.digitalMoney;
@@ -1482,6 +1487,23 @@
       if (typeof data.lastDie2 === 'number') lastDie2 = data.lastDie2;
       logs = Array.isArray(data.logs) ? data.logs : logs;
       return true;
+    }
+
+    function normalizeOwnership(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== 'object') return clean;
+      Object.keys(raw).forEach(k => {
+        const numKey = Number(k);
+        const val = raw[k];
+        if (!isNaN(numKey) && val && typeof val === 'object') {
+          clean[numKey] = {
+            ...val,
+            ownerId: Number(val.ownerId),
+            level: Number(val.level) || 0
+          };
+        }
+      });
+      return clean;
     }
 
     /* =====================================================================
@@ -1586,7 +1608,7 @@
         tile.onclick = () => onTileClick(space);
 
         const own = ownership[space.id];
-        const owner = own ? players.find(p => p.id === own.ownerId) : null;
+        const owner = own ? players.find(p => Number(p.id) === Number(own.ownerId)) : null;
         const levelObj = own ? BUILDING_LEVELS[own.level || 0] : null;
 
         let inner = '';
@@ -1947,13 +1969,13 @@
             </div>
           `;
           document.getElementById('actionModal').classList.remove('hidden');
-        } else if (own.ownerId !== player.id) {
-          const owner = players.find(p => p.id === own.ownerId);
+        } else if (Number(own.ownerId) !== Number(player.id)) {
+          const owner = players.find(p => Number(p.id) === Number(own.ownerId));
           const lvl = BUILDING_LEVELS[own.level || 0];
-          const rent = space.rent * lvl.mult;
+          const rent = Number(space.rent) * Number(lvl.mult);
           if (digitalMoney && owner) {
-            player.money -= rent;
-            owner.money += rent;
+            player.money = Number(player.money) - rent;
+            owner.money = Number(owner.money) + rent;
           }
           addLog(`💸 <b>${player.name}</b> pagou <b>${formatMoney(rent)}</b> de aluguel em <b>${space.name}</b> para <b>${owner ? owner.name : ''}</b>.`);
           saveRoomState();
@@ -2144,8 +2166,8 @@
       const s = BOARD_SPACES.find(sp => sp.id === spaceId);
       if (!s || s.type !== 'prop') return;
       const own = ownership[s.id];
-      const owner = own ? players.find(p => p.id === own.ownerId) : null;
-      const canManage = owner && (currentRole === 'admin' || owner.id === activeViewerPlayerId);
+      const owner = own ? players.find(p => Number(p.id) === Number(own.ownerId)) : null;
+      const canManage = owner && (currentRole === 'admin' || Number(owner.id) === Number(activeViewerPlayerId));
       const groupInfo = owner ? getGroupProgress(owner.id, s.group) : null;
 
       document.getElementById('deedModalContent').innerHTML = `
@@ -2269,8 +2291,8 @@
             <label style="font-size: 0.78rem; font-weight: 800;">Transferir bairro (opcional):</label>
             <select id="tradeProp" class="field-select" style="margin-top: 4px;">
               <option value="">Nenhum</option>
-              ${BOARD_SPACES.filter(s => s.type === 'prop' && ownership[String(s.id)]).map(s => {
-                const own = ownership[String(s.id)];
+              ${BOARD_SPACES.filter(s => s.type === 'prop' && (ownership[s.id] || ownership[String(s.id)])).map(s => {
+                const own = ownership[s.id] || ownership[String(s.id)];
                 const owner = players.find(p => Number(p.id) === Number(own.ownerId));
                 return `<option value="${s.id}">${s.name} (de ${owner ? owner.name : ''})</option>`;
               }).join('')}
@@ -2299,16 +2321,17 @@
       if (!from || !to) return;
 
       if (amount > 0 && digitalMoney) {
-        from.money -= amount;
-        to.money += amount;
+        from.money = Number(from.money) - amount;
+        to.money = Number(to.money) + amount;
       }
       let extra = '';
       if (propId !== '') {
         const numPropId = Number(propId);
         const s = BOARD_SPACES.find(sp => sp.id === numPropId);
         if (s) {
-          const existing = ownership[numPropId] || ownership[String(numPropId)] || { ownerId: to.id, level: 0 };
-          ownership[numPropId] = { ...existing, ownerId: Number(to.id) };
+          const existing = ownership[numPropId] || ownership[String(numPropId)] || { ownerId: Number(to.id), level: 0 };
+          delete ownership[String(numPropId)];
+          ownership[numPropId] = { ...existing, ownerId: Number(to.id), level: Number(existing.level) || 0 };
           extra = ` e transferiu <b>${s.name}</b>`;
         }
       }
