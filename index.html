@@ -2330,8 +2330,8 @@
         const s = BOARD_SPACES.find(sp => sp.id === numPropId);
         if (s) {
           const existing = ownership[numPropId] || ownership[String(numPropId)] || { ownerId: Number(to.id), level: 0 };
-          delete ownership[String(numPropId)];
-          ownership[numPropId] = { ...existing, ownerId: Number(to.id), level: Number(existing.level) || 0 };
+          ownership = normalizeOwnership(ownership);
+          ownership[numPropId] = { ownerId: Number(to.id), level: Number(existing.level) || 0 };
           extra = ` e transferiu <b>${s.name}</b>`;
         }
       }
@@ -2527,10 +2527,10 @@
               <div class="avatar-circle" style="background:${p.color}; width: 32px; height: 32px;">${getInitials(p.name)}</div>
               <div>
                 <div class="font-display" style="font-weight: 700;">${p.name}</div>
-                <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Código: <b>${p.accessCode}</b></div>
+                <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Código: ${p.accessCode}</div>
               </div>
             </div>
-            ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac); color: var(--lilac-deep);">Ativo</span>' : ''}
+            ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac);">Ativo</span>' : ''}
           </button>
         `).join('')}
       `;
@@ -2543,6 +2543,7 @@
       closeModal('profileSwitcherModal');
       renderBoard();
       renderPlayers();
+      showToast(role === 'admin' ? '👑 Visão Admin / TV' : '🎮 Visão do Jogador');
     }
 
     /* INIT */
