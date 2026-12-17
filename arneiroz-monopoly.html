@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banco Imobiliário de Arneiroz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       COZY STORYBOOK TABLETOP PASTEL THEME — 100% EMBEDDED CSS
+       Palette: Warm cream, soft sage, buttercream, terracotta, coral,
+                sky blue, soft lilac — ZERO dark blue.
+       ===================================================================== */
+    :root {
+      --bg-cream: #FBF6EC;
+      --bg-cream-2: #F4EBDA;
+      --surface: #FFFCF6;
+      --surface-alt: #F8F3E8;
+      --sage: #D8E8D6;
+      --sage-strong: #BCE0C5;
+      --sage-deep: #2E4634;
+      --butter: #F6D87B;
+      --butter-soft: #FFF8DC;
+      --butter-deep: #6B501B;
+      --coral: #F7B8BF;
+      --coral-deep: #7A323A;
+      --terracotta: #F5CBA0;
+      --sky: #B8DCF0;
+      --lilac: #C9B6F2;
+      --lilac-soft: #F2ECFA;
+      --lilac-deep: #412E68;
+      --ink: #463A32;
+      --ink-muted: #7B6B5F;
+      --border: #E6DCCB;
+      --border-strong: #D4C6B0;
+      --shadow-card: 0 8px 24px rgba(102, 82, 62, 0.10), 0 2px 6px rgba(102, 82, 62, 0.06);
+      --shadow-sm: 0 4px 12px rgba(102, 82, 62, 0.08);
+      --shadow-btn: 0 3px 0 rgba(70, 58, 50, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 10%, #FFF9EB 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, #E8F2E6 0%, transparent 45%),
+        var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+    }
+
+    p { margin: 0; }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    /* App Container */
+    .app-shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+    }
+
+    /* Cozy Surfaces & Buttons */
+    .cozy-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .cozy-card-sm {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cozy-btn {
+      border: 1.5px solid rgba(70, 58, 50, 0.14);
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+
+    .cozy-btn:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    .cozy-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(70, 58, 50, 0.14);
+    }
+
+    .cozy-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+
+    .btn-sage { background: var(--sage-strong); color: var(--sage-deep); }
+    .btn-butter { background: var(--butter); color: var(--ink); }
+    .btn-lilac { background: var(--lilac); color: var(--lilac-deep); }
+    .btn-coral { background: var(--coral); color: var(--coral-deep); }
+    .btn-sky { background: var(--sky); color: var(--ink); }
+    .btn-terra { background: var(--terracotta); color: var(--ink); }
+    .btn-cream { background: var(--surface-alt); color: var(--ink); }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FCE49C, #F6D87B);
+      border: 1.5px solid #EAD17C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .room-badge {
+      background: var(--butter-soft);
+      border: 1.5px solid #EBD794;
+      color: var(--butter-deep);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Main Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 1080px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      }
+    }
+
+    /* 32-Space Board Container (9x9 CSS Grid) */
+    .board-wrap {
+      padding: 10px;
+      background: #EFE4CF;
+      border: 2px solid #DDD0B6;
+      border-radius: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      grid-template-rows: repeat(9, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 780px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .board-wrap { padding: 6px; border-radius: 18px; }
+      .board-grid { gap: 2px; }
+    }
+
+    /* Individual Tile */
+    .tile {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 2px 4px rgba(102, 82, 62, 0.06);
+    }
+
+    .tile:hover {
+      transform: scale(1.04);
+      z-index: 10;
+      box-shadow: 0 6px 14px rgba(102, 82, 62, 0.16);
+    }
+
+    .tile-band {
+      width: calc(100% + 6px);
+      height: 11px;
+      margin: -3px -3px 2px -3px;
+      border-bottom: 1px solid rgba(70, 58, 50, 0.12);
+      flex-shrink: 0;
+    }
+
+    .tile-name {
+      font-family: var(--font-display);
+      font-size: clamp(0.45rem, 0.72vw, 0.68rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tile-price {
+      font-size: clamp(0.4rem, 0.62vw, 0.58rem);
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .tile-corner {
+      background: linear-gradient(145deg, #FFFBF0, #F5ECD9);
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .tile-corner-icon {
+      font-size: clamp(0.95rem, 1.8vw, 1.55rem);
+      line-height: 1;
+    }
+
+    .tile-church {
+      background: linear-gradient(145deg, #F3F8F1, #E3F0DF);
+      border-color: #B7D3B1;
+    }
+
+    .tile-chance {
+      background: linear-gradient(145deg, #FFF6D2, #FFE999);
+      border-color: #E7C861;
+      animation: softGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(246, 216, 123, 0.25); }
+      50% { box-shadow: 0 0 10px rgba(246, 200, 75, 0.65); }
+    }
+
+    .tile-tax {
+      background: linear-gradient(145deg, #FCECEE, #F9DDE1);
+      border-color: #E6B7BE;
+    }
+
+    .tile-owner-dot {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1.5px solid #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .tile-buildings {
+      position: absolute;
+      top: 11px;
+      left: 2px;
+      font-size: clamp(0.45rem, 0.68vw, 0.65rem);
+      line-height: 1;
+    }
+
+    .tile-pawns {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 2px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .pawn {
+      width: clamp(14px, 1.8vw, 22px);
+      height: clamp(14px, 1.8vw, 22px);
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(40, 30, 20, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(0.42rem, 0.65vw, 0.58rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pawn-hop {
+      animation: pawnHop 0.32s cubic-bezier(.28,.84,.42,1);
+    }
+
+    @keyframes pawnHop {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-10px) scale(1.18); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Board Center Panel */
+    .board-center {
+      grid-column: 2 / 9;
+      grid-row: 2 / 9;
+      background:
+        radial-gradient(circle at 30% 25%, #E7F2E4 0%, #D8E8D6 65%, #CBE0C8 100%);
+      border: 2px solid #BDD2BA;
+      border-radius: 20px;
+      padding: clamp(8px, 1.8vw, 20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: inset 0 4px 16px rgba(60, 88, 60, 0.08);
+      overflow: hidden;
+    }
+
+    .center-title {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 2.1vw, 1.7rem);
+      font-weight: 700;
+      color: #2F4833;
+      line-height: 1.1;
+    }
+
+    .center-badge {
+      display: inline-block;
+      background: rgba(255, 252, 246, 0.85);
+      border: 1px solid #C2D4BF;
+      color: #46604A;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: clamp(0.55rem, 0.85vw, 0.72rem);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .turn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: var(--shadow-sm);
+      font-size: clamp(0.65rem, 1vw, 0.85rem);
+      font-weight: 700;
+    }
+
+    /* Dice */
+    .dice-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.5vw, 16px);
+      margin: 6px 0;
+    }
+
+    .die {
+      width: clamp(38px, 5vw, 58px);
+      height: clamp(38px, 5vw, 58px);
+      background: var(--surface);
+      border: 2px solid #D9CEBA;
+      border-radius: 14px;
+      box-shadow: 0 5px 0 #DFD3BC, 0 8px 16px rgba(60, 48, 36, 0.14);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 7px;
+      gap: 2px;
+      place-items: center;
+    }
+
+    .die-rolling {
+      animation: dieShake 0.45s linear infinite;
+    }
+
+    @keyframes dieShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(12deg) scale(1.06); }
+      50% { transform: rotate(-10deg) scale(0.96); }
+      75% { transform: rotate(8deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .pip {
+      width: clamp(5px, 0.7vw, 8px);
+      height: clamp(5px, 0.7vw, 8px);
+      border-radius: 999px;
+      background: #4E4036;
+    }
+
+    .center-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .center-hint {
+      font-size: clamp(0.5rem, 0.75vw, 0.7rem);
+      font-weight: 700;
+      color: #46604A;
+      background: rgba(255, 252, 246, 0.65);
+      border-radius: 12px;
+      padding: 4px 10px;
+    }
+
+    /* Stylized Ceará Map in Board Center */
+    .board-center {
+      position: relative;
+    }
+
+    .board-center > *:not(.ceara-map-bg) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ceara-map-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .ceara-map-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+    }
+
+    .board-center {
+      position: relative;
+      background: linear-gradient(180deg, #E8F4F8 0%, #F7F1DE 58%, #CFE3C8 100%);
+    }
+
+    .center-title-card {
+      background: rgba(255, 252, 246, 0.88);
+      border: 1.5px solid #DFD3BC;
+      border-radius: 18px;
+      padding: 6px 16px 8px;
+      box-shadow: 0 6px 14px rgba(70, 58, 50, 0.08);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Manual Physical Dice Picker */
+    .manual-dice-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 252, 246, 0.92);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-sm);
+      margin: 4px 0;
+    }
+
+    .manual-dice-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .manual-die-select {
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .manual-total-badge {
+      background: var(--butter-soft);
+      border: 1.5px solid #EBD794;
+      color: var(--butter-deep);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    /* Monopoly Status Pill */
+    .monopoly-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-top: 8px;
+    }
+
+    .monopoly-ok {
+      background: var(--sage-strong);
+      color: var(--sage-deep);
+    }
+
+    .monopoly-missing {
+      background: var(--butter-soft);
+      color: var(--butter-deep);
+      border: 1px solid #EBD794;
+    }
+
+    .monopoly-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8C5A2B;
+      background: #FFF6E6;
+      border: 1px dashed #E4C08A;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--bg-cream-2);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .players-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (min-width: 600px) and (max-width: 1079px) {
+      .players-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+    }
+
+    .player-row.is-active {
+      background: #F1FAF2;
+      border-color: #88C094;
+      box-shadow: 0 0 0 2px rgba(136, 192, 148, 0.22);
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .code-chip {
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .log-item {
+      background: var(--surface-alt);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(70, 58, 50, 0.42);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      animation: popIn 0.2s cubic-bezier(.22,1.15,.36,1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: #B49CE8;
+      box-shadow: 0 0 0 3px rgba(201, 182, 242, 0.35);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .two-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    /* Deed Card */
+    .deed-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .deed-header {
+      padding: 12px 14px;
+      text-align: center;
+      border-bottom: 1.5px solid rgba(70, 58, 50, 0.12);
+    }
+
+    .deed-body {
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .deed-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .deed-row:last-child { border-bottom: none; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      z-index: 250;
+      box-shadow: var(--shadow-card);
+      animation: popIn 0.2s ease;
+    }
+
+    /* Card Flip Scene for Sorte ou Revés */
+    .flip-card {
+      background: linear-gradient(145deg, #FFF8DC, #F6E6AC);
+      border: 2px solid #E2C667;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flip-card.revealed {
+      background: linear-gradient(145deg, #FFFCF6, #F5EFE2);
+      border-color: var(--border-strong);
+      animation: flipReveal 0.4s ease;
+    }
+
+    @keyframes flipReveal {
+      0% { transform: rotateY(90deg) scale(0.95); opacity: 0.4; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      padding: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flex-wrap { flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">🏡</div>
+        <div>
+          <h1 class="brand-title">Banco Imobiliário de Arneiroz</h1>
+          <p id="roleSubtitle" class="brand-sub">Noite de Jogos • Estilo Tabletop Pastel</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="roomBadge" class="room-badge hidden">
+          Sala: <span id="headerRoomCode">-</span>
+        </span>
+        <button id="toggleMoneyModeBtn" class="cozy-btn btn-sage" onclick="toggleMoneyMode()">
+          <span>💳</span> <span id="moneyModeLabel">Banco Digital</span>
+        </button>
+        <button id="toggleDiceModeBtn" class="cozy-btn btn-sky" onclick="toggleDiceMode()">
+          <span>🎲</span> <span id="diceModeLabel">Dados Virtuais</span>
+        </button>
+        <button id="myCardsTopBtn" class="cozy-btn btn-lilac hidden" onclick="openMyCardsModal()">
+          🔒 Minhas Cartas
+        </button>
+        <button class="cozy-btn btn-butter" onclick="openAllCardsModal('escrituras')">
+          🃏 Todas as Cartas
+        </button>
+        <button class="cozy-btn btn-coral" onclick="openTradeModal()">
+          🤝 Negociar
+        </button>
+        <button id="adminSetupTopBtn" class="cozy-btn btn-sky hidden" onclick="openSetupModal()">
+          ⚙️ Configurar Sala
+        </button>
+        <button class="cozy-btn btn-terra" onclick="openProfileSwitcherModal()">
+          🔄 Trocar Perfil
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-grid">
+      <!-- BOARD -->
+      <section class="board-wrap">
+        <div id="boardGrid" class="board-grid">
+          <!-- Tiles rendered by JS -->
+          <div class="board-center">
+            <!-- Illustrated Imaginary Map of Arneiroz - CE (inspired by Sede aerial view) -->
+            <div class="ceara-map-bg" aria-hidden="true">
+              <svg class="ceara-map-svg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Soft pastel terrain base -->
+                <rect width="420" height="420" fill="#E6EFE0"/>
+
+                <!-- Rolling serra / hills at the top & bottom corners -->
+                <path d="M0 0 H185 Q140 65 80 78 Q35 88 0 130 Z" fill="#D2E2C9"/>
+                <path d="M420 0 H290 Q315 55 365 82 Q395 98 420 120 Z" fill="#D8E6CE"/>
+                <path d="M0 420 V305 Q65 320 115 362 Q150 392 175 420 Z" fill="#D2E2C9"/>
+                <path d="M420 420 V330 Q355 340 318 378 Q290 404 275 420 Z" fill="#D5E4CC"/>
+
+                <!-- Curved river / Riacho & Açude cutting through the valley -->
+                <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#B6DDF0" stroke-width="28" stroke-linecap="round" fill="none"/>
+                <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#9FCDE6" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+                <!-- Imaginary roads / streets radiating from the Sede -->
+                <g stroke="#F7EFE0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M210 25 L210 395"/>
+                  <path d="M45 268 Q125 256 210 264 T385 278"/>
+                  <path d="M98 118 Q158 158 210 206"/>
+                  <path d="M322 112 Q268 158 210 206"/>
+                  <path d="M135 352 Q176 312 210 264"/>
+                  <path d="M300 356 Q256 312 210 264"/>
+                </g>
+                <g stroke="#DFD2BC" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round">
+                  <path d="M210 25 L210 395"/>
+                  <path d="M45 268 Q125 256 210 264 T385 278"/>
+                </g>
+
+                <!-- Bridge over the river -->
+                <rect x="196" y="210" width="28" height="32" rx="4" fill="#EFE4CE" stroke="#CBBCA4" stroke-width="2"/>
+
+                <!-- Central Square (Praça da Igreja Matriz) -->
+                <rect x="176" y="246" width="68" height="44" rx="10" fill="#CFE2C4" stroke="#B4CBA7" stroke-width="2"/>
+                <circle cx="210" cy="268" r="10" fill="#F8E29A" stroke="#DFC36B" stroke-width="1.5"/>
+
+                <!-- Little pastel house blocks representing Sede & Bairros -->
+                <g stroke="#CBBCA4" stroke-width="1">
+                  <!-- North neighborhood -->
+                  <rect x="148" y="96" width="16" height="12" rx="2" fill="#F7C2D0"/>
+                  <rect x="168" y="92" width="18" height="14" rx="2" fill="#FFFCF6"/>
+                  <rect x="232" y="94" width="18" height="14" rx="2" fill="#F9E69B"/>
+                  <rect x="254" y="102" width="16" height="12" rx="2" fill="#F7C2D0"/>
+                  <!-- East & West blocks -->
+                  <rect x="96" y="286" width="18" height="13" rx="2" fill="#F9E69B"/>
+                  <rect x="118" y="290" width="16" height="12" rx="2" fill="#FFFCF6"/>
+                  <rect x="282" y="288" width="18" height="13" rx="2" fill="#F7C2D0"/>
+                  <rect x="304" y="284" width="16" height="12" rx="2" fill="#B8DCF0"/>
+                  <!-- South blocks -->
+                  <rect x="160" y="324" width="18" height="13" rx="2" fill="#FFFCF6"/>
+                  <rect x="182" y="328" width="16" height="12" rx="2" fill="#F9E69B"/>
+                  <rect x="224" y="326" width="18" height="13" rx="2" fill="#F7C2D0"/>
+                  <rect x="246" y="322" width="16" height="12" rx="2" fill="#FFFCF6"/>
+                </g>
+
+                <!-- Tiny trees around the town -->
+                <g fill="#A8C99F">
+                  <circle cx="88" cy="148" r="8"/><circle cx="102" cy="154" r="6"/>
+                  <circle cx="328" cy="152" r="8"/><circle cx="342" cy="146" r="6"/>
+                  <circle cx="76" cy="242" r="7"/><circle cx="348" cy="248" r="7"/>
+                  <circle cx="136" cy="364" r="8"/><circle cx="290" cy="368" r="8"/>
+                </g>
+
+                <!-- Minimal Compass Rose (Top-right corner) -->
+                <g transform="translate(368, 56)" opacity="0.72">
+                  <circle cx="0" cy="0" r="18" fill="#FFFCF6" stroke="#CBBCA4" stroke-width="1.5"/>
+                  <path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#C9A87C"/>
+                  <text x="0" y="-19" text-anchor="middle" font-size="8" font-weight="800" fill="#6E5A48" font-family="Nunito, sans-serif">N</text>
+                </g>
+
+                <!-- Subtle location labels -->
+                <g font-family="Fredoka, Nunito, sans-serif" font-size="9" font-weight="600" fill="#5B6E5C" text-anchor="middle">
+                  <text x="210" y="302">Praça da Matriz</text>
+                  <text x="72" y="138" font-size="8">Serra</text>
+                  <text x="342" y="176" font-size="8">Riacho</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="center-title-card">
+              <div class="center-badge">Noite de Jogos • 32 Casas</div>
+              <div class="center-title">Arneiroz</div>
+              <div style="font-size: clamp(0.62rem, 0.9vw, 0.78rem); font-weight: 800; color: #7B6B5F; letter-spacing: 0.08em; text-transform: uppercase;">
+                Banco Imobiliário
+              </div>
+            </div>
+
+            <div id="activeTurnBadge" class="turn-pill">
+              <span>Aguardando jogadores...</span>
+            </div>
+
+            <!-- Virtual Dice -->
+            <div id="virtualDiceBox" class="dice-row">
+              <div id="die1" class="die"></div>
+              <div id="die2" class="die"></div>
+            </div>
+
+            <!-- Manual / Physical Dice -->
+            <div id="manualDiceBox" class="manual-dice-box hidden">
+              <div class="manual-dice-row">
+                <label for="manualDie1" style="font-size: 0.72rem; font-weight: 800;">D1</label>
+                <select id="manualDie1" class="manual-die-select" onchange="updateManualDiceTotal()">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+                <label for="manualDie2" style="font-size: 0.72rem; font-weight: 800;">D2</label>
+                <select id="manualDie2" class="manual-die-select" onchange="updateManualDiceTotal()">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+                <span id="manualDiceTotal" class="manual-total-badge">Total: 2</span>
+              </div>
+            </div>
+
+            <div class="center-controls">
+              <button id="rollBtn" class="cozy-btn btn-butter" onclick="handleRollDice()">
+                🎲 Jogar Dados
+              </button>
+              <button id="moveManualBtn" class="cozy-btn btn-terra hidden" onclick="handleManualMove()">
+                🚶 Mover Peão
+              </button>
+              <button id="endTurnBtn" class="cozy-btn btn-sage" onclick="endTurn()" disabled>
+                ⏭️ Passar Vez
+              </button>
+            </div>
+
+            <div class="center-hint">
+              Toque em qualquer bairro para ver a <b>Escritura</b> e construir!<br/>
+              Casas amarelas <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div id="rolePanel" class="cozy-card panel"></div>
+
+        <div class="cozy-card panel">
+          <div class="panel-header">
+            <h3>🎮 Jogadores</h3>
+            <span class="pill-tag">Início: R$ 200.000</span>
+          </div>
+          <div id="playersList" class="players-list"></div>
+        </div>
+
+        <div class="cozy-card panel">
+          <div class="panel-header">
+            <h3>📣 Acontecimentos</h3>
+          </div>
+          <div id="turnLog" class="log-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL: ACCESS / PROFILE LOGIN -->
+  <div id="accessModal" class="modal-backdrop">
+    <div class="cozy-card modal-box" style="max-width: 720px;">
+      <div style="text-align: center; margin-bottom: 18px;">
+        <div class="brand-icon" style="margin: 0 auto 10px; width: 62px; height: 62px; font-size: 2rem;">🏡</div>
+        <span class="pill-tag" style="background: var(--sage-strong); color: var(--sage-deep); display: inline-block; margin-bottom: 6px;">
+          Acesso por Perfil &amp; Código
+        </span>
+        <h2 style="font-size: 1.7rem;">Banco Imobiliário de Arneiroz</h2>
+        <p style="font-size: 0.85rem; font-weight: 700; color: var(--ink-muted); margin-top: 4px;">
+          Crie uma sala na TV como Administrador ou entre com seu código secreto de jogador.
+        </p>
+        <div id="syncStatusPill" class="pill-tag" style="display: inline-block; margin-top: 8px;">
+          💾 Modo Local • Pronto para jogar offline ou online
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Admin / TV -->
+        <div class="cozy-card-sm" style="padding: 18px; background: linear-gradient(145deg, #FFF9E6, #F7F1E2); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 6px;">👑</div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Administrador / TV</h3>
+            <p style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); line-height: 1.45;">
+              Cria a sala (ex: <b>ARN-482</b>), projeta o mapa completo na TV, edita os nomes dos amigos e distribui os códigos pessoais de 4 caracteres.
+            </p>
+          </div>
+          <button class="cozy-btn btn-butter" style="width: 100%; padding: 12px;" onclick="createAdminRoom()">
+            👑 Criar Sala (TV / Admin)
+          </button>
+        </div>
+
+        <!-- Player Join -->
+        <div class="cozy-card-sm" style="padding: 18px; background: linear-gradient(145deg, #F2ECFA, #E9F4FA); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 6px;">🎮</div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Entrar como Jogador</h3>
+            <p style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 10px;">
+              Digite o código da sala e seu código secreto dado pelo Administrador.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <input id="joinRoomInput" class="field-input" type="text" placeholder="Código da Sala (ex: ARN-482)" style="text-transform: uppercase;" />
+              <input id="joinAccessInput" class="field-input" type="text" placeholder="Seu Código Pessoal (ex: A7K2)" style="text-transform: uppercase;" />
+              <input id="joinNameInput" class="field-input" type="text" placeholder="Confirmar/editar seu nome (opcional)" />
+            </div>
+            <div id="joinErrorMsg" class="hidden" style="color: #B54C56; font-size: 0.76rem; font-weight: 800; margin-top: 6px;"></div>
+          </div>
+          <button class="cozy-btn btn-lilac" style="width: 100%; padding: 12px;" onclick="joinAsPlayer()">
+            🚪 Entrar na Minha Visão
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="flex-between flex-wrap" style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted);">
+        <span>Quer testar agora alternando entre Admin e cada jogador?</span>
+        <button class="cozy-btn btn-sage" onclick="startDemoRoomAndSwitch()">
+          ✨ Abrir Modo Demo (6 Amigos)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROFILE SWITCHER -->
+  <div id="profileSwitcherModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('profileSwitcherModal')">
+    <div class="cozy-card modal-box" style="max-width: 440px;">
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <div>
+          <h3>🔄 Trocar Perfil (Demo)</h3>
+          <p style="font-size: 0.76rem; font-weight: 700; color: var(--ink-muted);">Alterne entre a TV/Admin e a visão privada de cada jogador.</p>
+        </div>
+        <button class="cozy-btn btn-coral close-btn" onclick="closeModal('profileSwitcherModal')">✕</button>
+      </div>
+      <div id="profileSwitcherList" style="display: flex; flex-direction: column; gap: 8px; max-height: 55vh; overflow-y: auto;"></div>
+      <div class="divider"></div>
+      <button class="cozy-btn btn-cream" style="width: 100%;" onclick="closeModal('profileSwitcherModal'); document.getElementById('accessModal').classList.remove('hidden');">
+        🚪 Voltar para Tela de Login / Código
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: SETUP PLAYERS -->
+  <div id="setupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('setupModal')">
+    <div class="cozy-card modal-box" style="max-width: 560px;">
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <div>
+          <h3>⚙️ Configurar Sala &amp; Jogadores</h3>
+          <p style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">De 2 a 8 amigos. Edite os nomes dos avatares coloridos.</p>
+        </div>
+        <button class="cozy-btn btn-coral close-btn" onclick="closeModal('setupModal')">✕</button>
+      </div>
+
+      <div id="setupPlayersList" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;"></div>
+
+      <div class="flex-between flex-wrap">
+        <div class="flex-row">
+          <button class="cozy-btn btn-sky" onclick="addSetupPlayer()">➕ Adicionar</button>
+          <button class="cozy-btn btn-coral" onclick="removeSetupPlayer()">➖ Remover</button>
+        </div>
+        <button class="cozy-btn btn-sage" onclick="saveSetupAndStart()">✅ Iniciar Partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROPERTY DEED -->
+  <div id="deedModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('deedModal')">
+    <div id="deedModalContent" style="width: 100%; max-width: 400px;"></div>
+  </div>
+
+  <!-- MODAL: ACTION / SORTE OU REVÉS -->
+  <div id="actionModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('actionModal')">
+    <div class="cozy-card modal-box" style="max-width: 440px;">
+      <div id="actionModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ALL CARDS -->
+  <div id="allCardsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('allCardsModal')">
+    <div class="cozy-card modal-box" style="max-width: 980px;">
+      <div class="flex-between flex-wrap" style="margin-bottom: 14px;">
+        <div>
+          <h3>🃏 Todas as Cartas de Arneiroz</h3>
+          <p style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">22 Escrituras de Bairros/Vilas e 16 Cartas de Sorte ou Revés.</p>
+        </div>
+        <button class="cozy-btn btn-coral close-btn" onclick="closeModal('allCardsModal')">✕</button>
+      </div>
+      <div class="flex-row" style="margin-bottom: 14px;">
+        <button id="tabEscrituras" class="cozy-btn btn-butter" onclick="renderAllCards('escrituras')">🏡 Escrituras (22)</button>
+        <button id="tabSorte" class="cozy-btn btn-cream" onclick="renderAllCards('sorte')">❓ Sorte ou Revés (16)</button>
+      </div>
+      <div id="allCardsContent" class="cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PRIVATE HAND -->
+  <div id="privateModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('privateModal')">
+    <div class="cozy-card modal-box" style="max-width: 720px;">
+      <div id="privateModalContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TRADE -->
+  <div id="tradeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('tradeModal')">
+    <div class="cozy-card modal-box" style="max-width: 600px;">
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <h3>🤝 Negociar / Trocar</h3>
+        <button class="cozy-btn btn-coral close-btn" onclick="closeModal('tradeModal')">✕</button>
+      </div>
+      <div id="tradeModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DATA: 32 SPACES OF ARNEIROZ (22 PROPERTIES + 10 SPECIALS)
+       ===================================================================== */
+    const BUILDING_LEVELS = [
+      { level: 0, label: 'Terreno vazio', icon: '', mult: 1 },
+      { level: 1, label: 'Casa', icon: '🏠', mult: 3 },
+      { level: 2, label: 'Comércio', icon: '🏪', mult: 7 },
+      { level: 3, label: 'Capela / Igreja', icon: '⛪', mult: 14 },
+      { level: 4, label: 'Shopping', icon: '🏬', mult: 24 }
+    ];
+
+    const BOARD_SPACES = [
+      { id: 0,  type: 'start',  name: 'Ponto de Partida', icon: '🏁' },
+      { id: 1,  type: 'prop',   group: 'Vilas', color: '#E3C3A3', name: 'Abismo', price: 10000, rent: 1000, buildCost: 6000 },
+      { id: 2,  type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
+      { id: 3,  type: 'prop',   group: 'Vilas', color: '#E3C3A3', name: 'Saco da Serra', price: 12000, rent: 1200, buildCost: 6000 },
+      { id: 4,  type: 'prop',   group: 'Vilas', color: '#E3C3A3', name: 'Condadú', price: 14000, rent: 1400, buildCost: 7000 },
+      { id: 5,  type: 'tax',    name: 'Taxa da Água', icon: '💧', amount: 12000 },
+      { id: 6,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Agrovila', price: 16000, rent: 1600, buildCost: 8000 },
+      { id: 7,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Campo Preto', price: 18000, rent: 1800, buildCost: 8000 },
+      { id: 8,  type: 'jail',   name: 'Cadeia / Visita', icon: '🚓' },
+
+      { id: 9,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Lagoa dos Rodrigues', price: 20000, rent: 2000, buildCost: 9000 },
+      { id: 10, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
+      { id: 11, type: 'prop',   group: 'Barras', color: '#F7C2D0', name: "Barra d'Aroeira", price: 22000, rent: 2200, buildCost: 10000 },
+      { id: 12, type: 'prop',   group: 'Barras', color: '#F7C2D0', name: 'Barra do Jucá', price: 24000, rent: 2400, buildCost: 10000 },
+      { id: 13, type: 'prop',   group: 'Barras', color: '#F7C2D0', name: 'Jordão', price: 25000, rent: 2500, buildCost: 12000 },
+      { id: 14, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Mucuim', price: 28000, rent: 2800, buildCost: 14000 },
+      { id: 15, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Figueiredo', price: 30000, rent: 3000, buildCost: 14000 },
+      { id: 16, type: 'church', name: 'Igreja Matriz', icon: '⛪' },
+
+      { id: 17, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Cachoeira de Fora', price: 32000, rent: 3200, buildCost: 16000 },
+      { id: 18, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
+      { id: 19, type: 'prop',   group: 'Destaques', color: '#F4A9A3', name: 'Planalto', price: 35000, rent: 3500, buildCost: 18000 },
+      { id: 20, type: 'prop',   group: 'Destaques', color: '#F4A9A3', name: 'Novo Horizonte', price: 38000, rent: 3800, buildCost: 18000 },
+      { id: 21, type: 'tax',    name: 'IPTU do Centro', icon: '🏛️', amount: 18000 },
+      { id: 22, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Arneirozinho', price: 40000, rent: 4000, buildCost: 20000 },
+      { id: 23, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Santa Luzia', price: 42000, rent: 4200, buildCost: 20000 },
+      { id: 24, type: 'gotojail', name: 'Vá para a Cadeia', icon: '🚨' },
+
+      { id: 25, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Cecília Alves Bezerra', price: 44000, rent: 4400, buildCost: 22000 },
+      { id: 26, type: 'prop',   group: 'Principais', color: '#BFE3C4', name: 'Santo Antônio', price: 46000, rent: 4600, buildCost: 24000 },
+      { id: 27, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
+      { id: 28, type: 'prop',   group: 'Principais', color: '#BFE3C4', name: 'Dr. Lanes Leal Petrola', price: 48000, rent: 4800, buildCost: 24000 },
+      { id: 29, type: 'prop',   group: 'Principais', color: '#BFE3C4', name: 'Silva Bezerra', price: 50000, rent: 5000, buildCost: 26000 },
+      { id: 30, type: 'prop',   group: 'Coração', color: '#D3C1F5', name: 'Arneiroz (Sede)', price: 55000, rent: 6000, buildCost: 30000 },
+      { id: 31, type: 'prop',   group: 'Coração', color: '#D3C1F5', name: 'Centro', price: 60000, rent: 7000, buildCost: 32000 }
+    ];
+
+    /* 16 CUSTOM ARNEIROZ SORTE OU REVÉS CARDS */
+    const CHANCE_CARDS = [
+      { id: 1,  kind: 'gain', icon: '🎉', title: 'Festa de Nossa Senhora da Paz', text: 'Você vendeu muito bem nas festas de setembro e conseguiu o bônus! Receba R$ 25.000.', amount: 25000 },
+      { id: 2,  kind: 'gain', icon: '🎊', title: 'Festa do Planalto', text: 'Seu ponto bombou durante a Festa do Planalto! Receba R$ 20.000.', amount: 20000 },
+      { id: 3,  kind: 'gain', icon: '🙏', title: 'Festa de Santo Antônio', text: 'Sucesso total no evento e no movimento do seu bairro! Receba R$ 20.000.', amount: 20000 },
+      { id: 4,  kind: 'gain', icon: '🎂', title: 'Aniversário de Arneiroz', text: 'A cidade está em festa e seu comércio lucrou alto! Receba R$ 15.000.', amount: 15000 },
+      { id: 5,  kind: 'gain', icon: '📈', title: 'Bairro em Alta', text: 'Valorização no seu pedaço de Arneiroz! Receba R$ 12.000.', amount: 12000 },
+      { id: 6,  kind: 'pay',  icon: '🚗', title: 'Caminhada da Paz', text: 'Seu carro quebrou no meio da estrada do Planalto e precisou de socorro. Pague R$ 12.000.', amount: 12000 },
+      { id: 7,  kind: 'pay',  icon: '🤠', title: 'Parque de Vaquejada', text: 'Foi ao parque de vaquejada e rasgou a bota. Pague R$ 8.000.', amount: 8000 },
+      { id: 8,  kind: 'pay',  icon: '🎡', title: 'Parques das Festas de Setembro', text: 'Se empolgou nos parques das festas de setembro e gastou demais. Pague R$ 10.000.', amount: 10000 },
+      { id: 9,  kind: 'payAll', icon: '🐟', title: 'Aniversário no Peixinho', text: 'Comemorou seu aniversário no Peixinho e bancou a rodada. Pague R$ 4.000 para cada jogador.', amount: 4000 },
+      { id: 10, kind: 'payAll', icon: '🍕', title: 'Pizzas na Topolino', text: 'Chamou a galera na Topolino e pagou as pizzas de todo mundo! Pague R$ 3.000 para cada jogador.', amount: 3000 },
+      { id: 11, kind: 'gainAll', icon: '🎲', title: 'Jogo do Bicho em Setembro', text: 'Apostou no jogo do bicho nas festas de setembro e ganhou! Receba R$ 4.000 de cada jogador.', amount: 4000 },
+      { id: 12, kind: 'moveBack', icon: '🛒', title: 'Comércio do Fosco', text: 'Foi tentar comprar fiado no comércio do Fosco, mas não aceitaram! Volte 3 casas.', steps: 3 },
+      { id: 13, kind: 'moveTo', icon: '⛪', title: 'Igreja Matriz', text: 'Bateu a vontade de agradecer e descansar em paz. Avance direto para a Igreja Matriz.', target: 16 },
+      { id: 14, kind: 'jail', icon: '🚓', title: 'Confusão na Praça', text: 'Você brigou na praça da igreja e foi preso! Vá direto para a Cadeia.' },
+      { id: 15, kind: 'jail', icon: '🔊', title: 'Bahamas Som', text: 'Você colocou o Bahamas Som alto demais e foi preso por perturbar! Vá direto para a Cadeia.' },
+      { id: 16, kind: 'habeas', icon: '⚖️', title: 'Habeas Corpus', text: 'Conseguiu um bom advogado! Guarde esta carta para sair da Cadeia de graça quando precisar.' }
+    ];
+
+    const PAWN_COLORS = ['#F7B8BF', '#B8DCF0', '#BCE0C5', '#F6D87B', '#C9B6F2', '#F5CBA0', '#AEE5E0', '#E8B8D9'];
+
+    /* =====================================================================
+       STATE
+       ===================================================================== */
+    let setupDraft = [
+      { name: 'Ana', color: PAWN_COLORS[0] },
+      { name: 'Bruno', color: PAWN_COLORS[1] },
+      { name: 'Carla', color: PAWN_COLORS[2] },
+      { name: 'Diego', color: PAWN_COLORS[3] },
+      { name: 'Eva', color: PAWN_COLORS[4] },
+      { name: 'Lucas', color: PAWN_COLORS[5] }
+    ];
+
+    let players = [];
+    let ownership = {};
+    let chanceDeck = [];
+    let currentPlayerIndex = 0;
+    let hasRolledThisTurn = false;
+    let isRolling = false;
+    let digitalMoney = true;
+    let manualDiceMode = false;
+    let roomCode = '';
+    let currentRole = 'admin';
+    let activeViewerPlayerId = null;
+    let logs = [];
+    let lastDie1 = 3;
+    let lastDie2 = 5;
+    const STORAGE_KEY = 'arneiroz_monopoly_room_v1';
+
+    /* =====================================================================
+       PERSISTENCE (localStorage sync across tabs on same device/browser)
+       ===================================================================== */
+    function saveRoomState() {
+      try {
+        if (!roomCode || !players.length) return;
+        const payload = {
+          roomCode,
+          players,
+          ownership,
+          currentPlayerIndex,
+          hasRolledThisTurn,
+          digitalMoney,
+          manualDiceMode,
+          lastDie1,
+          lastDie2,
+          logs
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        localStorage.setItem(STORAGE_KEY + '_' + roomCode.toUpperCase(), JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage errors (private mode / quota)
+      }
+    }
+
+    function loadRoomState(targetRoomCode = '') {
+      try {
+        const cleanCode = (targetRoomCode || '').trim().toUpperCase();
+        let raw = null;
+        if (cleanCode) {
+          raw = localStorage.getItem(STORAGE_KEY + '_' + cleanCode);
+          if (!raw && cleanCode.startsWith('ARN') && !cleanCode.includes('-')) {
+            const withDash = 'ARN-' + cleanCode.slice(3);
+            raw = localStorage.getItem(STORAGE_KEY + '_' + withDash);
+          }
+        }
+        if (!raw) raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyLoadedState(data) {
+      if (!data) return false;
+      roomCode = data.roomCode || roomCode;
+      players = Array.isArray(data.players) ? data.players : players;
+      ownership = data.ownership || {};
+      currentPlayerIndex = Number(data.currentPlayerIndex) || 0;
+      hasRolledThisTurn = Boolean(data.hasRolledThisTurn);
+      if (typeof data.digitalMoney === 'boolean') digitalMoney = data.digitalMoney;
+      if (typeof data.manualDiceMode === 'boolean') manualDiceMode = data.manualDiceMode;
+      if (typeof data.lastDie1 === 'number') lastDie1 = data.lastDie1;
+      if (typeof data.lastDie2 === 'number') lastDie2 = data.lastDie2;
+      logs = Array.isArray(data.logs) ? data.logs : logs;
+      return true;
+    }
+
+    /* =====================================================================
+       HELPERS
+       ===================================================================== */
+    function formatMoney(val) {
+      return 'R$ ' + Number(val || 0).toLocaleString('pt-BR');
+    }
+
+    function getInitials(name) {
+      return (name || '?').trim().slice(0, 2).toUpperCase();
+    }
+
+    function generateRoomCode() {
+      return 'ARN-' + Math.floor(100 + Math.random() * 900);
+    }
+
+    function generateAccessCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2200);
+    }
+
+    function copyTextSafe(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 ' + (label || 'Copiado!'));
+      } catch (e) {
+        showToast('⚠️ Não foi possível copiar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function addLog(msg) {
+      logs.unshift(msg);
+      logs = logs.slice(0, 30);
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const el = document.getElementById('turnLog');
+      if (!el) return;
+      el.innerHTML = logs.map(m => `<div class="log-item">${m}</div>`).join('');
+    }
+
+    function getTileGridPos(id) {
+      if (id <= 8) return { row: 9, col: 9 - id };
+      if (id <= 16) return { row: 9 - (id - 8), col: 1 };
+      if (id <= 24) return { row: 1, col: 1 + (id - 16) };
+      return { row: 1 + (id - 24), col: 9 };
+    }
+
+    /* =====================================================================
+       RENDER BOARD
+       ===================================================================== */
+    function renderBoard(hopPlayerId = null) {
+      const grid = document.getElementById('boardGrid');
+      const center = grid.querySelector('.board-center');
+      grid.innerHTML = '';
+      if (center) grid.appendChild(center);
+
+      BOARD_SPACES.forEach(space => {
+        const pos = getTileGridPos(space.id);
+        const tile = document.createElement('div');
+        let classes = 'tile';
+        if (space.type === 'start' || space.type === 'jail' || space.type === 'gotojail') classes += ' tile-corner';
+        if (space.type === 'church') classes += ' tile-corner tile-church';
+        if (space.type === 'chance') classes += ' tile-chance';
+        if (space.type === 'tax') classes += ' tile-tax';
+        tile.className = classes;
+        tile.style.gridRow = pos.row;
+        tile.style.gridColumn = pos.col;
+        tile.onclick = () => onTileClick(space);
+
+        const own = ownership[space.id];
+        const owner = own ? players.find(p => p.id === own.ownerId) : null;
+        const levelObj = own ? BUILDING_LEVELS[own.level || 0] : null;
+
+        let inner = '';
+        if (space.type === 'prop') {
+          inner += `<div class="tile-band" style="background:${space.color};"></div>`;
+          if (levelObj && levelObj.icon) {
+            inner += `<div class="tile-buildings">${levelObj.icon}</div>`;
+          }
+          inner += `<div class="tile-name">${space.name}</div>`;
+          inner += `<div class="tile-price">${Math.round(space.price / 1000)}k</div>`;
+          if (owner) {
+            inner += `<div class="tile-owner-dot" style="background:${owner.color};" title="Dono: ${owner.name}"></div>`;
+          }
+        } else {
+          inner += `<div class="tile-corner-icon">${space.icon || ''}</div>`;
+          inner += `<div class="tile-name">${space.name}</div>`;
+          if (space.type === 'tax') {
+            inner += `<div class="tile-price">-${Math.round(space.amount / 1000)}k</div>`;
+          }
+        }
+
+        const pawnsHere = players.filter(p => p.pos === space.id);
+        if (pawnsHere.length) {
+          inner += `<div class="tile-pawns">${pawnsHere.map(p => `
+            <span class="pawn ${p.id === hopPlayerId ? 'pawn-hop' : ''}" style="background:${p.color};" title="${p.name}">
+              ${getInitials(p.name)}
+            </span>
+          `).join('')}</div>`;
+        }
+
+        tile.innerHTML = inner;
+        grid.appendChild(tile);
+      });
+    }
+
+    function onTileClick(space) {
+      if (space.type === 'prop') {
+        openDeedModal(space.id);
+      } else if (space.type === 'church') {
+        showActionModal('⛪ Igreja Matriz', 'Um lugar de paz em Arneiroz! Quem cai aqui descansa tranquilo na rodada.', `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Amém!</button>`);
+      } else if (space.type === 'chance') {
+        showActionModal('❓ Sorte ou Revés', 'Quando um jogador para nesta casa amarela, uma carta surpresa de Arneiroz é puxada automaticamente com opção de abrir em privado ou mostrar para todos.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">Entendi</button>`);
+      } else {
+        showActionModal(`${space.icon || '📍'} ${space.name}`, space.type === 'tax' ? `Imposto local: <b>${formatMoney(space.amount)}</b>.` : 'Casa especial do tabuleiro de Arneiroz.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`);
+      }
+    }
+
+    /* =====================================================================
+       RENDER PLAYERS & ROLE PANEL
+       ===================================================================== */
+    function renderPlayers() {
+      const list = document.getElementById('playersList');
+      list.innerHTML = players.map((p, idx) => {
+        const isCurrent = idx === currentPlayerIndex;
+        const ownedCount = Object.values(ownership).filter(o => o.ownerId === p.id).length;
+        const canSeeBalance = currentRole === 'admin' || p.id === activeViewerPlayerId;
+        return `
+          <div class="player-row ${isCurrent ? 'is-active' : ''}">
+            <div class="flex-row" style="min-width: 0;">
+              <div class="avatar-circle" style="background:${p.color};">${getInitials(p.name)}</div>
+              <div style="min-width: 0;">
+                <div class="font-display" style="font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  ${p.name} ${p.inJail ? '🚓' : ''}
+                  ${p.id === activeViewerPlayerId && currentRole === 'player' ? '<span class="pill-tag" style="background: var(--lilac); color: var(--lilac-deep); margin-left: 4px;">Você</span>' : ''}
+                </div>
+                <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">
+                  ${ownedCount} bairro(s) • Casa ${p.pos}
+                </div>
+              </div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <div class="font-display" style="font-weight: 700; font-size: 0.88rem;">
+                ${canSeeBalance ? formatMoney(p.money) : '🔒 Privado'}
+              </div>
+              ${isCurrent ? '<span class="pill-tag" style="background: var(--sage-strong); color: var(--sage-deep); font-size: 0.62rem;">Vez dele</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const active = players[currentPlayerIndex];
+      const badge = document.getElementById('activeTurnBadge');
+      if (active && badge) {
+        badge.innerHTML = `
+          <span class="pawn" style="background:${active.color};">${getInitials(active.name)}</span>
+          <span>Vez de <b>${active.name}</b></span>
+        `;
+      }
+
+      renderRolePanel();
+      updateControls();
+    }
+
+    function updateControls() {
+      const active = players[currentPlayerIndex];
+      const isMyTurn = currentRole === 'admin' || (currentRole === 'player' && active && active.id === activeViewerPlayerId);
+      const rollBtn = document.getElementById('rollBtn');
+      const moveManualBtn = document.getElementById('moveManualBtn');
+      const endTurnBtn = document.getElementById('endTurnBtn');
+      const virtualBox = document.getElementById('virtualDiceBox');
+      const manualBox = document.getElementById('manualDiceBox');
+
+      if (virtualBox) virtualBox.classList.toggle('hidden', manualDiceMode);
+      if (rollBtn) {
+        rollBtn.classList.toggle('hidden', manualDiceMode);
+        rollBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
+      }
+      if (manualBox) manualBox.classList.toggle('hidden', !manualDiceMode);
+      if (moveManualBtn) {
+        moveManualBtn.classList.toggle('hidden', !manualDiceMode);
+        moveManualBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
+      }
+      if (endTurnBtn) {
+        endTurnBtn.disabled = isRolling || !hasRolledThisTurn || !isMyTurn;
+      }
+
+      renderRolePanel();
+      updateControls();
+    }
+
+    function updateControls() {
+      const active = players[currentPlayerIndex];
+      const isMyTurn = currentRole === 'admin' || (currentRole === 'player' && active && active.id === activeViewerPlayerId);
+      const rollBtn = document.getElementById('rollBtn');
+      const moveManualBtn = document.getElementById('moveManualBtn');
+      const virtualBox = document.getElementById('virtualDiceBox');
+      const manualBox = document.getElementById('manualDiceBox');
+
+      virtualBox.classList.toggle('hidden', manualDiceMode);
+      rollBtn.classList.toggle('hidden', manualDiceMode);
+      manualBox.classList.toggle('hidden', !manualDiceMode);
+      moveManualBtn.classList.toggle('hidden', !manualDiceMode);
+
+      rollBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
+      moveManualBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
+      document.getElementById('endTurnBtn').disabled = isRolling || !hasRolledThisTurn || !isMyTurn;
+
+      const roomBadge = document.getElementById('roomBadge');
+      if (roomCode) {
+        roomBadge.classList.remove('hidden');
+        document.getElementById('headerRoomCode').textContent = roomCode;
+      }
+
+      document.getElementById('myCardsTopBtn').classList.toggle('hidden', currentRole !== 'player');
+      document.getElementById('adminSetupTopBtn').classList.toggle('hidden', currentRole !== 'admin');
+
+      const sub = document.getElementById('roleSubtitle');
+      if (currentRole === 'admin') {
+        sub.textContent = '👑 Visão Administrador / TV • Saldos e cartas privadas protegidos';
+      } else {
+        const me = players.find(p => p.id === activeViewerPlayerId);
+        sub.textContent = me ? `🎮 Visão Privada de ${me.name} (Código: ${me.accessCode})` : 'Visão de Jogador';
+      }
+    }
+
+    function renderRolePanel() {
+      const panel = document.getElementById('rolePanel');
+      if (!panel || !players.length) return;
+
+      if (currentRole === 'admin') {
+        panel.innerHTML = `
+          <div class="panel-header">
+            <div>
+              <h3>👑 Painel Admin / TV</h3>
+              <p style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Envie o código pessoal para cada amigo.</p>
+            </div>
+            <button class="cozy-btn btn-butter" style="font-size: 0.72rem; padding: 6px 10px;" onclick="copyAllInvites()">📋 Copiar Tudo</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; padding-right: 4px;">
+            ${players.map(p => `
+              <div class="flex-between" style="background: var(--surface-alt); border-radius: 12px; padding: 6px 10px; font-size: 0.78rem;">
+                <div class="flex-row" style="min-width: 0;">
+                  <span class="avatar-circle" style="width: 24px; height: 24px; font-size: 0.62rem; background:${p.color};">${getInitials(p.name)}</span>
+                  <span style="font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.name}</span>
+                </div>
+                <div class="flex-row" style="gap: 4px; flex-shrink: 0;">
+                  <span class="code-chip">${p.accessCode}</span>
+                  <button class="cozy-btn btn-sage" style="padding: 3px 6px; font-size: 0.7rem;" title="Copiar convite" onclick="copyTextSafe('Sala: ${roomCode} | Jogador: ${p.name} | Código: ${p.accessCode}', 'Convite de ${p.name} copiado!')">📋</button>
+                  <button class="cozy-btn btn-sky" style="padding: 3px 6px; font-size: 0.7rem;" title="Novo código" onclick="regeneratePlayerCode(${p.id})">↻</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const me = players.find(p => p.id === activeViewerPlayerId);
+        const owned = me ? BOARD_SPACES.filter(s => ownership[s.id] && ownership[s.id].ownerId === me.id) : [];
+        panel.innerHTML = `
+          <div class="panel-header">
+            <div>
+              <h3>🎮 Meu Perfil</h3>
+              <p style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Código secreto: <b>${me ? me.accessCode : '-'}</b></p>
+            </div>
+            <button class="cozy-btn btn-lilac" style="font-size: 0.72rem; padding: 6px 10px;" onclick="openMyCardsModal()">🔒 Minhas Cartas</button>
+          </div>
+          ${me ? `
+            <div style="background: var(--surface-alt); border-radius: 14px; padding: 10px 12px; font-size: 0.82rem; font-weight: 700;">
+              <div class="flex-between"><span>Saldo:</span><b style="color: var(--sage-deep);">${formatMoney(me.money)}</b></div>
+              <div class="flex-between" style="margin-top: 4px;"><span>Propriedades:</span><b>${owned.length}</b></div>
+              <div class="flex-between" style="margin-top: 4px;"><span>Habeas Corpus:</span><b>${me.getOutJailCards || 0}</b></div>
+            </div>
+          ` : ''}
+        `;
+      }
+    }
+
+    function copyAllInvites() {
+      const text = players.map(p => `Sala: ${roomCode} | ${p.name}: ${p.accessCode}`).join('\n');
+      copyTextSafe(text, 'Todos os convites copiados!');
+    }
+
+    function regeneratePlayerCode(playerId) {
+      const p = players.find(pl => pl.id === playerId);
+      if (!p) return;
+      p.accessCode = generateAccessCode();
+      saveRoomState();
+      renderPlayers();
+      showToast(`🔑 Novo código para ${p.name}: ${p.accessCode}`);
+    }
+
+    function renderDie(elementId, value) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const layouts = {
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
+      const pips = layouts[value] || [];
+      let html = '';
+      for (let i = 0; i < 9; i++) {
+        html += pips.includes(i) ? '<span class="pip"></span>' : '<span></span>';
+      }
+      el.innerHTML = html;
+    }
+
+    function toggleDiceMode() {
+      manualDiceMode = !manualDiceMode;
+      document.getElementById('diceModeLabel').textContent = manualDiceMode ? 'Dados Presenciais' : 'Dados Virtuais';
+      document.getElementById('toggleDiceModeBtn').className = manualDiceMode ? 'cozy-btn btn-terra' : 'cozy-btn btn-sky';
+      updateManualDiceTotal();
+      updateControls();
+      saveRoomState();
+      showToast(manualDiceMode ? '🎲 Modo Dados Presenciais (Manual) ativado' : '🎲 Modo Dados Virtuais ativado');
+    }
+
+    function updateManualDiceTotal() {
+      const d1 = Number(document.getElementById('manualDie1')?.value || 1);
+      const d2 = Number(document.getElementById('manualDie2')?.value || 1);
+      const badge = document.getElementById('manualDiceTotal');
+      if (badge) badge.textContent = `Total: ${d1 + d2}`;
+    }
+
+    function getGroupProgress(playerId, groupName) {
+      const groupProps = BOARD_SPACES.filter(s => s.type === 'prop' && s.group === groupName);
+      const ownedCount = groupProps.filter(s => ownership[s.id] && ownership[s.id].ownerId === playerId).length;
+      return {
+        owned: ownedCount,
+        total: groupProps.length,
+        hasMonopoly: groupProps.length > 0 && ownedCount === groupProps.length
+      };
+    }
+
+    function buildDeedCardHtml(s, own = null, owner = null) {
+      return `
+        <div class="deed-card">
+          <div class="deed-header" style="background:${s.color};">
+            <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;">Escritura • ${s.group}</div>
+            <h3 style="font-size: 1.3rem; margin-top: 2px;">${s.name}</h3>
+          </div>
+          <div class="deed-body">
+            <div class="deed-row"><span>Valor de compra</span><b>${formatMoney(s.price)}</b></div>
+            <div class="deed-row"><span>Hipoteca</span><b>${formatMoney(s.price / 2)}</b></div>
+            <div class="deed-row"><span>Custo por construção</span><b>${formatMoney(s.buildCost)}</b></div>
+            <div class="divider" style="margin: 8px 0;"></div>
+            ${BUILDING_LEVELS.map(l => `
+              <div class="deed-row" style="${own && own.level === l.level ? 'background: var(--butter-soft); padding: 4px 6px; border-radius: 8px;' : ''}">
+                <span>${l.icon || '▫️'} ${l.label}</span>
+                <b>${formatMoney(s.rent * l.mult)}</b>
+              </div>
+            `).join('')}
+            <div style="margin-top: 8px; font-size: 0.76rem; color: var(--ink-muted);">
+              Dono: <b>${owner ? owner.name : 'Disponível (Banco)'}</b>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function executeMoveWithDice(v1, v2) {
+      const player = players[currentPlayerIndex];
+      if (!player) return;
+      lastDie1 = v1;
+      lastDie2 = v2;
+      const total = v1 + v2;
+      addLog(`🎲 <b>${player.name}</b> tirou <b>${v1} + ${v2} = ${total}</b>${manualDiceMode ? ' (dados presenciais)' : ''}.`);
+
+      if (player.inJail) {
+        if (player.getOutJailCards > 0) {
+          player.getOutJailCards--;
+          player.inJail = false;
+          addLog(`⚖️ <b>${player.name}</b> usou o <b>Habeas Corpus</b> e saiu da Cadeia!`);
+        } else if (v1 === v2) {
+          player.inJail = false;
+          addLog(`🎉 <b>${player.name}</b> tirou dados iguais e saiu da Cadeia!`);
+        } else {
+          player.inJail = false;
+          addLog(`🚓 <b>${player.name}</b> cumpriu a vez na Cadeia e já pode jogar na próxima.`);
+          isRolling = false;
+          hasRolledThisTurn = true;
+          saveRoomState();
+          renderPlayers();
+          return;
+        }
+      }
+
+      for (let i = 0; i < total; i++) {
+        player.pos = (player.pos + 1) % BOARD_SPACES.length;
+        if (player.pos === 0) {
+          if (digitalMoney) player.money += 25000;
+          addLog(`🏁 <b>${player.name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!`);
+        }
+        renderBoard(player.id);
+        saveRoomState();
+        await new Promise(r => setTimeout(r, 170));
+      }
+
+      isRolling = false;
+      hasRolledThisTurn = true;
+      renderPlayers();
+      saveRoomState();
+      resolveSpace(player, BOARD_SPACES[player.pos]);
+    }
+
+    async function handleManualMove() {
+      if (isRolling || hasRolledThisTurn) return;
+      const v1 = Number(document.getElementById('manualDie1').value);
+      const v2 = Number(document.getElementById('manualDie2').value);
+      isRolling = true;
+      updateControls();
+      await executeMoveWithDice(v1, v2);
+    }
+
+    async function handleRollDice() {
+      if (isRolling || hasRolledThisTurn) return;
+      isRolling = true;
+      updateControls();
+
+      const d1 = document.getElementById('die1');
+      const d2 = document.getElementById('die2');
+      d1.classList.add('die-rolling');
+      d2.classList.add('die-rolling');
+
+      await new Promise(r => setTimeout(r, 600));
+      const v1 = Math.floor(Math.random() * 6) + 1;
+      const v2 = Math.floor(Math.random() * 6) + 1;
+      d1.classList.remove('die-rolling');
+      d2.classList.remove('die-rolling');
+      renderDie('die1', v1);
+      renderDie('die2', v2);
+
+      await executeMoveWithDice(v1, v2);
+    }
+
+    function resolveSpace(player, space) {
+      if (space.type === 'prop') {
+        const own = ownership[space.id];
+        if (!own) {
+          // 1. FULL PROPERTY DEED CARD inside the Buy Popup
+          document.getElementById('actionModalBody').innerHTML = `
+            <div style="margin-bottom: 12px;">
+              ${buildDeedCardHtml(space, null, null)}
+            </div>
+            <div class="flex-row flex-wrap" style="justify-content: flex-end;">
+              <button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Passar</button>
+              <button class="cozy-btn btn-sage" onclick="buyProperty(${player.id}, ${space.id})">Comprar (${formatMoney(space.price)})</button>
+            </div>
+          `;
+          document.getElementById('actionModal').classList.remove('hidden');
+        } else if (own.ownerId !== player.id) {
+          const owner = players.find(p => p.id === own.ownerId);
+          const lvl = BUILDING_LEVELS[own.level || 0];
+          const rent = space.rent * lvl.mult;
+          if (digitalMoney && owner) {
+            player.money -= rent;
+            owner.money += rent;
+          }
+          addLog(`💸 <b>${player.name}</b> pagou <b>${formatMoney(rent)}</b> de aluguel em <b>${space.name}</b> para <b>${owner ? owner.name : ''}</b>.`);
+          renderPlayers();
+          showActionModal(
+            `💸 Aluguel em ${space.name}`,
+            `Você caiu no bairro de <b>${owner ? owner.name : ''}</b> (${lvl.label}).<br/>Aluguel: <b>${formatMoney(rent)}</b>.${!digitalMoney ? '<br/><small>(Modo Dinheiro de Papel: entregue as notas!)</small>' : ''}`,
+            `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
+          );
+        } else {
+          openDeedModal(space.id);
+        }
+      } else if (space.type === 'chance') {
+        drawChanceCard(player);
+      } else if (space.type === 'tax') {
+        if (digitalMoney) player.money -= space.amount;
+        addLog(`🏛️ <b>${player.name}</b> pagou <b>${formatMoney(space.amount)}</b> de ${space.name}.`);
+        renderPlayers();
+        showActionModal(
+          `${space.icon} ${space.name}`,
+          `Pague <b>${formatMoney(space.amount)}</b> ao Banco.`,
+          `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
+        );
+      } else if (space.type === 'gotojail') {
+        player.pos = 8;
+        player.inJail = true;
+        addLog(`🚨 <b>${player.name}</b> foi direto para a Cadeia!`);
+        renderBoard(player.id);
+        renderPlayers();
+        showActionModal('🚨 Cadeia!', `<b>${player.name}</b> foi para a Cadeia.`, `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`);
+      } else if (space.type === 'church') {
+        addLog(`⛪ <b>${player.name}</b> descansou em paz na Igreja Matriz.`);
+      }
+    }
+
+    function buyProperty(playerId, spaceId) {
+      const player = players.find(p => p.id === playerId);
+      const space = BOARD_SPACES.find(s => s.id === spaceId);
+      if (!player || !space) return;
+      if (digitalMoney && player.money < space.price) {
+        showToast('💸 Saldo insuficiente!');
+        return;
+      }
+      if (digitalMoney) player.money -= space.price;
+      ownership[space.id] = { ownerId: player.id, level: 0 };
+      addLog(`🏡 <b>${player.name}</b> comprou <b>${space.name}</b> por <b>${formatMoney(space.price)}</b>!`);
+      saveRoomState();
+      closeModal('actionModal');
+      renderBoard();
+      renderPlayers();
+    }
+
+    function upgradeProperty(spaceId) {
+      const space = BOARD_SPACES.find(s => s.id === spaceId);
+      const own = ownership[spaceId];
+      if (!space || !own) return;
+      const owner = players.find(p => p.id === own.ownerId);
+      if (!owner) return;
+
+      // Strict Monopoly Rule check
+      const groupInfo = getGroupProgress(owner.id, space.group);
+      if (!groupInfo.hasMonopoly) {
+        showToast(`⚠️ Complete todo o grupo de cor (${groupInfo.owned}/${groupInfo.total}) para construir!`);
+        return;
+      }
+
+      if (own.level >= 4) {
+        showToast('🏬 Já está no nível máximo (Shopping)!');
+        return;
+      }
+      if (digitalMoney && owner.money < space.buildCost) {
+        showToast('💸 Saldo insuficiente para construir!');
+        return;
+      }
+      if (digitalMoney) owner.money -= space.buildCost;
+      own.level++;
+      const lvl = BUILDING_LEVELS[own.level];
+      addLog(`${lvl.icon} <b>${owner.name}</b> construiu <b>${lvl.label}</b> em <b>${space.name}</b>!`);
+      saveRoomState();
+      renderBoard();
+      renderPlayers();
+      openDeedModal(spaceId);
+    }
+
+    function endTurn() {
+      currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+      hasRolledThisTurn = false;
+      saveRoomState();
+      renderPlayers();
+    }
+
+    /* =====================================================================
+       SORTE OU REVÉS (WITH CARD-FLIP: PRIVATE OR PUBLIC)
+       ===================================================================== */
+    function drawChanceCard(player) {
+      if (!chanceDeck.length) chanceDeck = shuffle(CHANCE_CARDS);
+      const card = chanceDeck.pop();
+
+      const body = document.getElementById('actionModalBody');
+      body.innerHTML = `
+        <div class="flip-card">
+          <div style="font-size: 2.6rem; margin-bottom: 6px;">❓</div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 6px;">Carta de Sorte ou Revés!</h3>
+          <p style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 14px;">
+            <b>${player.name}</b> caiu em uma casa surpresa. Como deseja revelar?
+          </p>
+          <div class="flex-row flex-wrap" style="justify-content: center;">
+            <button id="revealPrivateBtn" class="cozy-btn btn-lilac">🔒 Abrir em privado</button>
+            <button id="revealPublicBtn" class="cozy-btn btn-butter">👀 Mostrar para todos</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('actionModal').classList.remove('hidden');
+
+      const reveal = (isPrivate) => {
+        applyChanceEffect(player, card, isPrivate);
+        body.innerHTML = `
+          <div class="flip-card revealed">
+            <span class="pill-tag" style="margin-bottom: 8px; display: inline-block; background: ${isPrivate ? 'var(--lilac)' : 'var(--butter)'};">
+              ${isPrivate ? '🔒 Visão Privada' : '👀 Visível para Todos'}
+            </span>
+            <div style="font-size: 2.6rem; margin-bottom: 4px;">${card.icon}</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">${card.title}</h3>
+            <p style="font-size: 0.88rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px;">${card.text}</p>
+            <button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">OK</button>
+          </div>
+        `;
+      };
+
+      document.getElementById('revealPrivateBtn').onclick = () => reveal(true);
+      document.getElementById('revealPublicBtn').onclick = () => reveal(false);
+    }
+
+    function applyChanceEffect(player, card, isPrivate) {
+      if (card.kind === 'gain') {
+        if (digitalMoney) player.money += card.amount;
+      } else if (card.kind === 'pay') {
+        if (digitalMoney) player.money -= card.amount;
+      } else if (card.kind === 'payAll') {
+        players.forEach(other => {
+          if (other.id !== player.id && digitalMoney) {
+            player.money -= card.amount;
+            other.money += card.amount;
+          }
+        });
+      } else if (card.kind === 'gainAll') {
+        players.forEach(other => {
+          if (other.id !== player.id && digitalMoney) {
+            other.money -= card.amount;
+            player.money += card.amount;
+          }
+        });
+      } else if (card.kind === 'moveBack') {
+        player.pos = (player.pos - card.steps + BOARD_SPACES.length) % BOARD_SPACES.length;
+      } else if (card.kind === 'moveTo') {
+        player.pos = card.target;
+      } else if (card.kind === 'jail') {
+        player.pos = 8;
+        player.inJail = true;
+      } else if (card.kind === 'habeas') {
+        player.getOutJailCards = (player.getOutJailCards || 0) + 1;
+      }
+
+      addLog(isPrivate
+        ? `🔒 <b>${player.name}</b> puxou uma carta secreta de Sorte ou Revés.`
+        : `${card.icon} <b>${player.name}</b> tirou <b>${card.title}</b>: ${card.text}`
+      );
+      saveRoomState();
+      renderBoard(player.id);
+      renderPlayers();
+    }
+
+    /* =====================================================================
+       MODALS: DEED, ALL CARDS, PRIVATE HAND, TRADE, SETUP
+       ===================================================================== */
+    function showActionModal(title, htmlText, buttonsHtml) {
+      document.getElementById('actionModalBody').innerHTML = `
+        <h3 style="font-size: 1.25rem; margin-bottom: 8px;">${title}</h3>
+        <p style="font-size: 0.88rem; font-weight: 700; color: var(--ink-muted); line-height: 1.5; margin-bottom: 16px;">${htmlText}</p>
+        <div class="flex-row flex-wrap" style="justify-content: flex-end;">${buttonsHtml || ''}</div>
+      `;
+      document.getElementById('actionModal').classList.remove('hidden');
+    }
+
+    function openDeedModal(spaceId) {
+      const s = BOARD_SPACES.find(sp => sp.id === spaceId);
+      if (!s || s.type !== 'prop') return;
+      const own = ownership[s.id];
+      const owner = own ? players.find(p => p.id === own.ownerId) : null;
+      const canManage = owner && (currentRole === 'admin' || owner.id === activeViewerPlayerId);
+      const groupInfo = owner ? getGroupProgress(owner.id, s.group) : null;
+
+      document.getElementById('deedModalContent').innerHTML = `
+        <div style="animation: popIn 0.2s ease;">
+          ${buildDeedCardHtml(s, own, owner)}
+          <div class="cozy-card-sm" style="margin-top: 10px; padding: 12px 14px; background: var(--surface);">
+            ${owner ? `
+              <div class="flex-between flex-wrap">
+                <span class="monopoly-pill ${groupInfo.hasMonopoly ? 'monopoly-ok' : 'monopoly-missing'}" style="margin-top: 0;">
+                  ${groupInfo.hasMonopoly ? '✅ Monopólio Completo!' : '🔒 Grupo:'} ${groupInfo.owned}/${groupInfo.total} propriedades
+                </span>
+              </div>
+              ${canManage && own.level < 4 && !groupInfo.hasMonopoly ? `
+                <div class="monopoly-hint">
+                  Complete todo o grupo de cor <b>${s.group}</b> para construir!
+                </div>
+              ` : ''}
+            ` : ''}
+            <div class="flex-row flex-wrap" style="justify-content: flex-end; margin-top: 12px;">
+              ${canManage && own.level < 4 ? `
+                <button class="cozy-btn btn-sage"
+                  ${!groupInfo.hasMonopoly ? 'disabled title="Complete todo o grupo de cor para construir!"' : ''}
+                  onclick="upgradeProperty(${s.id})">
+                  🏗️ Construir (${formatMoney(s.buildCost)})
+                </button>
+              ` : ''}
+              <button class="cozy-btn btn-cream" onclick="closeModal('deedModal')">Fechar</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('deedModal').classList.remove('hidden');
+    }
+
+    function openAllCardsModal(tab) {
+      renderAllCards(tab || 'escrituras');
+      document.getElementById('allCardsModal').classList.remove('hidden');
+    }
+
+    function renderAllCards(tab) {
+      document.getElementById('tabEscrituras').className = tab === 'escrituras' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      document.getElementById('tabSorte').className = tab === 'sorte' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      const box = document.getElementById('allCardsContent');
+      if (tab === 'escrituras') {
+        box.innerHTML = BOARD_SPACES.filter(s => s.type === 'prop').map(s => `
+          <div class="deed-card" style="cursor: pointer;" onclick="openDeedModal(${s.id})">
+            <div class="deed-header" style="background:${s.color}; padding: 10px;">
+              <div style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase;">${s.group}</div>
+              <div class="font-display" style="font-weight: 700; font-size: 1rem;">${s.name}</div>
+            </div>
+            <div class="deed-body">
+              <div class="deed-row"><span>Compra</span><b>${formatMoney(s.price)}</b></div>
+              <div class="deed-row"><span>Aluguel base</span><b>${formatMoney(s.rent)}</b></div>
+              <div class="deed-row"><span>Com Shopping</span><b>${formatMoney(s.rent * 24)}</b></div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        box.innerHTML = CHANCE_CARDS.map(c => `
+          <div class="cozy-card-sm" style="padding: 14px; background: var(--butter-soft);">
+            <div style="font-size: 1.7rem; margin-bottom: 4px;">${c.icon}</div>
+            <div class="font-display" style="font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;">${c.title}</div>
+            <p style="font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); line-height: 1.4;">${c.text}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openMyCardsModal() {
+      const me = players.find(p => p.id === activeViewerPlayerId);
+      if (!me) return;
+      const owned = BOARD_SPACES.filter(s => ownership[s.id] && ownership[s.id].ownerId === me.id);
+      document.getElementById('privateModalContent').innerHTML = `
+        <div class="flex-between" style="margin-bottom: 12px;">
+          <div>
+            <h3>🔒 Minhas Cartas — ${me.name}</h3>
+            <p style="font-size: 0.8rem; font-weight: 700; color: var(--sage-deep);">Saldo: <b>${formatMoney(me.money)}</b> • Habeas Corpus: <b>${me.getOutJailCards || 0}</b></p>
+          </div>
+          <button class="cozy-btn btn-coral close-btn" onclick="closeModal('privateModal')">✕</button>
+        </div>
+        <div class="cards-grid">
+          ${owned.length ? owned.map(s => `
+            <div class="deed-card" style="cursor: pointer;" onclick="closeModal('privateModal'); openDeedModal(${s.id});">
+              <div class="deed-header" style="background:${s.color}; padding: 10px;">
+                <div class="font-display" style="font-weight: 700;">${s.name}</div>
+              </div>
+              <div class="deed-body">
+                <div class="deed-row"><span>Nível</span><b>${BUILDING_LEVELS[ownership[s.id].level || 0].label}</b></div>
+                <div class="deed-row"><span>Aluguel atual</span><b>${formatMoney(s.rent * BUILDING_LEVELS[ownership[s.id].level || 0].mult)}</b></div>
+              </div>
+            </div>
+          `).join('') : '<p style="font-weight: 700; color: var(--ink-muted);">Você ainda não possui escrituras.</p>'}
+        </div>
+      `;
+      document.getElementById('privateModal').classList.remove('hidden');
+    }
+
+    function openTradeModal() {
+      const body = document.getElementById('tradeModalBody');
+      body.innerHTML = `
+        <div class="two-col-grid">
+          <div>
+            <label style="font-size: 0.78rem; font-weight: 800;">Quem paga / envia:</label>
+            <select id="tradeFrom" class="field-select" style="margin-top: 4px;">
+              ${players.map(p => `<option value="${p.id}">${p.name} (${formatMoney(p.money)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.78rem; font-weight: 800;">Quem recebe:</label>
+            <select id="tradeTo" class="field-select" style="margin-top: 4px;">
+              ${players.map((p, i) => `<option value="${p.id}" ${i === 1 ? 'selected' : ''}>${p.name}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="two-col-grid" style="margin-top: 10px;">
+          <div>
+            <label style="font-size: 0.78rem; font-weight: 800;">Valor (R$):</label>
+            <input id="tradeAmount" class="field-input" type="number" value="10000" min="0" step="1000" style="margin-top: 4px;" />
+          </div>
+          <div>
+            <label style="font-size: 0.78rem; font-weight: 800;">Transferir bairro (opcional):</label>
+            <select id="tradeProp" class="field-select" style="margin-top: 4px;">
+              <option value="">Nenhum</option>
+              ${BOARD_SPACES.filter(s => s.type === 'prop' && ownership[s.id]).map(s => {
+                const owner = players.find(p => p.id === ownership[s.id].ownerId);
+                return `<option value="${s.id}">${s.name} (de ${owner ? owner.name : ''})</option>`;
+              }).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="flex-row" style="justify-content: flex-end; margin-top: 16px;">
+          <button class="cozy-btn btn-cream" onclick="closeModal('tradeModal')">Cancelar</button>
+          <button class="cozy-btn btn-sage" onclick="executeTrade()">✅ Fechar Acordo</button>
+        </div>
+      `;
+      document.getElementById('tradeModal').classList.remove('hidden');
+    }
+
+    function executeTrade() {
+      const fromId = Number(document.getElementById('tradeFrom').value);
+      const toId = Number(document.getElementById('tradeTo').value);
+      const amount = Number(document.getElementById('tradeAmount').value) || 0;
+      const propId = document.getElementById('tradeProp').value;
+      if (fromId === toId) {
+        showToast('Escolha dois jogadores diferentes!');
+        return;
+      }
+      const from = players.find(p => p.id === fromId);
+      const to = players.find(p => p.id === toId);
+      if (!from || !to) return;
+
+      if (amount > 0 && digitalMoney) {
+        from.money -= amount;
+        to.money += amount;
+      }
+      let extra = '';
+      if (propId) {
+        const s = BOARD_SPACES.find(sp => sp.id === Number(propId));
+        if (s && ownership[s.id]) {
+          ownership[s.id].ownerId = to.id;
+          extra = ` e passou <b>${s.name}</b>`;
+        }
+      }
+      addLog(`🤝 Acordo: <b>${from.name}</b> pagou <b>${formatMoney(amount)}</b> para <b>${to.name}</b>${extra}.`);
+      saveRoomState();
+      closeModal('tradeModal');
+      renderBoard();
+      renderPlayers();
+    }
+
+    function toggleMoneyMode() {
+      digitalMoney = !digitalMoney;
+      document.getElementById('moneyModeLabel').textContent = digitalMoney ? 'Banco Digital' : 'Dinheiro de Papel';
+      document.getElementById('toggleMoneyModeBtn').className = digitalMoney ? 'cozy-btn btn-sage' : 'cozy-btn btn-terra';
+      saveRoomState();
+      showToast(digitalMoney ? '💳 Modo Banco Digital ativado' : '💵 Modo Dinheiro de Papel ativado');
+    }
+
+    /* =====================================================================
+       SETUP & PROFILE ACCESS
+       ===================================================================== */
+    function openSetupModal() {
+      renderSetupList();
+      document.getElementById('setupModal').classList.remove('hidden');
+    }
+
+    function renderSetupList() {
+      document.getElementById('setupPlayersList').innerHTML = setupDraft.map((p, i) => `
+        <div class="flex-row">
+          <div class="avatar-circle" style="background:${p.color}; width: 34px; height: 34px;">${i + 1}</div>
+          <input class="field-input" value="${p.name}" oninput="setupDraft[${i}].name=this.value" placeholder="Nome do jogador ${i + 1}" />
+        </div>
+      `).join('');
+    }
+
+    function addSetupPlayer() {
+      if (setupDraft.length >= 8) return showToast('Máximo de 8 jogadores!');
+      setupDraft.push({ name: `Amigo ${setupDraft.length + 1}`, color: PAWN_COLORS[setupDraft.length % PAWN_COLORS.length] });
+      renderSetupList();
+    }
+
+    function removeSetupPlayer() {
+      if (setupDraft.length <= 2) return showToast('Mínimo de 2 jogadores!');
+      setupDraft.pop();
+      renderSetupList();
+    }
+
+    function saveSetupAndStart() {
+      if (!roomCode) roomCode = generateRoomCode();
+      players = setupDraft.map((p, i) => ({
+        id: i + 1,
+        name: (p.name || `Jogador ${i + 1}`).trim(),
+        color: p.color,
+        accessCode: generateAccessCode(),
+        money: 200000,
+        pos: 0,
+        inJail: false,
+        getOutJailCards: 0
+      }));
+      ownership = {};
+      currentPlayerIndex = 0;
+      hasRolledThisTurn = false;
+      chanceDeck = shuffle(CHANCE_CARDS);
+      logs = [`🎉 Sala <b>${roomCode}</b> iniciada com <b>${players.length} amigos</b> em Arneiroz!`];
+      saveRoomState();
+      closeModal('setupModal');
+      renderBoard();
+      renderPlayers();
+      renderLogs();
+    }
+
+    function createAdminRoom() {
+      roomCode = generateRoomCode();
+      currentRole = 'admin';
+      activeViewerPlayerId = null;
+      saveRoomState();
+      closeModal('accessModal');
+      openSetupModal();
+    }
+
+    function startDemoRoomAndSwitch() {
+      roomCode = generateRoomCode();
+      currentRole = 'admin';
+      activeViewerPlayerId = null;
+      saveSetupAndStart();
+      closeModal('accessModal');
+      openProfileSwitcherModal();
+    }
+
+    function joinAsPlayer() {
+      let rc = (document.getElementById('joinRoomInput').value || '').trim().toUpperCase();
+      const ac = (document.getElementById('joinAccessInput').value || '').trim().toUpperCase();
+      const newName = (document.getElementById('joinNameInput').value || '').trim();
+      const err = document.getElementById('joinErrorMsg');
+      err.classList.add('hidden');
+
+      if (!ac) {
+        err.textContent = 'Digite seu código pessoal de 4 caracteres (ex: A7K2).';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      // Normalize room code (accept ARN482 or ARN-482)
+      if (rc && rc.startsWith('ARN') && !rc.includes('-') && rc.length === 6) {
+        rc = 'ARN-' + rc.slice(3);
+      }
+
+      // Try loading latest saved room from localStorage (supports another tab on same browser)
+      const saved = loadRoomState(rc);
+      if (saved && saved.players && saved.players.length) {
+        const matchesRoom = !rc || (saved.roomCode || '').toUpperCase() === rc;
+        if (matchesRoom) {
+          applyLoadedState(saved);
+        }
+      }
+
+      const found = players.find(p => (p.accessCode || '').toUpperCase() === ac);
+      if (!found) {
+        err.textContent = 'Código pessoal não encontrado nesta sala. Confira o código no Painel Admin/TV ou se está no mesmo navegador.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      if (rc && roomCode && rc !== roomCode.toUpperCase()) {
+        err.textContent = `Código da sala incorreto. A sala ativa aqui é ${roomCode}.`;
+        err.classList.remove('hidden');
+        return;
+      }
+
+      if (newName) found.name = newName;
+      currentRole = 'player';
+      activeViewerPlayerId = found.id;
+      saveRoomState();
+      closeModal('accessModal');
+      renderBoard();
+      renderPlayers();
+      showToast(`🎮 Bem-vindo(a), ${found.name}!`);
+    }
+
+    function openProfileSwitcherModal() {
+      const list = document.getElementById('profileSwitcherList');
+      list.innerHTML = `
+        <button class="player-row ${currentRole === 'admin' ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('admin', null)">
+          <div class="flex-row">
+            <span style="font-size: 1.35rem;">👑</span>
+            <div>
+              <div class="font-display" style="font-weight: 700;">Administrador / TV</div>
+              <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Sala ${roomCode || '-'} • Vê códigos e mapa completo</div>
+            </div>
+          </div>
+          ${currentRole === 'admin' ? '<span class="pill-tag" style="background: var(--butter);">Ativo</span>' : ''}
+        </button>
+        ${players.map(p => `
+          <button class="player-row ${currentRole === 'player' && activeViewerPlayerId === p.id ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('player', ${p.id})">
+            <div class="flex-row">
+              <div class="avatar-circle" style="background:${p.color}; width: 32px; height: 32px;">${getInitials(p.name)}</div>
+              <div>
+                <div class="font-display" style="font-weight: 700;">${p.name}</div>
+                <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Código: <b>${p.accessCode}</b></div>
+              </div>
+            </div>
+            ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac); color: var(--lilac-deep);">Ativo</span>' : ''}
+          </button>
+        `).join('')}
+      `;
+      document.getElementById('profileSwitcherModal').classList.remove('hidden');
+    }
+
+    function switchToProfile(role, playerId) {
+      currentRole = role;
+      activeViewerPlayerId = playerId;
+      closeModal('profileSwitcherModal');
+      renderBoard();
+      renderPlayers();
+    }
+
+    /* INIT */
+    window.onload = function () {
+      renderDie('die1', 3);
+      renderDie('die2', 5);
+      const saved = loadRoomState();
+      if (saved && saved.players && saved.players.length) {
+        applyLoadedState(saved);
+      } else {
+        players = setupDraft.map((p, i) => ({
+          id: i + 1,
+          name: p.name,
+          color: p.color,
+          accessCode: generateAccessCode(),
+          money: 200000,
+          pos: 0,
+          inJail: false,
+          getOutJailCards: 0
+        }));
+        roomCode = generateRoomCode();
+        logs = [`🎉 Bem-vindo ao <b>Banco Imobiliário de Arneiroz</b>!`];
+      }
+      chanceDeck = shuffle(CHANCE_CARDS);
+      renderBoard();
+      renderPlayers();
+      renderLogs();
+    };
+
+    // Sync state when another tab in the same browser updates the room
+    window.addEventListener('storage', function (e) {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          const data = JSON.parse(e.newValue);
+          if (data && data.roomCode === roomCode) {
+            applyLoadedState(data);
+            renderDie('die1', lastDie1);
+            renderDie('die2', lastDie2);
+            renderBoard();
+            renderPlayers();
+            renderLogs();
+          }
+        } catch (_) {}
+      }
+    });
+  </script>
+</body>
+</html>
