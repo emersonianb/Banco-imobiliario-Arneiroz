@@ -865,9 +865,65 @@
     }
 
     .flex-wrap { flex-wrap: wrap; }
+
+    /* Fullscreen Board Mode */
+    body.board-fullscreen .app-shell {
+      max-width: 100vw;
+      height: 100vh;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body.board-fullscreen .top-header,
+    body.board-fullscreen .sidebar {
+      display: none !important;
+    }
+
+    body.board-fullscreen .main-grid {
+      grid-template-columns: 1fr !important;
+      width: 100%;
+      height: 100%;
+      gap: 0;
+      align-items: center;
+      justify-items: center;
+    }
+
+    body.board-fullscreen .board-wrap {
+      width: min(96vw, 96vh);
+      height: min(96vw, 96vh);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.board-fullscreen .board-grid {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+    }
+
+    .exit-fullscreen-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 90;
+      display: none;
+    }
+
+    body.board-fullscreen .exit-fullscreen-btn {
+      display: inline-flex;
+    }
   </style>
 </head>
 <body>
+  <button id="exitFullscreenBtn" class="cozy-btn btn-coral exit-fullscreen-btn" onclick="toggleBoardFullscreen()">
+    ✕ Sair da Tela Cheia
+  </button>
+
   <div class="app-shell">
     <!-- TOP HEADER -->
     <header class="top-header">
@@ -903,6 +959,9 @@
         </button>
         <button class="cozy-btn btn-terra" onclick="openProfileSwitcherModal()">
           🔄 Trocar Perfil
+        </button>
+        <button id="fullscreenBoardBtn" class="cozy-btn btn-cream" onclick="toggleBoardFullscreen()" title="Ver apenas o tabuleiro e dados em tela cheia">
+          ⛶ Tela Cheia
         </button>
       </div>
     </header>
@@ -2210,8 +2269,9 @@
             <label style="font-size: 0.78rem; font-weight: 800;">Transferir bairro (opcional):</label>
             <select id="tradeProp" class="field-select" style="margin-top: 4px;">
               <option value="">Nenhum</option>
-              ${BOARD_SPACES.filter(s => s.type === 'prop' && ownership[s.id]).map(s => {
-                const owner = players.find(p => p.id === ownership[s.id].ownerId);
+              ${BOARD_SPACES.filter(s => s.type === 'prop' && ownership[String(s.id)]).map(s => {
+                const own = ownership[String(s.id)];
+                const owner = players.find(p => Number(p.id) === Number(own.ownerId));
                 return `<option value="${s.id}">${s.name} (de ${owner ? owner.name : ''})</option>`;
               }).join('')}
             </select>
@@ -2234,8 +2294,8 @@
         showToast('Escolha dois jogadores diferentes!');
         return;
       }
-      const from = players.find(p => p.id === fromId);
-      const to = players.find(p => p.id === toId);
+      const from = players.find(p => Number(p.id) === fromId);
+      const to = players.find(p => Number(p.id) === toId);
       if (!from || !to) return;
 
       if (amount > 0 && digitalMoney) {
@@ -2243,11 +2303,13 @@
         to.money += amount;
       }
       let extra = '';
-      if (propId) {
-        const s = BOARD_SPACES.find(sp => sp.id === Number(propId));
-        if (s && ownership[s.id]) {
-          ownership[s.id].ownerId = to.id;
-          extra = ` e passou <b>${s.name}</b>`;
+      if (propId !== '') {
+        const numPropId = Number(propId);
+        const s = BOARD_SPACES.find(sp => sp.id === numPropId);
+        if (s) {
+          const existing = ownership[numPropId] || ownership[String(numPropId)] || { ownerId: to.id, level: 0 };
+          ownership[numPropId] = { ...existing, ownerId: Number(to.id) };
+          extra = ` e transferiu <b>${s.name}</b>`;
         }
       }
       addLog(`🤝 Acordo: <b>${from.name}</b> pagou <b>${formatMoney(amount)}</b> para <b>${to.name}</b>${extra}.`);
@@ -2255,6 +2317,18 @@
       closeModal('tradeModal');
       renderBoard();
       renderPlayers();
+      showToast('✅ Acordo realizado com sucesso!');
+    }
+
+    function toggleBoardFullscreen() {
+      const isFull = document.body.classList.toggle('board-fullscreen');
+      try {
+        if (isFull && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (!isFull && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (_) {}
     }
 
     function toggleMoneyMode() {
