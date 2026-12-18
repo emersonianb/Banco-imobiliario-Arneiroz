@@ -963,6 +963,9 @@
         <button id="fullscreenBoardBtn" class="cozy-btn btn-cream" onclick="toggleBoardFullscreen()" title="Ver apenas o tabuleiro e dados em tela cheia">
           ⛶ Tela Cheia
         </button>
+        <button class="cozy-btn btn-butter" onclick="openRankingModal()" title="Ver ranking por patrimônio ou encerrar a partida">
+          🏆 Ranking / Fim
+        </button>
       </div>
     </header>
 
@@ -1123,7 +1126,7 @@
         <div class="cozy-card panel">
           <div class="panel-header">
             <h3>🎮 Jogadores</h3>
-            <span class="pill-tag">Início: R$ 200.000</span>
+            <span class="pill-tag">Início: R$ 500.000</span>
           </div>
           <div id="playersList" class="players-list"></div>
         </div>
@@ -1476,7 +1479,9 @@
         ...p,
         id: Number(p.id),
         money: Number(p.money),
-        pos: Number(p.pos) || 0
+        pos: Number(p.pos) || 0,
+        jailTurns: Number(p.jailTurns) || 0,
+        bankrupt: Boolean(p.bankrupt)
       })) : players;
       ownership = normalizeOwnership(data.ownership || {});
       currentPlayerIndex = Number(data.currentPlayerIndex) || 0;
@@ -1666,24 +1671,24 @@
         const ownedCount = Object.values(ownership).filter(o => o.ownerId === p.id).length;
         const canSeeBalance = currentRole === 'admin' || p.id === activeViewerPlayerId;
         return `
-          <div class="player-row ${isCurrent ? 'is-active' : ''}">
+          <div class="player-row ${isCurrent ? 'is-active' : ''}" style="${p.bankrupt ? 'opacity: 0.55; filter: grayscale(0.6);' : ''}">
             <div class="flex-row" style="min-width: 0;">
               <div class="avatar-circle" style="background:${p.color};">${getInitials(p.name)}</div>
               <div style="min-width: 0;">
                 <div class="font-display" style="font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                  ${p.name} ${p.inJail ? '🚓' : ''}
+                  ${p.name} ${p.bankrupt ? '💀' : (p.inJail ? '🚓' : '')}
                   ${p.id === activeViewerPlayerId && currentRole === 'player' ? '<span class="pill-tag" style="background: var(--lilac); color: var(--lilac-deep); margin-left: 4px;">Você</span>' : ''}
                 </div>
                 <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">
-                  ${ownedCount} bairro(s) • Casa ${p.pos}
+                  ${p.bankrupt ? 'Faliu / Eliminado' : `${ownedCount} bairro(s) • Casa ${p.pos}`}
                 </div>
               </div>
             </div>
             <div style="text-align: right; flex-shrink: 0;">
               <div class="font-display" style="font-weight: 700; font-size: 0.88rem;">
-                ${canSeeBalance ? formatMoney(p.money) : '🔒 Privado'}
+                ${p.bankrupt ? 'R$ 0' : (canSeeBalance ? formatMoney(p.money) : '🔒 Privado')}
               </div>
-              ${isCurrent ? '<span class="pill-tag" style="background: var(--sage-strong); color: var(--sage-deep); font-size: 0.62rem;">Vez dele</span>' : ''}
+              ${isCurrent && !p.bankrupt ? '<span class="pill-tag" style="background: var(--sage-strong); color: var(--sage-deep); font-size: 0.62rem;">Vez dele</span>' : ''}
             </div>
           </div>
         `;
@@ -1892,13 +1897,31 @@
         if (player.getOutJailCards > 0) {
           player.getOutJailCards--;
           player.inJail = false;
+          player.jailTurns = 0;
           addLog(`⚖️ <b>${player.name}</b> usou o <b>Habeas Corpus</b> e saiu da Cadeia!`);
         } else if (v1 === v2) {
           player.inJail = false;
+          player.jailTurns = 0;
           addLog(`🎉 <b>${player.name}</b> tirou dados iguais e saiu da Cadeia!`);
         } else {
-          player.inJail = false;
-          addLog(`🚓 <b>${player.name}</b> cumpriu a vez na Cadeia e já pode jogar na próxima.`);
+          player.jailTurns = Math.max(0, (Number(player.jailTurns) || 1) - 1);
+          if (player.jailTurns <= 0) {
+            player.inJail = false;
+            player.jailTurns = 0;
+            addLog(`🚓 <b>${player.name}</b> cumpriu as 5 rodadas na Cadeia e já pode jogar na próxima!`);
+            showActionModal(
+              '🔓 Liberado da Cadeia!',
+              `<b>${player.name}</b> cumpriu as 5 rodadas sem jogar e está livre para a próxima rodada!`,
+              `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">OK</button>`
+            );
+          } else {
+            addLog(`🚓 <b>${player.name}</b> está preso(a)! Faltam <b>${player.jailTurns} rodada(s)</b> sem jogar.`);
+            showActionModal(
+              '🚓 Preso na Cadeia!',
+              `<b>${player.name}</b> não tirou dados iguais e continua preso(a).<br/>Faltam <b>${player.jailTurns} rodada(s)</b> sem jogar.`,
+              `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
+            );
+          }
           isRolling = false;
           hasRolledThisTurn = true;
           saveRoomState();
@@ -1985,6 +2008,7 @@
             `Você caiu no bairro de <b>${owner ? owner.name : ''}</b> (${lvl.label}).<br/>Aluguel: <b>${formatMoney(rent)}</b>.${!digitalMoney ? '<br/><small>(Modo Dinheiro de Papel: entregue as notas!)</small>' : ''}`,
             `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
           );
+          checkBankruptcyAndWinner();
         } else {
           openDeedModal(space.id);
         }
@@ -2000,16 +2024,42 @@
           `Pague <b>${formatMoney(space.amount)}</b> ao Banco.`,
           `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
         );
+        checkBankruptcyAndWinner();
       } else if (space.type === 'gotojail') {
         player.pos = 8;
         player.inJail = true;
-        addLog(`🚨 <b>${player.name}</b> foi direto para a Cadeia!`);
+        player.jailTurns = 5;
+        addLog(`🚨 <b>${player.name}</b> foi direto para a Cadeia e ficará <b>5 rodadas</b> sem jogar!`);
         saveRoomState();
         renderBoard(player.id);
         renderPlayers();
-        showActionModal('🚨 Cadeia!', `<b>${player.name}</b> foi para a Cadeia.`, `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`);
+        showActionModal(
+          '🚨 Vá para a Cadeia!',
+          `<b>${player.name}</b> foi preso(a) e ficará <b>5 rodadas sem jogar</b> (a menos que tire dados iguais ou use um Habeas Corpus).`,
+          `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
+        );
+      } else if (space.type === 'jail') {
+        if (player.inJail) {
+          showActionModal(
+            '🚓 Cadeia',
+            `<b>${player.name}</b> está preso(a) e ficará <b>${player.jailTurns || 5} rodada(s)</b> sem jogar.`,
+            `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
+          );
+        } else {
+          addLog(`🚓 <b>${player.name}</b> está apenas de visita na Cadeia.`);
+          showActionModal(
+            '🚓 Cadeia (Só de Visita)',
+            `<b>${player.name}</b> passou na Cadeia apenas de visita e continua no jogo normalmente!`,
+            `<button class="cozy-btn btn-sky" onclick="closeModal('actionModal')">OK</button>`
+          );
+        }
       } else if (space.type === 'church') {
         addLog(`⛪ <b>${player.name}</b> descansou em paz na Igreja Matriz.`);
+        showActionModal(
+          '⛪ Igreja Matriz',
+          `<b>${player.name}</b> caiu na <b>Igreja Matriz</b>.<br/>Aqui é um lugar de paz — <b>não faz nada</b> nesta rodada, apenas descansa tranquilo!`,
+          `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Amém!</button>`
+        );
       }
     }
 
@@ -2063,82 +2113,223 @@
     }
 
     function endTurn() {
-      currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+      const alive = players.filter(p => !p.bankrupt);
+      if (alive.length <= 1) {
+        checkBankruptcyAndWinner();
+        return;
+      }
+      let next = (currentPlayerIndex + 1) % players.length;
+      let guard = 0;
+      while (players[next] && players[next].bankrupt && guard < players.length) {
+        next = (next + 1) % players.length;
+        guard++;
+      }
+      currentPlayerIndex = next;
       hasRolledThisTurn = false;
       saveRoomState();
       renderPlayers();
     }
 
     /* =====================================================================
-       SORTE OU REVÉS (WITH CARD-FLIP: PRIVATE OR PUBLIC)
+       BANKRUPTCY, NET WORTH RANKING & WINNER
        ===================================================================== */
-    function drawChanceCard(player) {
-      if (!chanceDeck.length) chanceDeck = shuffle(CHANCE_CARDS);
-      const card = chanceDeck.pop();
+    function getPlayerNetWorth(player) {
+      let total = Math.max(0, Number(player.money) || 0);
+      BOARD_SPACES.forEach(s => {
+        const own = ownership[s.id];
+        if (s.type === 'prop' && own && Number(own.ownerId) === Number(player.id)) {
+          total += Number(s.price) || 0;
+          total += (Number(own.level) || 0) * (Number(s.buildCost) || 0);
+        }
+      });
+      return total;
+    }
 
-      const body = document.getElementById('actionModalBody');
-      body.innerHTML = `
-        <div class="flip-card">
-          <div style="font-size: 2.6rem; margin-bottom: 6px;">❓</div>
-          <h3 style="font-size: 1.3rem; margin-bottom: 6px;">Carta de Sorte ou Revés!</h3>
-          <p style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 14px;">
-            <b>${player.name}</b> caiu em uma casa surpresa. Como deseja revelar?
-          </p>
-          <div class="flex-row flex-wrap" style="justify-content: center;">
-            <button id="revealPrivateBtn" class="cozy-btn btn-lilac">🔒 Abrir em privado</button>
-            <button id="revealPublicBtn" class="cozy-btn btn-butter">👀 Mostrar para todos</button>
+    function checkBankruptcyAndWinner() {
+      if (!digitalMoney) return;
+      let changed = false;
+
+      players.forEach(p => {
+        if (!p.bankrupt && Number(p.money) < 0) {
+          p.bankrupt = true;
+          p.money = 0;
+          changed = true;
+          // Devolve todas as propriedades ao Banco
+          Object.keys(ownership).forEach(k => {
+            if (ownership[k] && Number(ownership[k].ownerId) === Number(p.id)) {
+              delete ownership[k];
+            }
+          });
+          addLog(`💀 <b>${p.name}</b> faliu e foi eliminado(a)! Suas propriedades voltaram para o Banco.`);
+        }
+      });
+
+      if (changed) {
+        // Se o jogador atual faliu, pula para o próximo ativo
+        if (players[currentPlayerIndex] && players[currentPlayerIndex].bankrupt) {
+          const aliveIdx = players.findIndex(p => !p.bankrupt);
+          if (aliveIdx !== -1) currentPlayerIndex = aliveIdx;
+        }
+        saveRoomState();
+        renderBoard();
+        renderPlayers();
+      }
+
+      const alive = players.filter(p => !p.bankrupt);
+      if (players.length >= 2 && alive.length === 1) {
+        const winner = alive[0];
+        const worth = getPlayerNetWorth(winner);
+        addLog(`🏆 <b>${winner.name}</b> venceu o Banco Imobiliário de Arneiroz com patrimônio de <b>${formatMoney(worth)}</b>!`);
+        saveRoomState();
+        showActionModal(
+          `🏆 Temos um(a) Campeão(ã)!`,
+          `<div style="text-align:center;">
+            <div style="font-size: 3rem; margin-bottom: 6px;">🎉🏆🎉</div>
+            <div class="font-display" style="font-size: 1.5rem; margin-bottom: 6px;"><b>${winner.name}</b> venceu a partida!</div>
+            <p style="font-size: 0.9rem;">Patrimônio final: <b>${formatMoney(worth)}</b></p>
+          </div>`,
+          `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Fechar</button>
+           <button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); openSetupModal();">🔄 Nova Partida</button>`
+        );
+      }
+    }
+
+    function openRankingModal() {
+      const ranked = [...players].sort((a, b) => {
+        if (a.bankrupt !== b.bankrupt) return a.bankrupt ? 1 : -1;
+        return getPlayerNetWorth(b) - getPlayerNetWorth(a);
+      });
+      const medals = ['🥇', '🥈', '🥉'];
+      const rows = ranked.map((p, idx) => `
+        <div class="player-row ${idx === 0 && !p.bankrupt ? 'is-active' : ''}" style="margin-bottom: 6px; ${p.bankrupt ? 'opacity: 0.55;' : ''}">
+          <div class="flex-row">
+            <span style="font-size: 1.2rem; width: 24px; text-align: center;">${p.bankrupt ? '💀' : (medals[idx] || (idx + 1) + 'º')}</span>
+            <div class="avatar-circle" style="background:${p.color}; width: 30px; height: 30px; font-size: 0.7rem;">${getInitials(p.name)}</div>
+            <div>
+              <div class="font-display" style="font-weight: 700;">${p.name}</div>
+              <div style="font-size: 0.7rem; font-weight: 700; color: var(--ink-muted);">
+                ${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}
+              </div>
+            </div>
           </div>
+          <div class="font-display" style="font-weight: 700; font-size: 0.9rem;">
+            ${p.bankrupt ? '—' : formatMoney(getPlayerNetWorth(p))}
+          </div>
+        </div>
+      `).join('');
+
+      showActionModal(
+        '🏆 Ranking por Patrimônio',
+        `<div style="margin-bottom: 8px; font-size: 0.78rem; color: var(--ink-muted);">Soma dinheiro em caixa + valor dos bairros + construções.</div>${rows}`,
+        `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Continuar Jogando</button>
+         <button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); openSetupModal();">🔄 Nova Partida</button>`
+      );
+    }
+
+    /* =====================================================================
+       MODALS: ACTION, SORTE OU REVÉS, DEED, ALL CARDS, PRIVATE HAND, TRADE
+       ===================================================================== */
+    function showActionModal(title, htmlBody, buttonsHtml = '') {
+      const body = document.getElementById('actionModalBody');
+      if (!body) return;
+      body.innerHTML = `
+        <h3 style="font-size: 1.25rem; margin-bottom: 10px;">${title}</h3>
+        <div style="font-size: 0.88rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px;">
+          ${htmlBody}
+        </div>
+        <div class="flex-row flex-wrap" style="justify-content: flex-end;">
+          ${buttonsHtml || `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`}
         </div>
       `;
       document.getElementById('actionModal').classList.remove('hidden');
-
-      const reveal = (isPrivate) => {
-        applyChanceEffect(player, card, isPrivate);
-        body.innerHTML = `
-          <div class="flip-card revealed">
-            <span class="pill-tag" style="margin-bottom: 8px; display: inline-block; background: ${isPrivate ? 'var(--lilac)' : 'var(--butter)'};">
-              ${isPrivate ? '🔒 Visão Privada' : '👀 Visível para Todos'}
-            </span>
-            <div style="font-size: 2.6rem; margin-bottom: 4px;">${card.icon}</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">${card.title}</h3>
-            <p style="font-size: 0.88rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px;">${card.text}</p>
-            <button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">OK</button>
-          </div>
-        `;
-      };
-
-      document.getElementById('revealPrivateBtn').onclick = () => reveal(true);
-      document.getElementById('revealPublicBtn').onclick = () => reveal(false);
     }
 
-    function applyChanceEffect(player, card, isPrivate) {
-      if (card.kind === 'gain') {
-        if (digitalMoney) player.money += card.amount;
-      } else if (card.kind === 'pay') {
-        if (digitalMoney) player.money -= card.amount;
-      } else if (card.kind === 'payAll') {
-        players.forEach(other => {
-          if (other.id !== player.id && digitalMoney) {
-            player.money -= card.amount;
-            other.money += card.amount;
-          }
-        });
-      } else if (card.kind === 'gainAll') {
-        players.forEach(other => {
-          if (other.id !== player.id && digitalMoney) {
-            other.money -= card.amount;
-            player.money += card.amount;
-          }
-        });
+    function drawChanceCard(player) {
+      if (!chanceDeck.length) chanceDeck = shuffle(CHANCE_CARDS);
+      const card = chanceDeck.pop();
+      window.__pendingChanceCard = card;
+      window.__pendingChancePlayerId = player.id;
+
+      document.getElementById('actionModalBody').innerHTML = `
+        <div class="flip-card">
+          <div style="font-size: 2.5rem; margin-bottom: 6px;">❓</div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 4px;">Sorte ou Revés!</h3>
+          <p style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">
+            <b>${player.name}</b> caiu em uma casa surpresa de Arneiroz.
+          </p>
+        </div>
+        <div class="flex-row flex-wrap" style="justify-content: center; margin-top: 14px;">
+          <button class="cozy-btn btn-butter" onclick="revealChanceCard(false)">👁️ Mostrar para Todos</button>
+          <button class="cozy-btn btn-lilac" onclick="revealChanceCard(true)">🔒 Ver em Privado</button>
+        </div>
+      `;
+      document.getElementById('actionModal').classList.remove('hidden');
+    }
+
+    function revealChanceCard(isPrivate) {
+      const card = window.__pendingChanceCard;
+      const player = players.find(p => Number(p.id) === Number(window.__pendingChancePlayerId));
+      if (!card || !player) return;
+
+      document.getElementById('actionModalBody').innerHTML = `
+        <div class="flip-card revealed">
+          <div style="font-size: 2.4rem; margin-bottom: 6px;">${card.icon}</div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 6px;">${card.title}</h3>
+          <p style="font-size: 0.85rem; font-weight: 700; color: var(--ink); line-height: 1.45;">
+            ${card.text}
+          </p>
+        </div>
+        <div class="flex-row flex-wrap" style="justify-content: flex-end; margin-top: 14px;">
+          <button class="cozy-btn btn-sage" onclick="applyChanceEffect(${player.id}, ${card.id}, ${isPrivate ? 'true' : 'false'}); closeModal('actionModal');">
+            ✅ Aplicar Efeito
+          </button>
+        </div>
+      `;
+    }
+
+    function testChanceCard(cardId) {
+      const player = players[currentPlayerIndex];
+      if (!player) return;
+      closeModal('allCardsModal');
+      applyChanceEffect(player.id, cardId, false);
+      const card = CHANCE_CARDS.find(c => c.id === cardId);
+      if (card) {
+        showActionModal(
+          `🧪 Teste: ${card.icon} ${card.title}`,
+          `Aplicado em <b>${player.name}</b>:<br/>${card.text}`,
+          `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
+        );
+      }
+    }
+
+    function applyChanceEffect(playerId, cardId, isPrivate = false) {
+      const player = players.find(p => Number(p.id) === Number(playerId));
+      const card = CHANCE_CARDS.find(c => c.id === Number(cardId));
+      if (!player || !card) return;
+
+      if (card.kind === 'gain' && digitalMoney) {
+        player.money = Number(player.money) + Number(card.amount);
+      } else if (card.kind === 'pay' && digitalMoney) {
+        player.money = Number(player.money) - Number(card.amount);
+      } else if (card.kind === 'payAll' && digitalMoney) {
+        const others = players.filter(p => Number(p.id) !== Number(player.id) && !p.bankrupt);
+        others.forEach(o => { o.money = Number(o.money) + Number(card.amount); });
+        player.money = Number(player.money) - Number(card.amount) * others.length;
+      } else if (card.kind === 'gainAll' && digitalMoney) {
+        const others = players.filter(p => Number(p.id) !== Number(player.id) && !p.bankrupt);
+        others.forEach(o => { o.money = Number(o.money) - Number(card.amount); });
+        player.money = Number(player.money) + Number(card.amount) * others.length;
       } else if (card.kind === 'moveBack') {
-        player.pos = (player.pos - card.steps + BOARD_SPACES.length) % BOARD_SPACES.length;
+        const steps = Number(card.steps) || 3;
+        player.pos = (Number(player.pos) - steps + BOARD_SPACES.length) % BOARD_SPACES.length;
       } else if (card.kind === 'moveTo') {
-        player.pos = card.target;
+        player.pos = Number(card.target);
       } else if (card.kind === 'jail') {
         player.pos = 8;
         player.inJail = true;
+        player.jailTurns = 5;
       } else if (card.kind === 'habeas') {
-        player.getOutJailCards = (player.getOutJailCards || 0) + 1;
+        player.getOutJailCards = (Number(player.getOutJailCards) || 0) + 1;
       }
 
       addLog(isPrivate
@@ -2148,18 +2339,7 @@
       saveRoomState();
       renderBoard(player.id);
       renderPlayers();
-    }
-
-    /* =====================================================================
-       MODALS: DEED, ALL CARDS, PRIVATE HAND, TRADE, SETUP
-       ===================================================================== */
-    function showActionModal(title, htmlText, buttonsHtml) {
-      document.getElementById('actionModalBody').innerHTML = `
-        <h3 style="font-size: 1.25rem; margin-bottom: 8px;">${title}</h3>
-        <p style="font-size: 0.88rem; font-weight: 700; color: var(--ink-muted); line-height: 1.5; margin-bottom: 16px;">${htmlText}</p>
-        <div class="flex-row flex-wrap" style="justify-content: flex-end;">${buttonsHtml || ''}</div>
-      `;
-      document.getElementById('actionModal').classList.remove('hidden');
+      checkBankruptcyAndWinner();
     }
 
     function openDeedModal(spaceId) {
@@ -2227,10 +2407,15 @@
         `).join('');
       } else {
         box.innerHTML = CHANCE_CARDS.map(c => `
-          <div class="cozy-card-sm" style="padding: 14px; background: var(--butter-soft);">
-            <div style="font-size: 1.7rem; margin-bottom: 4px;">${c.icon}</div>
-            <div class="font-display" style="font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;">${c.title}</div>
-            <p style="font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); line-height: 1.4;">${c.text}</p>
+          <div class="cozy-card-sm" style="padding: 14px; background: var(--butter-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div style="font-size: 1.7rem; margin-bottom: 4px;">${c.icon}</div>
+              <div class="font-display" style="font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;">${c.title}</div>
+              <p style="font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); line-height: 1.4;">${c.text}</p>
+            </div>
+            <button class="cozy-btn btn-sage" style="width: 100%; font-size: 0.75rem; padding: 6px 10px;" onclick="testChanceCard(${c.id})">
+              🧪 Testar no jogador da vez
+            </button>
           </div>
         `).join('');
       }
@@ -2270,13 +2455,13 @@
       body.innerHTML = `
         <div class="two-col-grid">
           <div>
-            <label style="font-size: 0.78rem; font-weight: 800;">Quem paga / envia:</label>
+            <label style="font-size: 0.78rem; font-weight: 800;">Quem paga / compra o bairro:</label>
             <select id="tradeFrom" class="field-select" style="margin-top: 4px;">
               ${players.map(p => `<option value="${p.id}">${p.name} (${formatMoney(p.money)})</option>`).join('')}
             </select>
           </div>
           <div>
-            <label style="font-size: 0.78rem; font-weight: 800;">Quem recebe:</label>
+            <label style="font-size: 0.78rem; font-weight: 800;">Quem recebe o dinheiro / vende:</label>
             <select id="tradeTo" class="field-select" style="margin-top: 4px;">
               ${players.map((p, i) => `<option value="${p.id}" ${i === 1 ? 'selected' : ''}>${p.name}</option>`).join('')}
             </select>
@@ -2329,10 +2514,10 @@
         const numPropId = Number(propId);
         const s = BOARD_SPACES.find(sp => sp.id === numPropId);
         if (s) {
-          const existing = ownership[numPropId] || ownership[String(numPropId)] || { ownerId: Number(to.id), level: 0 };
+          const existing = ownership[numPropId] || ownership[String(numPropId)] || { ownerId: Number(from.id), level: 0 };
           ownership = normalizeOwnership(ownership);
-          ownership[numPropId] = { ownerId: Number(to.id), level: Number(existing.level) || 0 };
-          extra = ` e transferiu <b>${s.name}</b>`;
+          ownership[numPropId] = { ownerId: Number(from.id), level: Number(existing.level) || 0 };
+          extra = ` e passou <b>${s.name}</b> para <b>${from.name}</b>`;
         }
       }
       addLog(`🤝 Acordo: <b>${from.name}</b> pagou <b>${formatMoney(amount)}</b> para <b>${to.name}</b>${extra}.`);
@@ -2398,9 +2583,10 @@
         name: (p.name || `Jogador ${i + 1}`).trim(),
         color: p.color,
         accessCode: generateAccessCode(),
-        money: 200000,
+        money: 500000,
         pos: 0,
         inJail: false,
+        jailTurns: 0,
         getOutJailCards: 0
       }));
       ownership = {};
@@ -2559,7 +2745,7 @@
           name: p.name,
           color: p.color,
           accessCode: generateAccessCode(),
-          money: 200000,
+          money: 500000,
           pos: 0,
           inJail: false,
           getOutJailCards: 0
