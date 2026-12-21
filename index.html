@@ -1323,8 +1323,19 @@
         </div>
 
         <!-- Player Join -->
-        <div class="field-input" style="display:none;"></div>
-        <div id="joinErrorMsg" class="hidden" style="color: #B54C56; font-size: 0.76rem; font-weight: 800; margin-top: 6px;"></div>
+        <div class="cozy-card-sm" style="padding: 18px; background: var(--lilac-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 6px;">🎮</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Entrar como Jogador</h3>
+            <p style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); line-height: 1.45; margin-bottom: 10px;">
+              Digite o código da sala e seu código pessoal de 4 caracteres enviado pelo Admin.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <input id="joinRoomInput" class="field-input" type="text" placeholder="Código da Sala (ex: ARN-482)" style="text-transform: uppercase;" />
+              <input id="joinAccessInput" class="field-input" type="text" maxlength="4" placeholder="Seu Código Pessoal (ex: A7K2)" style="text-transform: uppercase;" />
+              <input id="joinNameInput" class="field-input" type="text" placeholder="Seu Nome (opcional)" />
+            </div>
+            <div id="joinErrorMsg" class="hidden" style="color: #B54C56; font-size: 0.76rem; font-weight: 800; margin-top: 6px;"></div>
           </div>
           <button class="cozy-btn btn-lilac" style="width: 100%; padding: 12px;" onclick="joinAsPlayer()">
             🚪 Entrar na Minha Visão
