@@ -1100,6 +1100,9 @@
         <button class="cozy-btn btn-coral" onclick="openTradeModal()">
           🤝 Negociar
         </button>
+        <button class="cozy-btn btn-sky" onclick="openLoanModal()" title="Pedir ou pagar empréstimo do Banco">
+          🏦 Empréstimo
+        </button>
         <button id="adminSetupTopBtn" class="cozy-btn btn-sky hidden" onclick="openSetupModal()">
           ⚙️ Configurar Sala
         </button>
@@ -1453,6 +1456,17 @@
     </div>
   </div>
 
+  <!-- MODAL: LOAN (EMPRÉSTIMOS DO BANCO) -->
+  <div id="loanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('loanModal')">
+    <div class="cozy-card modal-box" style="max-width: 520px;">
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <h3>🏦 Empréstimos do Banco</h3>
+        <button class="cozy-btn btn-coral close-btn" onclick="closeModal('loanModal')">✕</button>
+      </div>
+      <div id="loanModalBody"></div>
+    </div>
+  </div>
+
   <script>
     /* =====================================================================
        DATA: 32 SPACES OF ARNEIROZ (22 PROPERTIES + 10 SPECIALS)
@@ -1582,8 +1596,8 @@
       cloudUnsubscribe = window.__arneirozCloud.subscribeRoom(cleanCode, (remoteData) => {
         if (!remoteData) return;
         const remoteVer = Number(remoteData.stateVersion) || 0;
-        if (remoteVer && stateVersion && remoteVer < stateVersion) {
-          return; // Ignore older cloud echo so money/trades never revert
+        if (remoteVer && stateVersion && remoteVer <= stateVersion) {
+          return; // Ignora ecos antigos ou da mesma versão para não resetar saldo/bairros
         }
         isApplyingRemote = true;
         applyLoadedState(remoteData);
@@ -1680,6 +1694,7 @@
         ...p,
         id: Number(p.id),
         money: Number(p.money),
+        debt: Number(p.debt) || 0,
         pos: Number(p.pos) || 0,
         jailTurns: Number(p.jailTurns) || 0,
         bankrupt: Boolean(p.bankrupt),
@@ -1958,7 +1973,7 @@
                   ${p.id === activeViewerPlayerId && currentRole === 'player' ? '<span class="pill-tag" style="background: var(--lilac); color: var(--lilac-deep); margin-left: 4px;">Você</span>' : ''}
                 </div>
                 <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">
-                  ${p.bankrupt ? 'Faliu / Eliminado' : `${ownedCount} bairro(s) • Casa ${p.pos}`}
+                  ${p.bankrupt ? 'Faliu / Eliminado' : `${ownedCount} bairro(s) • Casa ${p.pos}${Number(p.debt) > 0 ? ` • <span style="color:#B54C56;">Dívida: ${formatMoney(p.debt)}</span>` : ''}`}
                 </div>
               </div>
             </div>
@@ -2220,7 +2235,16 @@
       for (let i = 0; i < total; i++) {
         player.pos = (player.pos + 1) % BOARD_SPACES.length;
         if (player.pos === 0) {
-          if (digitalMoney) player.money += 25000;
+          if (digitalMoney) {
+            player.money = Number(player.money) + 25000;
+            const currentDebt = Number(player.debt) || 0;
+            if (currentDebt > 0) {
+              const installment = Math.min(currentDebt, 15000);
+              player.money = Number(player.money) - installment;
+              player.debt = currentDebt - installment;
+              addLog(`🏦 Banco descontou <b>${formatMoney(installment)}</b> da dívida de <b>${player.name}</b> (restante: <b>${formatMoney(player.debt)}</b>).`);
+            }
+          }
           addLog(`🏁 <b>${player.name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!`);
         }
         renderBoard(player.id);
@@ -2351,16 +2375,18 @@
     }
 
     function buyProperty(playerId, spaceId) {
-      const player = players.find(p => p.id === playerId);
-      const space = BOARD_SPACES.find(s => s.id === spaceId);
+      const player = players.find(p => Number(p.id) === Number(playerId));
+      const space = BOARD_SPACES.find(s => Number(s.id) === Number(spaceId));
       if (!player || !space) return;
-      if (digitalMoney && player.money < space.price) {
+      const currentMoney = Number(player.money) || 0;
+      const price = Number(space.price) || 0;
+      if (digitalMoney && currentMoney < price) {
         showToast('💸 Saldo insuficiente!');
         return;
       }
-      if (digitalMoney) player.money -= space.price;
-      ownership[space.id] = { ownerId: player.id, level: 0 };
-      addLog(`🏡 <b>${player.name}</b> comprou <b>${space.name}</b> por <b>${formatMoney(space.price)}</b>!`);
+      if (digitalMoney) player.money = currentMoney - price;
+      ownership[space.id] = { ownerId: Number(player.id), level: 0 };
+      addLog(`🏡 <b>${player.name}</b> comprou <b>${space.name}</b> por <b>${formatMoney(price)}</b>!`);
       saveRoomState();
       closeModal('actionModal');
       renderBoard();
@@ -2368,10 +2394,10 @@
     }
 
     function upgradeProperty(spaceId) {
-      const space = BOARD_SPACES.find(s => s.id === spaceId);
+      const space = BOARD_SPACES.find(s => Number(s.id) === Number(spaceId));
       const own = ownership[spaceId];
       if (!space || !own) return;
-      const owner = players.find(p => p.id === own.ownerId);
+      const owner = players.find(p => Number(p.id) === Number(own.ownerId));
       if (!owner) return;
 
       // Strict Monopoly Rule check
@@ -2385,11 +2411,13 @@
         showToast('🏬 Já está no nível máximo (Shopping)!');
         return;
       }
-      if (digitalMoney && owner.money < space.buildCost) {
+      const ownerMoney = Number(owner.money) || 0;
+      const buildCost = Number(space.buildCost) || 0;
+      if (digitalMoney && ownerMoney < buildCost) {
         showToast('💸 Saldo insuficiente para construir!');
         return;
       }
-      if (digitalMoney) owner.money -= space.buildCost;
+      if (digitalMoney) owner.money = ownerMoney - buildCost;
       own.level++;
       const lvl = BUILDING_LEVELS[own.level];
       addLog(`${lvl.icon} <b>${owner.name}</b> construiu <b>${lvl.label}</b> em <b>${space.name}</b>!`);
@@ -2421,7 +2449,7 @@
        BANKRUPTCY, NET WORTH RANKING & WINNER
        ===================================================================== */
     function getPlayerNetWorth(player) {
-      let total = Math.max(0, Number(player.money) || 0);
+      let total = Math.max(0, Number(player.money) || 0) - (Number(player.debt) || 0);
       BOARD_SPACES.forEach(s => {
         const own = ownership[s.id];
         if (s.type === 'prop' && own && Number(own.ownerId) === Number(player.id)) {
@@ -2827,14 +2855,93 @@
       showToast('✅ Acordo realizado com sucesso!');
     }
 
-    function toggleBoardFullscreen() {
-      const isFull = document.body.classList.toggle('board-fullscreen');
-      try {
-        if (isFull && document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        } else if (!isFull && document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
-        }
+    function openLoanModal() {
+      const body = document.getElementById('loanModalBody');
+      if (!body) return;
+      const selectablePlayers = currentRole === 'admin'
+        ? players.filter(p => !p.bankrupt)
+        : players.filter(p => Number(p.id) === Number(activeViewerPlayerId) && !p.bankrupt);
+
+      if (!selectablePlayers.length) {
+        body.innerHTML = `<p style="font-weight:700;">Nenhum jogador disponível para empréstimo.</p>`;
+        document.getElementById('loanModal').classList.remove('hidden');
+        return;
+      }
+
+      body.innerHTML = `
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 12px;">
+          O Banco cobra <b>20% de juros</b> no empréstimo. Ao passar pelo <b>Ponto de Partida</b>, até <b>R$ 15.000</b> são descontados automaticamente para pagar a dívida (ou você pode quitar aqui quando quiser).
+        </div>
+        <div style="margin-bottom: 10px;">
+          <label style="font-size: 0.78rem; font-weight: 800;">Jogador:</label>
+          <select id="loanPlayerId" class="field-select" style="margin-top: 4px;" onchange="updateLoanInfo()">
+            ${selectablePlayers.map(p => `<option value="${p.id}">${p.name} — Dívida: ${formatMoney(p.debt || 0)}</option>`).join('')}
+          </select>
+        </div>
+        <div id="loanStatusBox" style="background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700;"></div>
+        <div class="two-col-grid">
+          <div class="cozy-card-sm" style="padding: 12px;">
+            <div class="font-display" style="font-weight: 700; margin-bottom: 6px;">💰 Pedir Empréstimo</div>
+            <label style="font-size: 0.74rem; font-weight: 800;">Valor desejado (R$):</label>
+            <input id="loanTakeAmount" class="field-input" type="number" value="50000" min="5000" step="5000" style="margin-top: 4px; margin-bottom: 8px;" />
+            <button class="cozy-btn btn-sage" style="width: 100%;" onclick="takeBankLoan()">Pegar (+20% juros)</button>
+          </div>
+          <div class="cozy-card-sm" style="padding: 12px;">
+            <div class="font-display" style="font-weight: 700; margin-bottom: 6px;">💳 Pagar Dívida</div>
+            <label style="font-size: 0.74rem; font-weight: 800;">Valor a pagar (R$):</label>
+            <input id="loanPayAmount" class="field-input" type="number" value="25000" min="1000" step="1000" style="margin-top: 4px; margin-bottom: 8px;" />
+            <button class="cozy-btn btn-butter" style="width: 100%;" onclick="payBankLoan()">Pagar ao Banco</button>
+          </div>
+        </div>
+      `;
+      updateLoanInfo();
+      document.getElementById('loanModal').classList.remove('hidden');
+    }
+
+    function updateLoanInfo() {
+      const pid = Number(document.getElementById('loanPlayerId')?.value);
+      const box = document.getElementById('loanStatusBox');
+      const p = players.find(pl => Number(pl.id) === pid);
+      if (!box || !p) return;
+      const debt = Number(p.debt) || 0;
+      box.innerHTML = `
+        <div class="flex-between"><span>Saldo em caixa:</span><b>${formatMoney(p.money)}</b></div>
+        <div class="flex-between" style="margin-top: 4px;"><span>Dívida atual com o Banco:</span><b style="color:${debt > 0 ? '#B54C56' : 'var(--sage-deep)'};">${formatMoney(debt)}</b></div>
+      `;
+    }
+
+    function takeBankLoan() {
+      const pid = Number(document.getElementById('loanPlayerId')?.value);
+      const amount = Number(document.getElementById('loanTakeAmount')?.value) || 0;
+      const p = players.find(pl => Number(pl.id) === pid);
+      if (!p || amount <= 0) return showToast('Informe um valor válido!');
+      const totalWithInterest = Math.round(amount * 1.2);
+      p.money = Number(p.money) + amount;
+      p.debt = (Number(p.debt) || 0) + totalWithInterest;
+      addLog(`🏦 <b>${p.name}</b> pegou empréstimo de <b>${formatMoney(amount)}</b> (total a pagar com 20% juros: <b>${formatMoney(totalWithInterest)}</b>).`);
+      saveRoomState();
+      renderPlayers();
+      updateLoanInfo();
+      showToast(`💰 Empréstimo de ${formatMoney(amount)} liberado!`);
+    }
+
+    function payBankLoan() {
+      const pid = Number(document.getElementById('loanPlayerId')?.value);
+      const rawPay = Number(document.getElementById('loanPayAmount')?.value) || 0;
+      const p = players.find(pl => Number(pl.id) === pid);
+      if (!p || rawPay <= 0) return showToast('Informe um valor válido!');
+      const currentDebt = Number(p.debt) || 0;
+      if (currentDebt <= 0) return showToast('Você não tem dívidas com o Banco!');
+      const pay = Math.min(rawPay, currentDebt);
+      if (digitalMoney && Number(p.money) < pay) return showToast('💸 Saldo insuficiente para pagar esse valor!');
+      if (digitalMoney) p.money = Number(p.money) - pay;
+      p.debt = currentDebt - pay;
+      addLog(`💳 <b>${p.name}</b> pagou <b>${formatMoney(pay)}</b> da dívida com o Banco (restante: <b>${formatMoney(p.debt)}</b>).`);
+      saveRoomState();
+      renderPlayers();
+      updateLoanInfo();
+      showToast(`✅ Pago ${formatMoney(pay)} ao Banco!`);
+    }
       } catch (_) {}
     }
 
@@ -3081,7 +3188,8 @@
       if (e.key === STORAGE_KEY && e.newValue) {
         try {
           const data = JSON.parse(e.newValue);
-          if (data && data.roomCode === roomCode) {
+          const remoteVer = Number(data.stateVersion) || 0;
+          if (data && data.roomCode === roomCode && (!remoteVer || !stateVersion || remoteVer > stateVersion)) {
             applyLoadedState(data);
             renderDie('die1', lastDie1);
             renderDie('die2', lastDie2);
