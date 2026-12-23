@@ -6,68 +6,71 @@
   <title>Banco Imobiliário de Arneiroz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Shrikhand&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       TABLETOP PASTEL THEME (CLARO + MODO NOTURNO) — 100% EMBEDDED CSS
+       RETRO 60s CARTOON THEME (CLARO + MODO NOTURNO) — 100% EMBEDDED CSS
        ===================================================================== */
     :root {
-      --bg-cream: #F8F3E8;
-      --bg-cream-2: #EFE8D8;
-      --surface: #FFFCF6;
-      --surface-alt: #F4EDE0;
+      --bg-cream: #F6EED4;
+      --bg-cream-2: #EDE1BE;
+      --surface: #FFFDF5;
+      --surface-alt: #F4E9C9;
       --sage: #D8E8D6;
-      --sage-strong: #BCE0C5;
-      --sage-deep: #2C5E3F;
-      --butter: #F6D87B;
-      --butter-soft: #FDF3D0;
-      --butter-deep: #6B5215;
-      --coral: #F2B5BC;
-      --coral-deep: #7A2F3A;
-      --terracotta: #E8A87C;
-      --sky: #B8DCF0;
-      --lilac: #D3C1F5;
-      --lilac-soft: #EEE7FA;
-      --lilac-deep: #4A3775;
-      --ink: #3E332B;
-      --ink-muted: #76675C;
-      --border: #DFD4C0;
-      --border-strong: #CBBBA0;
-      --shadow-card: 0 8px 24px rgba(62, 51, 43, 0.08);
-      --shadow-sm: 0 4px 12px rgba(62, 51, 43, 0.07);
-      --shadow-btn: 0 3px 0 rgba(62, 51, 43, 0.14);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
-      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+      --sage-strong: #629A45;
+      --sage-deep: #FFFFFF;
+      --butter: #F6C945;
+      --butter-soft: #FDF3C8;
+      --butter-deep: #1E1B18;
+      --coral: #E36B63;
+      --coral-deep: #FFFFFF;
+      --terracotta: #E8925A;
+      --sky: #5FA8C4;
+      --lilac: #9C80D4;
+      --lilac-soft: #EFE9FA;
+      --lilac-deep: #1E1B18;
+      --teal-retro: #3E7E94;
+      --ink: #1E1B18;
+      --ink-muted: #5C5248;
+      --border: #1E1B18;
+      --border-strong: #1E1B18;
+      --shadow-card: 5px 5px 0px #1E1B18;
+      --shadow-sm: 3px 3px 0px #1E1B18;
+      --shadow-btn: 3px 3px 0px #1E1B18;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-display: 'Fraunces', 'Shrikhand', Georgia, serif;
+      --font-retro: 'Shrikhand', 'Fraunces', cursive;
+      --font-body: 'Fredoka', 'Patrick Hand', system-ui, sans-serif;
     }
 
     body.dark-theme {
-      --bg-cream: #1D1B26;
-      --bg-cream-2: #282534;
-      --surface: #252230;
-      --surface-alt: #2F2B3D;
-      --sage: #2C4035;
-      --sage-strong: #395948;
-      --sage-deep: #CBEBD6;
-      --butter: #E6C165;
-      --butter-soft: #3D3522;
-      --butter-deep: #FDF0C4;
-      --coral: #C97D88;
-      --coral-deep: #FCE4E7;
-      --terracotta: #D18F67;
-      --sky: #5A829C;
-      --lilac: #8B73B8;
-      --lilac-soft: #342B47;
-      --lilac-deep: #EAE2FA;
-      --ink: #F2ECF5;
-      --ink-muted: #B8AEBE;
-      --border: #3E394E;
-      --border-strong: #524B66;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
-      --shadow-btn: 0 3px 0 rgba(0, 0, 0, 0.35);
+      --bg-cream: #1F1D24;
+      --bg-cream-2: #2A2730;
+      --surface: #2B2832;
+      --surface-alt: #35313E;
+      --sage: #2E4A36;
+      --sage-strong: #568C3B;
+      --sage-deep: #FFFDF5;
+      --butter: #E8BE42;
+      --butter-soft: #3D3520;
+      --butter-deep: #1E1B18;
+      --coral: #D15F58;
+      --coral-deep: #FFFDF5;
+      --terracotta: #D1814E;
+      --sky: #4D8DA6;
+      --lilac: #8B70C2;
+      --lilac-soft: #362E47;
+      --lilac-deep: #FFFDF5;
+      --teal-retro: #326A7D;
+      --ink: #F6EED4;
+      --ink-muted: #C2B9A5;
+      --border: #0E0D0F;
+      --border-strong: #0E0D0F;
+      --shadow-card: 5px 5px 0px #0E0D0F;
+      --shadow-sm: 3px 3px 0px #0E0D0F;
+      --shadow-btn: 3px 3px 0px #0E0D0F;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -76,8 +79,8 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg-cream);
-      background-image: radial-gradient(rgba(118, 103, 92, 0.08) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-image: radial-gradient(rgba(30, 27, 24, 0.1) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
       color: var(--ink);
       font-family: var(--font-body);
       min-height: 100vh;
@@ -85,7 +88,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     body.dark-theme {
-      background-image: radial-gradient(rgba(211, 193, 245, 0.06) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(246, 238, 212, 0.08) 1.2px, transparent 1.2px);
     }
 
     h1, h2, h3, h4, .font-display {
@@ -104,23 +107,23 @@
 
     .cozy-card {
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 3px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
     }
 
     .cozy-card-sm {
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 2.5px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
     }
 
     .cozy-btn {
-      border: 1.5px solid rgba(70, 58, 50, 0.14);
-      border-radius: 14px;
-      font-family: var(--font-display);
-      font-weight: 600;
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-weight: 700;
       font-size: 0.88rem;
       letter-spacing: 0.01em;
       padding: 8px 14px;
@@ -130,37 +133,34 @@
       justify-content: center;
       gap: 6px;
       box-shadow: var(--shadow-btn);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
       user-select: none;
     }
 
     .cozy-btn:hover:not(:disabled) {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
+      filter: brightness(1.04);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border);
     }
 
     .cozy-btn:active:not(:disabled) {
-      transform: translateY(1px);
-      box-shadow: 0 1px 0 rgba(70, 58, 50, 0.12);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border);
     }
 
     .cozy-btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
-      filter: grayscale(0.25);
+      filter: grayscale(0.3);
     }
 
-    .btn-sage { background: var(--sage-strong); color: var(--sage-deep); }
-    .btn-butter { background: var(--butter); color: #3E332B; }
-    .btn-lilac { background: var(--lilac); color: #3E332B; }
-    .btn-coral { background: var(--coral); color: #3E332B; }
-    .btn-sky { background: var(--sky); color: #243A4A; }
-    .btn-terra { background: var(--terracotta); color: #3E332B; }
+    .btn-sage { background: var(--sage-strong); color: #FFFFFF; }
+    .btn-butter { background: var(--butter); color: #1E1B18; }
+    .btn-lilac { background: var(--lilac); color: #FFFFFF; }
+    .btn-coral { background: var(--coral); color: #FFFFFF; }
+    .btn-sky { background: var(--sky); color: #FFFFFF; }
+    .btn-terra { background: var(--terracotta); color: #1E1B18; }
     .btn-cream { background: var(--bg-cream-2); color: var(--ink); }
-    body.dark-theme .btn-sky { color: #F0F7FC; }
-    body.dark-theme .btn-lilac { color: #F8F4FF; }
-    body.dark-theme .btn-coral { color: #FFF5F6; }
-    body.dark-theme .btn-terra { color: #FFF7F0; }
 
     .top-header {
       display: flex;
@@ -170,34 +170,37 @@
       gap: 12px;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 2px solid var(--border);
+      border-bottom: 3px dashed var(--border);
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-icon {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 14px;
       background: var(--butter);
-      border: 2px solid var(--border-strong);
+      border: 3px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       box-shadow: var(--shadow-sm);
+      transform: rotate(-3deg);
     }
 
     .brand-title {
-      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
-      font-weight: 700;
+      font-family: var(--font-retro);
+      font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+      font-weight: 400;
       line-height: 1.1;
       color: var(--ink);
+      text-shadow: 2px 2px 0px rgba(246, 201, 69, 0.7);
     }
 
     .brand-sub {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -210,19 +213,20 @@
     }
 
     .room-badge {
-      background: var(--butter-soft);
-      border: 1.5px solid var(--border-strong);
-      color: var(--butter-deep);
+      background: var(--butter);
+      border: 2.5px solid var(--border);
+      color: #1E1B18;
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0px var(--border);
     }
 
     .main-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 18px;
       align-items: start;
     }
 
@@ -233,10 +237,10 @@
     }
 
     .board-wrap {
-      padding: 10px;
+      padding: 12px;
       background: var(--bg-cream-2);
-      border: 2px solid var(--border-strong);
-      border-radius: 24px;
+      border: 3px solid var(--border);
+      border-radius: 22px;
       box-shadow: var(--shadow-card);
     }
 
@@ -252,14 +256,14 @@
     }
 
     @media (max-width: 640px) {
-      .board-wrap { padding: 6px; border-radius: 16px; }
+      .board-wrap { padding: 6px; border-radius: 14px; }
       .board-grid { gap: 2px; }
     }
 
     .tile {
       position: relative;
       background: var(--surface);
-      border: 1.5px solid var(--border-strong);
+      border: 2.5px solid var(--border);
       border-radius: 8px;
       padding: 3px;
       display: flex;
@@ -270,26 +274,27 @@
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 2px 2px 0px rgba(30, 27, 24, 0.25);
     }
 
     .tile:hover {
-      transform: scale(1.06);
-      z-index: 10;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transform: scale(1.07) rotate(-1deg);
+      z-index: 12;
+      box-shadow: 4px 4px 0px var(--border);
     }
 
     .tile-band {
       width: calc(100% + 6px);
-      height: 11px;
+      height: 12px;
       margin: -3px -3px 2px -3px;
-      border-bottom: 1.5px solid rgba(62, 51, 43, 0.18);
+      border-bottom: 2px solid var(--border);
       flex-shrink: 0;
     }
 
     .tile-name {
-      font-family: var(--font-display);
-      font-size: clamp(0.46rem, 0.72vw, 0.7rem);
-      font-weight: 600;
+      font-family: var(--font-body);
+      font-size: clamp(0.46rem, 0.72vw, 0.72rem);
+      font-weight: 700;
       line-height: 1.05;
       color: var(--ink);
       word-break: break-word;
@@ -300,35 +305,59 @@
     }
 
     .tile-price {
-      font-size: clamp(0.44rem, 0.65vw, 0.62rem);
-      font-weight: 800;
+      font-size: clamp(0.44rem, 0.65vw, 0.64rem);
+      font-weight: 700;
       color: var(--ink-muted);
       margin-top: 1px;
     }
 
-    .tile-corner { background: var(--bg-cream-2); justify-content: center; gap: 2px; }
-    .tile-corner-icon { font-size: clamp(0.95rem, 1.8vw, 1.55rem); line-height: 1; }
-    .tile-church { background: var(--sage); }
-    .tile-chance { background: #FFF3C4; border-color: #E2C667; }
-    body.dark-theme .tile-chance { background: #3D3522; border-color: #8F7631; }
-    .tile-tax { background: #FCE3E5; border-color: #E5B4B9; color: #5C2B32; }
-    body.dark-theme .tile-tax { background: #4A2B32; border-color: #7D444F; color: #FADADD; }
+    .tile-corner { background: var(--butter-soft); justify-content: center; gap: 2px; }
+    .tile-corner-icon { font-size: clamp(0.95rem, 1.8vw, 1.6rem); line-height: 1; }
+
+    /* Igreja Matriz — Azul-Petróleo Retrô #3E7E94 */
+    .tile-church {
+      background: #3E7E94 !important;
+      color: #FFFDF5 !important;
+    }
+    .tile-church .tile-name { color: #FFFDF5 !important; }
+
+    /* Sorte ou Revés — Verde-Retrô #629A45 com ? amarelo inclinado */
+    .tile-chance {
+      background: #629A45 !important;
+      color: #FFFDF5 !important;
+    }
+    .tile-chance .tile-name { color: #FFFDF5 !important; }
+    .tile-chance .tile-corner-icon {
+      display: inline-block;
+      color: #F6C945;
+      font-family: var(--font-retro);
+      font-size: clamp(1.1rem, 2.1vw, 1.85rem);
+      transform: rotate(-12deg);
+      text-shadow: 2px 2px 0px #1E1B18;
+    }
+
+    /* Impostos — Vermelho-Coral #E36B63 */
+    .tile-tax {
+      background: #E36B63 !important;
+      color: #FFFDF5 !important;
+    }
+    .tile-tax .tile-name, .tile-tax .tile-price { color: #FFFDF5 !important; }
 
     .tile-owner-dot {
       position: absolute;
       bottom: 3px;
       right: 3px;
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 999px;
-      border: 1.5px solid rgba(70, 58, 50, 0.45);
+      border: 2px solid #1E1B18;
     }
 
     .tile-buildings {
       position: absolute;
-      top: 12px;
+      top: 13px;
       left: 2px;
-      font-size: clamp(0.45rem, 0.68vw, 0.65rem);
+      font-size: clamp(0.45rem, 0.68vw, 0.68rem);
       line-height: 1;
     }
 
@@ -346,18 +375,18 @@
     }
 
     .pawn {
-      width: clamp(14px, 1.8vw, 22px);
-      height: clamp(14px, 1.8vw, 22px);
+      width: clamp(15px, 1.85vw, 23px);
+      height: clamp(15px, 1.85vw, 23px);
       border-radius: 999px;
-      border: 1.5px solid rgba(70, 58, 50, 0.45);
-      box-shadow: 0 2px 4px rgba(70, 58, 50, 0.2);
+      border: 2px solid #1E1B18;
+      box-shadow: 2px 2px 0px rgba(30, 27, 24, 0.6);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-size: clamp(0.44rem, 0.68vw, 0.62rem);
+      font-family: var(--font-body);
+      font-size: clamp(0.44rem, 0.68vw, 0.64rem);
       font-weight: 700;
-      color: #3E332B;
+      color: #1E1B18;
     }
 
     .pawn-hop { animation: pawnHop 0.32s cubic-bezier(.28,.84,.42,1); }
@@ -373,7 +402,7 @@
       position: relative;
       overflow: hidden;
       border-radius: 16px;
-      border: 1.5px solid var(--border-strong);
+      border: 3px solid var(--border);
       background: var(--surface-alt);
       display: flex;
       flex-direction: column;
@@ -384,7 +413,7 @@
       text-align: center;
     }
 
-    body.dark-theme .ceara-map-bg { opacity: 0.22; filter: brightness(0.75) saturate(0.8); }
+    body.dark-theme .ceara-map-bg { opacity: 0.25; filter: brightness(0.7) saturate(0.8); }
     .board-center > *:not(.ceara-map-bg) { position: relative; z-index: 2; }
     .ceara-map-bg {
       position: absolute;
@@ -394,34 +423,36 @@
       justify-content: center;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.92;
+      opacity: 0.94;
     }
     .ceara-map-svg { width: 100%; height: 100%; object-fit: cover; }
 
     .center-title-card {
       background: var(--surface);
-      border: 2px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 6px 18px 8px;
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 20px 8px;
       box-shadow: var(--shadow-sm);
+      transform: rotate(-1.2deg);
     }
     .center-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2.5vw, 2rem);
-      font-weight: 700;
+      font-family: var(--font-retro);
+      font-size: clamp(1.2rem, 2.7vw, 2.2rem);
+      font-weight: 400;
       color: var(--ink);
       line-height: 1.05;
+      text-shadow: 2px 2px 0px var(--butter);
     }
     .center-badge {
       display: inline-block;
-      background: var(--butter);
-      border: 1.5px solid rgba(70, 58, 50, 0.14);
-      color: var(--butter-deep);
+      background: var(--coral);
+      border: 2px solid var(--border);
+      color: #FFFDF5;
       border-radius: 999px;
       padding: 2px 10px;
-      font-family: var(--font-display);
-      font-size: clamp(0.58rem, 0.9vw, 0.74rem);
-      font-weight: 600;
+      font-family: var(--font-body);
+      font-size: clamp(0.58rem, 0.9vw, 0.75rem);
+      font-weight: 700;
       margin-bottom: 4px;
     }
     .turn-pill {
@@ -429,48 +460,57 @@
       align-items: center;
       gap: 8px;
       background: var(--surface);
-      border: 1.5px solid var(--border-strong);
+      border: 2.5px solid var(--border);
       border-radius: 999px;
       padding: 6px 14px;
       box-shadow: var(--shadow-sm);
-      font-size: clamp(0.68rem, 1vw, 0.88rem);
-      font-weight: 800;
+      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      font-weight: 700;
     }
 
+    /* Dados inclinados retrô com pintas vermelhas */
     .dice-row { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.5vw, 16px); margin: 4px 0; }
     .die {
-      width: clamp(38px, 5vw, 56px);
-      height: clamp(38px, 5vw, 56px);
-      background: #FFFCF6;
-      border: 2px solid var(--border-strong);
+      width: clamp(42px, 5.2vw, 60px);
+      height: clamp(42px, 5.2vw, 60px);
+      background: #FFFDF5;
+      border: 3px solid #1E1B18;
       border-radius: 12px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 4px 4px 0px #1E1B18;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      padding: 7px;
+      padding: 8px;
       gap: 2px;
       place-items: center;
+      transform: rotate(-7deg);
     }
-    .pip { width: clamp(6px, 0.78vw, 9px); height: clamp(6px, 0.78vw, 9px); border-radius: 999px; background: #3E332B; }
+    .pip {
+      width: clamp(7px, 0.85vw, 10px);
+      height: clamp(7px, 0.85vw, 10px);
+      border-radius: 999px;
+      background: #D9483B;
+      border: 1px solid #1E1B18;
+    }
     .die-rolling { animation: dieShake 0.45s linear infinite; }
     @keyframes dieShake {
-      0% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(12deg) scale(1.06); }
-      50% { transform: rotate(-10deg) scale(0.96); }
-      75% { transform: rotate(8deg) scale(1.05); }
-      100% { transform: rotate(0deg) scale(1); }
+      0% { transform: rotate(-7deg) scale(1); }
+      25% { transform: rotate(15deg) scale(1.08); }
+      50% { transform: rotate(-14deg) scale(0.95); }
+      75% { transform: rotate(10deg) scale(1.06); }
+      100% { transform: rotate(-7deg) scale(1); }
     }
 
     .center-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
     .center-hint {
-      font-size: clamp(0.56rem, 0.78vw, 0.74rem);
-      font-weight: 700;
+      font-size: clamp(0.58rem, 0.78vw, 0.75rem);
+      font-weight: 600;
       color: var(--ink-muted);
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 10px;
       padding: 5px 10px;
+      box-shadow: 2px 2px 0px var(--border);
     }
 
     .manual-dice-box {
@@ -479,7 +519,7 @@
       align-items: center;
       gap: 6px;
       background: var(--surface);
-      border: 1.5px solid var(--border-strong);
+      border: 2.5px solid var(--border);
       border-radius: 12px;
       padding: 8px 12px;
       box-shadow: var(--shadow-sm);
@@ -487,52 +527,52 @@
     }
     .manual-dice-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .manual-die-select {
-      background: #fff;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 10px;
+      background: #FFFDF5;
+      border: 2px solid #1E1B18;
+      border-radius: 8px;
       padding: 4px 8px;
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #3E332B;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1E1B18;
       cursor: pointer;
     }
     .manual-total-badge {
       background: var(--butter);
-      color: var(--butter-deep);
+      color: #1E1B18;
+      border: 2px solid #1E1B18;
       border-radius: 999px;
       padding: 3px 10px;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
     .monopoly-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: var(--font-display);
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
       border-radius: 999px;
       padding: 4px 10px;
       margin-top: 8px;
     }
-    .monopoly-ok { background: var(--sage-strong); color: var(--sage-deep); }
-    .monopoly-missing { background: var(--butter-soft); color: var(--butter-deep); }
+    .monopoly-ok { background: var(--sage-strong); color: #FFFFFF; }
+    .monopoly-missing { background: var(--butter-soft); color: #1E1B18; }
     .monopoly-hint {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--butter-deep);
+      color: #1E1B18;
       background: var(--butter-soft);
-      border: 1.5px dashed #DFC36B;
+      border: 2px dashed #1E1B18;
       border-radius: 10px;
       padding: 6px 10px;
       margin-top: 8px;
       text-align: center;
     }
 
-    .sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
     .panel { padding: 16px; }
     .panel-header {
       display: flex;
@@ -541,15 +581,14 @@
       gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 6px;
-      border-bottom: 1.5px solid var(--border);
+      border-bottom: 2.5px dashed var(--border);
     }
     .pill-tag {
-      font-family: var(--font-display);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       background: var(--bg-cream-2);
-      border: 1px solid var(--border-strong);
-      color: var(--ink-muted);
+      border: 2px solid var(--border);
+      color: var(--ink);
       border-radius: 999px;
       padding: 2px 10px;
     }
@@ -573,45 +612,47 @@
       padding: 9px 12px;
       border-radius: 12px;
       background: var(--surface-alt);
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       color: var(--ink);
     }
-    .player-row.is-active { background: var(--butter-soft); border-color: var(--butter); box-shadow: var(--shadow-sm); }
+    .player-row.is-active {
+      background: var(--butter-soft);
+      color: #1E1B18;
+      box-shadow: var(--shadow-sm);
+    }
 
     .avatar-circle {
       width: 36px;
       height: 36px;
       border-radius: 999px;
-      border: 1.5px solid rgba(70, 58, 50, 0.25);
+      border: 2px solid #1E1B18;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.82rem;
-      color: #3E332B;
+      color: #1E1B18;
       flex-shrink: 0;
     }
     .code-chip {
-      background: #fff;
-      color: #3E332B;
-      border: 1.5px solid var(--border-strong);
+      background: #FFFDF5;
+      color: #1E1B18;
+      border: 2px solid #1E1B18;
       border-radius: 8px;
       padding: 2px 8px;
-      font-family: var(--font-display);
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.08em;
     }
 
     .log-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; padding-right: 4px; }
     .log-item {
       background: var(--surface-alt);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 10px;
       padding: 7px 10px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.35;
       color: var(--ink);
     }
@@ -619,8 +660,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(70, 58, 50, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(30, 27, 24, 0.55);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -642,7 +683,7 @@
     .deed-card {
       position: relative;
       background: var(--surface);
-      border: 2px solid var(--border-strong);
+      border: 3px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-sm);
@@ -652,25 +693,26 @@
       z-index: 1;
       padding: 12px 14px;
       text-align: center;
-      color: #3E332B;
-      border-bottom: 1.5px solid rgba(62, 51, 43, 0.15);
+      color: #1E1B18;
+      border-bottom: 2.5px solid var(--border);
     }
-    .deed-body { position: relative; z-index: 1; padding: 12px 14px; font-size: 0.82rem; font-weight: 700; }
-    .deed-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border-strong); }
+    .deed-body { position: relative; z-index: 1; padding: 12px 14px; font-size: 0.84rem; font-weight: 600; }
+    .deed-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1.5px dashed var(--ink-muted); }
     .deed-row:last-child { border-bottom: none; }
 
     .field-input, .field-select {
       width: 100%;
       background: var(--surface);
       color: var(--ink);
-      border: 1.5px solid var(--border-strong);
+      border: 2.5px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
       outline: none;
     }
-    .field-input:focus, .field-select:focus { border-color: var(--lilac); }
+    .field-input:focus, .field-select:focus { border-color: var(--butter); }
     .two-col-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) { .two-col-grid { grid-template-columns: 1fr 1fr; } }
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
@@ -681,39 +723,35 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--butter);
-      color: #3E332B;
-      border: 1.5px solid rgba(70, 58, 50, 0.16);
-      box-shadow: var(--shadow-card);
+      color: #1E1B18;
+      border: 3px solid #1E1B18;
+      box-shadow: 4px 4px 0px #1E1B18;
       padding: 10px 18px;
       border-radius: 999px;
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
       z-index: 250;
       animation: popIn 0.18s ease;
     }
 
     .flip-card {
-      background: var(--butter-soft);
-      border: 2px solid var(--butter);
+      background: var(--sage-strong);
+      color: #FFFDF5;
+      border: 3px solid #1E1B18;
       border-radius: 18px;
       padding: 20px;
       text-align: center;
       box-shadow: var(--shadow-sm);
     }
-    .flip-card.revealed { background: var(--surface); border-color: var(--border-strong); animation: flipReveal 0.35s ease; }
+    .flip-card.revealed { background: var(--surface); color: var(--ink); animation: flipReveal 0.35s ease; }
     @keyframes flipReveal {
       0% { transform: rotateY(90deg) scale(0.95); opacity: 0.4; }
       100% { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
-    @keyframes holoShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
 
     .close-btn { width: 34px; height: 34px; border-radius: 10px; padding: 0; }
-    .divider { height: 1.5px; background: var(--border); margin: 14px 0; }
+    .divider { height: 2px; border-top: 2px dashed var(--border); margin: 14px 0; }
     .flex-row { display: flex; align-items: center; gap: 8px; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .flex-wrap { flex-wrap: wrap; }
@@ -761,7 +799,7 @@
         <div class="brand-icon">🏡</div>
         <div>
           <h1 class="brand-title">Banco Imobiliário de Arneiroz</h1>
-          <p id="roleSubtitle" class="brand-sub">Noite de Jogos • Estilo Tabletop Pastel</p>
+          <p id="roleSubtitle" class="brand-sub">Edição Retrô Anos 60 • 32 Casas</p>
         </div>
       </div>
 
@@ -799,7 +837,7 @@
         <button id="langToggleBtn" class="cozy-btn btn-sky" onclick="toggleLanguage()" title="Mudar idioma / Switch language">
           🌐 EN
         </button>
-        <button id="themeToggleBtn" class="cozy-btn btn-lilac" onclick="toggleDarkTheme()" title="Alternar entre Tema Pastel Claro e Noturno">
+        <button id="themeToggleBtn" class="cozy-btn btn-lilac" onclick="toggleDarkTheme()" title="Alternar entre Tema Claro e Noturno">
           🌙 Noturno
         </button>
         <button class="cozy-btn btn-butter" onclick="openRankingModal()" title="Ver ranking por patrimônio ou encerrar a partida">
@@ -815,14 +853,14 @@
           <div class="board-center">
             <div class="ceara-map-bg" aria-hidden="true">
               <svg class="ceara-map-svg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="420" height="420" fill="#E6EFE0"/>
-                <path d="M0 0 H185 Q140 65 80 78 Q35 88 0 130 Z" fill="#D2E2C9"/>
-                <path d="M420 0 H290 Q315 55 365 82 Q395 98 420 120 Z" fill="#D8E6CE"/>
-                <path d="M0 420 V305 Q65 320 115 362 Q150 392 175 420 Z" fill="#D2E2C9"/>
-                <path d="M420 420 V330 Q355 340 318 378 Q290 404 275 420 Z" fill="#D5E4CC"/>
-                <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#B6DDF0" stroke-width="28" stroke-linecap="round" fill="none"/>
-                <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#9FCDE6" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" fill="none" opacity="0.65"/>
-                <g stroke="#F7EFE0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="420" height="420" fill="#E8DFC0"/>
+                <path d="M0 0 H185 Q140 65 80 78 Q35 88 0 130 Z" fill="#C6DCBA"/>
+                <path d="M420 0 H290 Q315 55 365 82 Q395 98 420 120 Z" fill="#CFE2C4"/>
+                <path d="M0 420 V305 Q65 320 115 362 Q150 392 175 420 Z" fill="#C6DCBA"/>
+                <path d="M420 420 V330 Q355 340 318 378 Q290 404 275 420 Z" fill="#CFE2C4"/>
+                <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#5FA8C4" stroke-width="28" stroke-linecap="round" fill="none"/>
+                <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#FFFDF5" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" fill="none" opacity="0.6"/>
+                <g stroke="#FFFDF5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M210 25 L210 395"/>
                   <path d="M45 268 Q125 256 210 264 T385 278"/>
                   <path d="M98 118 Q158 158 210 206"/>
@@ -830,39 +868,39 @@
                   <path d="M135 352 Q176 312 210 264"/>
                   <path d="M300 356 Q256 312 210 264"/>
                 </g>
-                <g stroke="#DFD2BC" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round">
+                <g stroke="#1E1B18" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.45">
                   <path d="M210 25 L210 395"/>
                   <path d="M45 268 Q125 256 210 264 T385 278"/>
                 </g>
-                <rect x="196" y="210" width="28" height="32" rx="4" fill="#EFE4CE" stroke="#CBBCA4" stroke-width="2"/>
-                <rect x="176" y="246" width="68" height="44" rx="10" fill="#CFE2C4" stroke="#B4CBA7" stroke-width="2"/>
-                <circle cx="210" cy="268" r="10" fill="#F8E29A" stroke="#DFC36B" stroke-width="1.5"/>
-                <g stroke="#CBBCA4" stroke-width="1">
-                  <rect x="148" y="96" width="16" height="12" rx="2" fill="#F7C2D0"/>
-                  <rect x="168" y="92" width="18" height="14" rx="2" fill="#FFFCF6"/>
-                  <rect x="232" y="94" width="18" height="14" rx="2" fill="#F9E69B"/>
-                  <rect x="254" y="102" width="16" height="12" rx="2" fill="#F7C2D0"/>
-                  <rect x="96" y="286" width="18" height="13" rx="2" fill="#F9E69B"/>
-                  <rect x="118" y="290" width="16" height="12" rx="2" fill="#FFFCF6"/>
-                  <rect x="282" y="288" width="18" height="13" rx="2" fill="#F7C2D0"/>
-                  <rect x="304" y="284" width="16" height="12" rx="2" fill="#B8DCF0"/>
-                  <rect x="160" y="324" width="18" height="13" rx="2" fill="#FFFCF6"/>
-                  <rect x="182" y="328" width="16" height="12" rx="2" fill="#F9E69B"/>
-                  <rect x="224" y="326" width="18" height="13" rx="2" fill="#F7C2D0"/>
-                  <rect x="246" y="322" width="16" height="12" rx="2" fill="#FFFCF6"/>
+                <rect x="196" y="210" width="28" height="32" rx="4" fill="#EFE4CE" stroke="#1E1B18" stroke-width="2"/>
+                <rect x="176" y="246" width="68" height="44" rx="10" fill="#629A45" stroke="#1E1B18" stroke-width="2"/>
+                <circle cx="210" cy="268" r="10" fill="#F6C945" stroke="#1E1B18" stroke-width="2"/>
+                <g stroke="#1E1B18" stroke-width="1.5">
+                  <rect x="148" y="96" width="16" height="12" rx="2" fill="#E36B63"/>
+                  <rect x="168" y="92" width="18" height="14" rx="2" fill="#FFFDF5"/>
+                  <rect x="232" y="94" width="18" height="14" rx="2" fill="#F6C945"/>
+                  <rect x="254" y="102" width="16" height="12" rx="2" fill="#E36B63"/>
+                  <rect x="96" y="286" width="18" height="13" rx="2" fill="#F6C945"/>
+                  <rect x="118" y="290" width="16" height="12" rx="2" fill="#FFFDF5"/>
+                  <rect x="282" y="288" width="18" height="13" rx="2" fill="#E36B63"/>
+                  <rect x="304" y="284" width="16" height="12" rx="2" fill="#5FA8C4"/>
+                  <rect x="160" y="324" width="18" height="13" rx="2" fill="#FFFDF5"/>
+                  <rect x="182" y="328" width="16" height="12" rx="2" fill="#F6C945"/>
+                  <rect x="224" y="326" width="18" height="13" rx="2" fill="#E36B63"/>
+                  <rect x="246" y="322" width="16" height="12" rx="2" fill="#FFFDF5"/>
                 </g>
-                <g fill="#A8C99F">
+                <g fill="#629A45" stroke="#1E1B18" stroke-width="1.2">
                   <circle cx="88" cy="148" r="8"/><circle cx="102" cy="154" r="6"/>
                   <circle cx="328" cy="152" r="8"/><circle cx="342" cy="146" r="6"/>
                   <circle cx="76" cy="242" r="7"/><circle cx="348" cy="248" r="7"/>
                   <circle cx="136" cy="364" r="8"/><circle cx="290" cy="368" r="8"/>
                 </g>
-                <g transform="translate(368, 56)" opacity="0.72">
-                  <circle cx="0" cy="0" r="18" fill="#FFFCF6" stroke="#CBBCA4" stroke-width="1.5"/>
-                  <path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#C9A87C"/>
-                  <text x="0" y="-19" text-anchor="middle" font-size="8" font-weight="800" fill="#6E5A48" font-family="Nunito, sans-serif">N</text>
+                <g transform="translate(368, 56)">
+                  <circle cx="0" cy="0" r="18" fill="#FFFDF5" stroke="#1E1B18" stroke-width="2"/>
+                  <path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#E36B63" stroke="#1E1B18" stroke-width="1"/>
+                  <text x="0" y="-19" text-anchor="middle" font-size="8" font-weight="800" fill="#1E1B18" font-family="Fredoka, sans-serif">N</text>
                 </g>
-                <g font-family="Fredoka, Nunito, sans-serif" font-size="9" font-weight="600" fill="#5B6E5C" text-anchor="middle">
+                <g font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="#1E1B18" text-anchor="middle">
                   <text x="210" y="302">Praça da Matriz</text>
                   <text x="72" y="138" font-size="8">Serra</text>
                   <text x="342" y="176" font-size="8">Riacho</text>
@@ -873,7 +911,7 @@
             <div class="center-title-card">
               <div class="center-badge">Noite de Jogos • 32 Casas</div>
               <div class="center-title">Arneiroz</div>
-              <div style="font-size: clamp(0.62rem, 0.9vw, 0.78rem); font-weight: 800; color: #7B6B5F; letter-spacing: 0.08em; text-transform: uppercase;">
+              <div style="font-size: clamp(0.62rem, 0.9vw, 0.78rem); font-weight: 700; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase;">
                 Banco Imobiliário
               </div>
             </div>
@@ -888,7 +926,7 @@
 
             <div id="manualDiceBox" class="manual-dice-box hidden">
               <div class="manual-dice-row">
-                <label for="manualDie1" style="font-size: 0.78rem; font-weight: 800;">Dado</label>
+                <label for="manualDie1" style="font-size: 0.78rem; font-weight: 700;">Dado</label>
                 <select id="manualDie1" class="manual-die-select" onchange="updateManualDiceTotal()">
                   <option value="1">1</option>
                   <option value="2">2</option>
@@ -918,7 +956,7 @@
 
             <div class="center-hint">
               Toque em qualquer bairro para ver a <b>Escritura</b> e construir!<br/>
-              Casas amarelas <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.
+              Casas verdes <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.
             </div>
           </div>
         </div>
@@ -949,12 +987,12 @@
   <div id="accessModal" class="modal-backdrop">
     <div class="cozy-card modal-box" style="max-width: 720px;">
       <div style="text-align: center; margin-bottom: 18px;">
-        <div class="brand-icon" style="margin: 0 auto 10px; width: 62px; height: 62px; font-size: 2rem;">🏡</div>
-        <span class="pill-tag" style="background: var(--sage-strong); color: var(--sage-deep); display: inline-block; margin-bottom: 6px;">
-          Acesso por Perfil &amp; Código
+        <div class="brand-icon" style="margin: 0 auto 10px; width: 64px; height: 64px; font-size: 2.1rem;">🏡</div>
+        <span class="pill-tag" style="background: var(--sage-strong); color: #FFFFFF; display: inline-block; margin-bottom: 6px;">
+          Edição Retrô Anos 60 • Acesso por Perfil
         </span>
-        <h2 style="font-size: 1.7rem;">Banco Imobiliário de Arneiroz</h2>
-        <p style="font-size: 0.85rem; font-weight: 700; color: var(--ink-muted); margin-top: 4px;">
+        <h2 style="font-family: var(--font-retro); font-size: 1.75rem; font-weight: 400;">Banco Imobiliário de Arneiroz</h2>
+        <p style="font-size: 0.85rem; font-weight: 600; color: var(--ink-muted); margin-top: 4px;">
           Crie uma sala na TV como Administrador ou entre com seu código secreto de jogador.
         </p>
         <div id="syncStatusPill" class="pill-tag" style="display: inline-block; margin-top: 8px;">
@@ -963,11 +1001,11 @@
       </div>
 
       <div class="two-col-grid">
-        <div class="cozy-card-sm" style="padding: 18px; background: #FDF0C4; color: #3E332B; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+        <div class="cozy-card-sm" style="padding: 18px; background: var(--butter-soft); color: #1E1B18; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
           <div>
             <div style="font-size: 2rem; margin-bottom: 6px;">👑</div>
             <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Administrador / TV</h3>
-            <p style="font-size: 0.8rem; font-weight: 700; color: #6B5215; line-height: 1.45;">
+            <p style="font-size: 0.8rem; font-weight: 600; color: #5C5248; line-height: 1.45;">
               Cria a sala (ex: <b>ARN-482</b>), projeta o mapa completo na TV, edita os nomes dos amigos e distribui os códigos pessoais de 4 caracteres.
             </p>
           </div>
@@ -980,7 +1018,7 @@
           <div>
             <div style="font-size: 2rem; margin-bottom: 6px;">🎮</div>
             <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Entrar como Jogador</h3>
-            <p style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); line-height: 1.45; margin-bottom: 10px;">
+            <p style="font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); line-height: 1.45; margin-bottom: 10px;">
               Digite o código da sala e seu código pessoal de 4 caracteres enviado pelo Admin.
             </p>
             <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -988,7 +1026,7 @@
               <input id="joinAccessInput" class="field-input" type="text" maxlength="4" placeholder="Seu Código Pessoal (ex: A7K2)" style="text-transform: uppercase;" />
               <input id="joinNameInput" class="field-input" type="text" placeholder="Seu Nome (opcional)" />
             </div>
-            <div id="joinErrorMsg" class="hidden" style="color: #B54C56; font-size: 0.76rem; font-weight: 800; margin-top: 6px;"></div>
+            <div id="joinErrorMsg" class="hidden" style="color: #D9483B; font-size: 0.78rem; font-weight: 700; margin-top: 6px;"></div>
           </div>
           <button class="cozy-btn btn-lilac" style="width: 100%; padding: 12px;" onclick="joinAsPlayer()">
             🚪 Entrar na Minha Visão
@@ -996,9 +1034,9 @@
         </div>
       </div>
 
-      <div id="resumeSessionBox" class="hidden" style="margin-top: 14px; background: var(--sage); border: 1.5px solid var(--border-strong); border-radius: 14px; padding: 12px 14px;">
+      <div id="resumeSessionBox" class="hidden" style="margin-top: 14px; background: var(--sage); border: 2.5px solid var(--border); border-radius: 14px; padding: 12px 14px;">
         <div class="flex-between flex-wrap">
-          <div style="font-size: 0.8rem; font-weight: 800; color: var(--sage-deep);">
+          <div style="font-size: 0.8rem; font-weight: 700; color: #1E1B18;">
             💾 Sessão salva encontrada: <span id="resumeRoomCode">-</span>
           </div>
           <button class="cozy-btn btn-sage" onclick="resumeSavedSession()">
@@ -1008,7 +1046,7 @@
       </div>
 
       <div class="divider"></div>
-      <div class="flex-between flex-wrap" style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted);">
+      <div class="flex-between flex-wrap" style="font-size: 0.8rem; font-weight: 600; color: var(--ink-muted);">
         <span>Quer testar agora alternando entre Admin e cada jogador?</span>
         <button class="cozy-btn btn-sage" onclick="startDemoRoomAndSwitch()">
           ✨ Abrir Modo Demo (6 Amigos)
@@ -1023,7 +1061,7 @@
       <div class="flex-between" style="margin-bottom: 12px;">
         <div>
           <h3>🔄 Trocar Perfil (Demo)</h3>
-          <p style="font-size: 0.76rem; font-weight: 700; color: var(--ink-muted);">Alterne entre a TV/Admin e a visão privada de cada jogador.</p>
+          <p style="font-size: 0.76rem; font-weight: 600; color: var(--ink-muted);">Alterne entre a TV/Admin e a visão privada de cada jogador.</p>
         </div>
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('profileSwitcherModal')">✕</button>
       </div>
@@ -1041,7 +1079,7 @@
       <div class="flex-between" style="margin-bottom: 12px;">
         <div>
           <h3>⚙️ Configurar Sala &amp; Jogadores</h3>
-          <p style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">De 2 a 8 amigos. Edite os nomes dos avatares coloridos.</p>
+          <p style="font-size: 0.78rem; font-weight: 600; color: var(--ink-muted);">De 2 a 8 amigos. Edite os nomes dos avatares coloridos.</p>
         </div>
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('setupModal')">✕</button>
       </div>
@@ -1074,7 +1112,7 @@
       <div class="flex-between flex-wrap" style="margin-bottom: 14px;">
         <div>
           <h3 id="allCardsTitle">🃏 Todas as Cartas de Arneiroz</h3>
-          <p id="allCardsSub" style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">22 Escrituras de Bairros/Vilas e 19 Cartas de Sorte ou Revés.</p>
+          <p id="allCardsSub" style="font-size: 0.78rem; font-weight: 600; color: var(--ink-muted);">22 Escrituras de Bairros/Vilas e 19 Cartas de Sorte ou Revés.</p>
         </div>
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('allCardsModal')">✕</button>
       </div>
@@ -1127,36 +1165,36 @@
     const BOARD_SPACES = [
       { id: 0,  type: 'start',  name: 'Ponto de Partida', icon: '🏁' },
       { id: 1,  type: 'prop',   group: 'Vilas', color: '#E3C3A3', name: 'Abismo', price: 10000, rent: 1000, buildCost: 6000 },
-      { id: 2,  type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
+      { id: 2,  type: 'chance', name: 'Sorte ou Revés', icon: '?' },
       { id: 3,  type: 'prop',   group: 'Vilas', color: '#E3C3A3', name: 'Saco da Serra', price: 12000, rent: 1000, buildCost: 6000 },
       { id: 4,  type: 'prop',   group: 'Vilas', color: '#E3C3A3', name: 'Condadú', price: 14000, rent: 1000, buildCost: 7000 },
       { id: 5,  type: 'tax',    name: 'Taxa da Água', icon: '💧', amount: 12000 },
-      { id: 6,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Agrovila', price: 16000, rent: 2000, buildCost: 8000 },
-      { id: 7,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Campo Preto', price: 18000, rent: 2000, buildCost: 8000 },
+      { id: 6,  type: 'prop',   group: 'Comunidades', color: '#8CC9E3', name: 'Agrovila', price: 16000, rent: 2000, buildCost: 8000 },
+      { id: 7,  type: 'prop',   group: 'Comunidades', color: '#8CC9E3', name: 'Campo Preto', price: 18000, rent: 2000, buildCost: 8000 },
       { id: 8,  type: 'jail',   name: 'Cadeia / Visita', icon: '🚓' },
-      { id: 9,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Lagoa dos Rodrigues', price: 20000, rent: 2000, buildCost: 9000 },
-      { id: 10, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
-      { id: 11, type: 'prop',   group: 'Barras', color: '#F7C2D0', name: "Barra d'Aroeira", price: 22000, rent: 2000, buildCost: 10000 },
-      { id: 12, type: 'prop',   group: 'Barras', color: '#F7C2D0', name: 'Barra do Jucá', price: 24000, rent: 2000, buildCost: 10000 },
-      { id: 13, type: 'prop',   group: 'Barras', color: '#F7C2D0', name: 'Jordão', price: 25000, rent: 2000, buildCost: 12000 },
-      { id: 14, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Mucuim', price: 28000, rent: 3000, buildCost: 14000 },
-      { id: 15, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Figueiredo', price: 30000, rent: 3000, buildCost: 14000 },
+      { id: 9,  type: 'prop',   group: 'Comunidades', color: '#8CC9E3', name: 'Lagoa dos Rodrigues', price: 20000, rent: 2000, buildCost: 9000 },
+      { id: 10, type: 'chance', name: 'Sorte ou Revés', icon: '?' },
+      { id: 11, type: 'prop',   group: 'Barras', color: '#F2A3B8', name: "Barra d'Aroeira", price: 22000, rent: 2000, buildCost: 10000 },
+      { id: 12, type: 'prop',   group: 'Barras', color: '#F2A3B8', name: 'Barra do Jucá', price: 24000, rent: 2000, buildCost: 10000 },
+      { id: 13, type: 'prop',   group: 'Barras', color: '#F2A3B8', name: 'Jordão', price: 25000, rent: 2000, buildCost: 12000 },
+      { id: 14, type: 'prop',   group: 'Distritos', color: '#F2B872', name: 'Mucuim', price: 28000, rent: 3000, buildCost: 14000 },
+      { id: 15, type: 'prop',   group: 'Distritos', color: '#F2B872', name: 'Figueiredo', price: 30000, rent: 3000, buildCost: 14000 },
       { id: 16, type: 'church', name: 'Igreja Matriz', icon: '⛪' },
-      { id: 17, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Cachoeira de Fora', price: 32000, rent: 3000, buildCost: 16000 },
-      { id: 18, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
-      { id: 19, type: 'prop',   group: 'Destaques', color: '#F4A9A3', name: 'Planalto', price: 35000, rent: 4000, buildCost: 18000 },
-      { id: 20, type: 'prop',   group: 'Destaques', color: '#F4A9A3', name: 'Novo Horizonte', price: 38000, rent: 4000, buildCost: 18000 },
+      { id: 17, type: 'prop',   group: 'Distritos', color: '#F2B872', name: 'Cachoeira de Fora', price: 32000, rent: 3000, buildCost: 16000 },
+      { id: 18, type: 'chance', name: 'Sorte ou Revés', icon: '?' },
+      { id: 19, type: 'prop',   group: 'Destaques', color: '#E8837B', name: 'Planalto', price: 35000, rent: 4000, buildCost: 18000 },
+      { id: 20, type: 'prop',   group: 'Destaques', color: '#E8837B', name: 'Novo Horizonte', price: 38000, rent: 4000, buildCost: 18000 },
       { id: 21, type: 'tax',    name: 'IPTU do Centro', icon: '🏛️', amount: 18000 },
-      { id: 22, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Arneirozinho', price: 40000, rent: 4000, buildCost: 20000 },
-      { id: 23, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Santa Luzia', price: 42000, rent: 4000, buildCost: 20000 },
+      { id: 22, type: 'prop',   group: 'Bairros', color: '#F6D85B', name: 'Arneirozinho', price: 40000, rent: 4000, buildCost: 20000 },
+      { id: 23, type: 'prop',   group: 'Bairros', color: '#F6D85B', name: 'Santa Luzia', price: 42000, rent: 4000, buildCost: 20000 },
       { id: 24, type: 'gotojail', name: 'Vá para a Cadeia', icon: '🚨' },
-      { id: 25, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Cecília Alves Bezerra', price: 44000, rent: 4000, buildCost: 22000 },
-      { id: 26, type: 'prop',   group: 'Principais', color: '#BFE3C4', name: 'Santo Antônio', price: 46000, rent: 5000, buildCost: 24000 },
-      { id: 27, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
-      { id: 28, type: 'prop',   group: 'Principais', color: '#BFE3C4', name: 'Dr. Lanes Leal Petrola', price: 48000, rent: 5000, buildCost: 24000 },
-      { id: 29, type: 'prop',   group: 'Principais', color: '#BFE3C4', name: 'Silva Bezerra', price: 50000, rent: 5000, buildCost: 26000 },
-      { id: 30, type: 'prop',   group: 'Coração', color: '#D3C1F5', name: 'Labigó', price: 55000, rent: 6000, buildCost: 30000 },
-      { id: 31, type: 'prop',   group: 'Coração', color: '#D3C1F5', name: 'Centro', price: 60000, rent: 7000, buildCost: 32000 }
+      { id: 25, type: 'prop',   group: 'Bairros', color: '#F6D85B', name: 'Cecília Alves Bezerra', price: 44000, rent: 4000, buildCost: 22000 },
+      { id: 26, type: 'prop',   group: 'Principais', color: '#8CCB93', name: 'Santo Antônio', price: 46000, rent: 5000, buildCost: 24000 },
+      { id: 27, type: 'chance', name: 'Sorte ou Revés', icon: '?' },
+      { id: 28, type: 'prop',   group: 'Principais', color: '#8CCB93', name: 'Dr. Lanes Leal Petrola', price: 48000, rent: 5000, buildCost: 24000 },
+      { id: 29, type: 'prop',   group: 'Principais', color: '#8CCB93', name: 'Silva Bezerra', price: 50000, rent: 5000, buildCost: 26000 },
+      { id: 30, type: 'prop',   group: 'Coração', color: '#B69CE8', name: 'Labigó', price: 55000, rent: 6000, buildCost: 30000 },
+      { id: 31, type: 'prop',   group: 'Coração', color: '#B69CE8', name: 'Centro', price: 60000, rent: 7000, buildCost: 32000 }
     ];
 
     /* 19 CARTAS DE SORTE OU REVÉS */
@@ -1182,7 +1220,7 @@
       { id: 16, kind: 'habeas', icon: '⚖️', title: 'Habeas Corpus', text: 'Conseguiu um bom advogado! Guarde esta carta para sair da Cadeia de graça quando precisar.' }
     ];
 
-    const PAWN_COLORS = ['#F7B8BF', '#B8DCF0', '#BCE0C5', '#F6D87B', '#C9B6F2', '#F5CBA0', '#AEE5E0', '#E8B8D9'];
+    const PAWN_COLORS = ['#F2A3B8', '#8CC9E3', '#8CCB93', '#F6C945', '#B69CE8', '#F2B872', '#7ED6CF', '#E8A5CE'];
 
     let currentLang = 'pt';
     try {
@@ -1273,8 +1311,8 @@
         rankingSub: 'Soma dinheiro em caixa + valor dos bairros + construções.',
         keepPlaying: 'Continuar Jogando',
         newGame: '🔄 Nova Partida',
-        hint: 'Toque em qualquer bairro para ver a <b>Escritura</b> e construir!<br/>Casas amarelas <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.',
-        logWelcome: '🎉 Bem-vindo ao <b>Banco Imobiliário de Arneiroz</b>!',
+        hint: 'Toque em qualquer bairro para ver a <b>Escritura</b> e construir!<br/>Casas verdes <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.',
+        logWelcome: '🎉 Bem-vindo ao <b>Banco Imobiliário de Arneiroz (Retrô 60s)</b>!',
         logRolled: '🎲 <b>{name}</b> tirou <b>{v1}</b>{mode}.',
         logPassedStart: '🏁 <b>{name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!',
         logBought: '🏡 <b>{name}</b> comprou <b>{prop}</b> por <b>{price}</b>!',
@@ -1393,8 +1431,8 @@
         rankingSub: 'Includes cash + property values + buildings.',
         keepPlaying: 'Keep Playing',
         newGame: '🔄 New Game',
-        hint: 'Tap any neighborhood to view its <b>Title Deed</b> and build!<br/>Yellow <b>?</b> spaces draw <b>Chance</b> cards.',
-        logWelcome: '🎉 Welcome to <b>Arneiroz Monopoly</b>!',
+        hint: 'Tap any neighborhood to view its <b>Title Deed</b> and build!<br/>Green <b>?</b> spaces draw <b>Chance</b> cards.',
+        logWelcome: '🎉 Welcome to <b>Arneiroz Monopoly (Retro 60s)</b>!',
         logRolled: '🎲 <b>{name}</b> rolled a <b>{v1}</b>{mode}.',
         logPassedStart: '🏁 <b>{name}</b> passed Start and collected <b>R$ 25,000</b>!',
         logBought: '🏡 <b>{name}</b> bought <b>{prop}</b> for <b>{price}</b>!',
@@ -1577,14 +1615,14 @@
     let cloudUnsubscribe = null;
     let cloudReady = false;
     let isApplyingRemote = false;
-    const STORAGE_KEY = 'arneiroz_monopoly_room_v1';
+    const STORAGE_KEY = 'arneiroz_monopoly_retro_v8';
 
     function updateSyncBadge(text, ok = false) {
       const pill = document.getElementById('syncStatusPill');
       if (!pill) return;
       pill.textContent = text;
       pill.style.background = ok ? 'var(--sage-strong)' : 'var(--bg-cream-2)';
-      pill.style.color = ok ? 'var(--sage-deep)' : 'var(--ink-muted)';
+      pill.style.color = ok ? '#FFFFFF' : 'var(--ink)';
     }
 
     function subscribeToCloudRoom(code) {
@@ -1626,7 +1664,7 @@
           `<div class="flip-card revealed">
             <div style="font-size: 2.3rem; margin-bottom: 6px;">${c.icon}</div>
             <h3 style="font-size: 1.15rem; margin-bottom: 6px;">${c.title}</h3>
-            <p style="font-size: 0.85rem; font-weight: 700; line-height: 1.45;">${c.text}</p>
+            <p style="font-size: 0.85rem; font-weight: 600; line-height: 1.45;">${c.text}</p>
           </div>`,
           `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
         );
@@ -1637,7 +1675,7 @@
         showToast(`${ev.icon || '📣'} ${ev.title}`);
         showActionModal(
           `${ev.icon || '📣'} ${ev.title}`,
-          `<p style="font-size: 0.9rem; font-weight: 700; line-height: 1.45;">${ev.message}</p>`,
+          `<p style="font-size: 0.9rem; font-weight: 600; line-height: 1.45;">${ev.message}</p>`,
           `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
         );
       }
@@ -1858,7 +1896,7 @@
     function onTileClick(space) {
       if (space.type === 'prop') openDeedModal(space.id);
       else if (space.type === 'church') showActionModal('⛪ Igreja Matriz', 'Um lugar de paz em Arneiroz! Quem cai aqui descansa tranquilo na rodada.', `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Amém!</button>`);
-      else if (space.type === 'chance') showActionModal('❓ Sorte ou Revés', 'Quando um jogador para nesta casa amarela, uma carta surpresa de Arneiroz é puxada automaticamente sem repetição até acabar o baralho.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">Entendi</button>`);
+      else if (space.type === 'chance') showActionModal('❓ Sorte ou Revés', 'Quando um jogador para nesta casa verde, uma carta surpresa de Arneiroz é puxada automaticamente sem repetição até acabar o baralho.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">Entendi</button>`);
       else showActionModal(`${space.icon || '📍'} ${space.name}`, space.type === 'tax' ? `Imposto local: <b>${formatMoney(space.amount)}</b>.` : 'Casa especial do tabuleiro de Arneiroz.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`);
     }
 
@@ -1873,20 +1911,20 @@
             <div class="flex-row" style="min-width: 0;">
               <div class="avatar-circle" style="background:${p.color}; overflow:hidden; padding:0;">${renderAvatarContent(p)}</div>
               <div style="min-width: 0;">
-                <div class="font-display" style="font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                <div style="font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   ${p.name} ${p.bankrupt ? '💀' : (p.inJail ? '🚓' : '')}
-                  ${p.id === activeViewerPlayerId && currentRole === 'player' ? `<span class="pill-tag" style="background: var(--lilac); color: var(--lilac-deep); margin-left: 4px;">${t('you')}</span>` : ''}
+                  ${p.id === activeViewerPlayerId && currentRole === 'player' ? `<span class="pill-tag" style="background: var(--lilac); color: #FFFFFF; margin-left: 4px;">${t('you')}</span>` : ''}
                 </div>
-                <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">
-                  ${p.bankrupt ? t('bankrupt') : `${ownedCount} ${t('neighborhoods')} • ${t('space')} ${p.pos}${Number(p.debt) > 0 ? ` • <span style="color:#B54C56;">${t('debt')}: ${formatMoney(p.debt)}</span>` : ''}`}
+                <div style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">
+                  ${p.bankrupt ? t('bankrupt') : `${ownedCount} ${t('neighborhoods')} • ${t('space')} ${p.pos}${Number(p.debt) > 0 ? ` • <span style="color:#D9483B;">${t('debt')}: ${formatMoney(p.debt)}</span>` : ''}`}
                 </div>
               </div>
             </div>
             <div style="text-align: right; flex-shrink: 0;">
-              <div class="font-display" style="font-weight: 700; font-size: 0.88rem;">
+              <div style="font-weight: 700; font-size: 0.9rem;">
                 ${p.bankrupt ? 'R$ 0' : (canSeeBalance ? formatMoney(p.money) : '🔒 ' + t('private'))}
               </div>
-              ${isCurrent && !p.bankrupt ? `<span class="pill-tag" style="background: var(--sage-strong); color: var(--sage-deep); font-size: 0.62rem;">${t('hisTurn')}</span>` : ''}
+              ${isCurrent && !p.bankrupt ? `<span class="pill-tag" style="background: var(--sage-strong); color: #FFFFFF; font-size: 0.62rem;">${t('hisTurn')}</span>` : ''}
             </div>
           </div>
         `;
@@ -1943,16 +1981,16 @@
           <div class="panel-header">
             <div>
               <h3>${t('adminPanelTitle')}</h3>
-              <p style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">${t('adminPanelSub')}</p>
+              <p style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">${t('adminPanelSub')}</p>
             </div>
             <button class="cozy-btn btn-butter" style="font-size: 0.72rem; padding: 6px 10px;" onclick="copyAllInvites()">${t('copyAll')}</button>
           </div>
           <div style="display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; padding-right: 4px;">
             ${players.map(p => `
-              <div class="flex-between" style="background: var(--surface-alt); border-radius: 12px; padding: 6px 10px; font-size: 0.78rem;">
+              <div class="flex-between" style="background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px; font-size: 0.78rem;">
                 <div class="flex-row" style="min-width: 0;">
                   <span class="avatar-circle" style="width: 24px; height: 24px; font-size: 0.62rem; background:${p.color};">${getInitials(p.name)}</span>
-                  <span style="font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.name}</span>
+                  <span style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.name}</span>
                 </div>
                 <div class="flex-row" style="gap: 4px; flex-shrink: 0;">
                   <span class="code-chip">${p.accessCode}</span>
@@ -1970,16 +2008,16 @@
           <div class="panel-header">
             <div>
               <h3>${t('myProfileTitle')}</h3>
-              <p style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">${t('secretCode')}: <b>${me ? me.accessCode : '-'}</b></p>
+              <p style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">${t('secretCode')}: <b>${me ? me.accessCode : '-'}</b></p>
             </div>
             <button class="cozy-btn btn-lilac" style="font-size: 0.72rem; padding: 6px 10px;" onclick="openMyCardsModal()">${t('myCards')}</button>
           </div>
           ${me ? `
-            <div style="background: var(--surface-alt); border-radius: 14px; padding: 10px 12px; font-size: 0.82rem; font-weight: 700;">
-              <div class="flex-between"><span>${t('balance')}:</span><b style="color: var(--sage-deep);">${formatMoney(me.money)}</b></div>
+            <div style="background: var(--surface-alt); border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; font-weight: 600;">
+              <div class="flex-between"><span>${t('balance')}:</span><b style="color: var(--sage-strong);">${formatMoney(me.money)}</b></div>
               <div class="flex-between" style="margin-top: 4px;"><span>${t('properties')}:</span><b>${owned.length}</b></div>
               <div class="flex-between" style="margin-top: 4px;"><span>${t('habeasCorpus')}:</span><b>${me.getOutJailCards || 0}</b></div>
-              <div class="flex-between" style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-strong);">
+              <div class="flex-between" style="margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--border);">
                 <span>${t('avatarPhoto')}:</span>
                 <label class="cozy-btn btn-sky" style="font-size: 0.7rem; padding: 4px 10px;">
                   ${t('choosePhoto')}
@@ -2035,8 +2073,8 @@
       return `
         <div class="deed-card">
           <div class="deed-header" style="background:${s.color};">
-            <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;">${t('deed')} • ${getGroupName(s.group)}</div>
-            <h3 style="font-size: 1.3rem; margin-top: 2px;">${s.name}</h3>
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">${t('deed')} • ${getGroupName(s.group)}</div>
+            <h3 style="font-size: 1.35rem; margin-top: 2px;">${s.name}</h3>
           </div>
           <div class="deed-body">
             <div class="deed-row"><span>${t('purchaseValue')}</span><b>${formatMoney(s.price)}</b></div>
@@ -2044,12 +2082,12 @@
             <div class="deed-row"><span>${t('buildCost')}</span><b>${formatMoney(s.buildCost)}</b></div>
             <div class="divider" style="margin: 8px 0;"></div>
             ${BUILDING_LEVELS.map(l => `
-              <div class="deed-row" style="${own && own.level === l.level ? 'background: var(--butter-soft); padding: 4px 6px; border-radius: 8px;' : ''}">
+              <div class="deed-row" style="${own && own.level === l.level ? 'background: var(--butter-soft); padding: 4px 6px; border-radius: 8px; color: #1E1B18;' : ''}">
                 <span>${l.icon || '▫️'} ${getBuildingLabel(l.level)}</span>
                 <b>${formatMoney(Math.round((s.rent * l.mult) / 1000) * 1000)}</b>
               </div>
             `).join('')}
-            <div style="margin-top: 8px; font-size: 0.76rem; color: var(--ink-muted);">
+            <div style="margin-top: 8px; font-size: 0.78rem; color: var(--ink-muted);">
               ${t('owner')}: <b>${owner ? owner.name : t('availableBank')}</b>
             </div>
           </div>
@@ -2276,7 +2314,7 @@
         saveRoomState();
         showActionModal(
           `🏆 Temos um(a) Campeão(ã)!`,
-          `<div style="text-align:center;"><div style="font-size: 3rem; margin-bottom: 6px;">🎉🏆🎉</div><div class="font-display" style="font-size: 1.5rem; margin-bottom: 6px;"><b>${winner.name}</b> venceu a partida!</div><p style="font-size: 0.9rem;">Patrimônio final: <b>${formatMoney(worth)}</b></p></div>`,
+          `<div style="text-align:center;"><div style="font-size: 3rem; margin-bottom: 6px;">🎉🏆🎉</div><div style="font-size: 1.5rem; font-weight:700; margin-bottom: 6px;"><b>${winner.name}</b> venceu a partida!</div><p style="font-size: 0.9rem;">Patrimônio final: <b>${formatMoney(worth)}</b></p></div>`,
           `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Fechar</button><button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`
         );
       }
@@ -2291,11 +2329,11 @@
             <span style="font-size: 1.2rem; width: 24px; text-align: center;">${p.bankrupt ? '💀' : (medals[idx] || (idx + 1) + 'º')}</span>
             <div class="avatar-circle" style="background:${p.color}; width: 30px; height: 30px; font-size: 0.7rem;">${getInitials(p.name)}</div>
             <div>
-              <div class="font-display" style="font-weight: 700;">${p.name}</div>
-              <div style="font-size: 0.7rem; font-weight: 700; color: var(--ink-muted);">${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}</div>
+              <div style="font-weight: 700;">${p.name}</div>
+              <div style="font-size: 0.7rem; font-weight: 600; color: var(--ink-muted);">${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}</div>
             </div>
           </div>
-          <div class="font-display" style="font-weight: 700; font-size: 0.9rem;">${p.bankrupt ? '—' : formatMoney(getPlayerNetWorth(p))}</div>
+          <div style="font-weight: 700; font-size: 0.9rem;">${p.bankrupt ? '—' : formatMoney(getPlayerNetWorth(p))}</div>
         </div>
       `).join('');
       showActionModal(t('rankingTitle'), `<div style="margin-bottom: 8px; font-size: 0.78rem; color: var(--ink-muted);">${t('rankingSub')}</div>${rows}`, `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">${t('keepPlaying')}</button><button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`);
@@ -2304,7 +2342,7 @@
     function showActionModal(title, htmlBody, buttonsHtml = '') {
       const body = document.getElementById('actionModalBody');
       if (!body) return;
-      body.innerHTML = `<h3 style="font-size: 1.25rem; margin-bottom: 10px;">${title}</h3><div style="font-size: 0.88rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px;">${htmlBody}</div><div class="flex-row flex-wrap" style="justify-content: flex-end;">${buttonsHtml || `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`}</div>`;
+      body.innerHTML = `<h3 style="font-size: 1.25rem; margin-bottom: 10px;">${title}</h3><div style="font-size: 0.88rem; font-weight: 600; line-height: 1.45; margin-bottom: 16px;">${htmlBody}</div><div class="flex-row flex-wrap" style="justify-content: flex-end;">${buttonsHtml || `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`}</div>`;
       document.getElementById('actionModal').classList.remove('hidden');
     }
 
@@ -2317,9 +2355,9 @@
       window.__pendingChancePlayerId = player.id;
       document.getElementById('actionModalBody').innerHTML = `
         <div class="flip-card">
-          <div style="font-size: 2.5rem; margin-bottom: 6px;">❓</div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 4px;">${t('chanceTitle')}</h3>
-          <p style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">${t('chanceSub', { name: player.name })}</p>
+          <div style="font-family: var(--font-retro); color: var(--butter); font-size: 3rem; margin-bottom: 4px; transform: rotate(-10deg); text-shadow: 3px 3px 0px #1E1B18;">?</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 4px;">${t('chanceTitle')}</h3>
+          <p style="font-size: 0.84rem; font-weight: 600;">${t('chanceSub', { name: player.name })}</p>
         </div>
         <div class="flex-row flex-wrap" style="justify-content: center; margin-top: 14px;">
           <button class="cozy-btn btn-butter" onclick="revealChanceCard(false)">${t('showAll')}</button>
@@ -2343,10 +2381,10 @@
         <div class="flip-card revealed">
           <div style="font-size: 2.4rem; margin-bottom: 6px;">${card.icon}</div>
           <h3 style="font-size: 1.2rem; margin-bottom: 6px;">${card.title}</h3>
-          <p style="font-size: 0.85rem; font-weight: 700; color: var(--ink); line-height: 1.45;">${card.text}</p>
+          <p style="font-size: 0.86rem; font-weight: 600; color: var(--ink); line-height: 1.45;">${card.text}</p>
         </div>
         <div class="flex-row flex-wrap" style="justify-content: flex-end; margin-top: 14px;">
-          <button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); const passed = applyChanceEffect(${player.id}, ${rawCard.id}, ${isPrivate ? 'true' : 'false'}); if (!passed) endTurn(); else endTurn();">
+          <button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); applyChanceEffect(${player.id}, ${rawCard.id}, ${isPrivate ? 'true' : 'false'}); endTurn();">
             ${t('applyEffect')}
           </button>
         </div>
@@ -2474,8 +2512,8 @@
         box.innerHTML = BOARD_SPACES.filter(s => s.type === 'prop').map(s => `
           <div class="deed-card" style="cursor: pointer;" onclick="openDeedModal(${s.id})">
             <div class="deed-header" style="background:${s.color}; padding: 10px;">
-              <div style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase;">${getGroupName(s.group)}</div>
-              <div class="font-display" style="font-weight: 700; font-size: 1rem;">${getSpaceName(s)}</div>
+              <div style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">${getGroupName(s.group)}</div>
+              <div style="font-weight: 700; font-size: 1rem;">${getSpaceName(s)}</div>
             </div>
             <div class="deed-body">
               <div class="deed-row"><span>${t('purchase')}</span><b>${formatMoney(s.price)}</b></div>
@@ -2488,13 +2526,13 @@
         box.innerHTML = CHANCE_CARDS.map(rawC => {
           const c = getCardDisplay(rawC);
           return `
-          <div class="cozy-card-sm" style="padding: 14px; color: #3E332B; background: linear-gradient(135deg, #FFF8DC 0%, #FCECEE 38%, #F2ECFA 70%, #E8F4FA 100%); background-size: 260% 260%; animation: holoShift 11s ease-in-out infinite; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+          <div class="cozy-card-sm" style="padding: 14px; color: #1E1B18; background: #FDF3C8; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
             <div>
               <div style="font-size: 1.7rem; margin-bottom: 4px;">${c.icon}</div>
-              <div class="font-display" style="font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;">${c.title}</div>
-              <p style="font-size: 0.76rem; font-weight: 700; color: #5C4F46; line-height: 1.4;">${c.text}</p>
+              <div style="font-weight: 700; font-size: 0.96rem; margin-bottom: 4px;">${c.title}</div>
+              <p style="font-size: 0.78rem; font-weight: 600; color: #5C5248; line-height: 1.4;">${c.text}</p>
             </div>
-            <button class="cozy-btn btn-sage" style="width: 100%; font-size: 0.75rem; padding: 6px 10px;" onclick="testChanceCard(${c.id})">${t('testOnCurrent')}</button>
+            <button class="cozy-btn btn-sage" style="width: 100%; font-size: 0.76rem; padding: 6px 10px;" onclick="testChanceCard(${c.id})">${t('testOnCurrent')}</button>
           </div>`;
         }).join('');
       }
@@ -2508,14 +2546,14 @@
         <div class="flex-between" style="margin-bottom: 12px;">
           <div>
             <h3>${t('myCards')} — ${me.name}</h3>
-            <p style="font-size: 0.8rem; font-weight: 700; color: var(--sage-deep);">${t('balance')}: <b>${formatMoney(me.money)}</b> • ${t('habeasCorpus')}: <b>${me.getOutJailCards || 0}</b></p>
+            <p style="font-size: 0.8rem; font-weight: 700; color: var(--sage-strong);">${t('balance')}: <b>${formatMoney(me.money)}</b> • ${t('habeasCorpus')}: <b>${me.getOutJailCards || 0}</b></p>
           </div>
           <button class="cozy-btn btn-coral close-btn" onclick="closeModal('privateModal')">✕</button>
         </div>
         <div class="cards-grid">
           ${owned.length ? owned.map(s => `
             <div class="deed-card" style="cursor: pointer;" onclick="closeModal('privateModal'); openDeedModal(${s.id});">
-              <div class="deed-header" style="background:${s.color}; padding: 10px;"><div class="font-display" style="font-weight: 700;">${s.name}</div></div>
+              <div class="deed-header" style="background:${s.color}; padding: 10px;"><div style="font-weight: 700;">${s.name}</div></div>
               <div class="deed-body">
                 <div class="deed-row"><span>${t('level')}</span><b>${getBuildingLabel(ownership[s.id].level || 0)}</b></div>
                 <div class="deed-row"><span>${t('currentRent')}</span><b>${formatMoney(Math.round((s.rent * BUILDING_LEVELS[ownership[s.id].level || 0].mult) / 1000) * 1000)}</b></div>
@@ -2531,12 +2569,12 @@
       const body = document.getElementById('tradeModalBody');
       body.innerHTML = `
         <div class="two-col-grid">
-          <div><label style="font-size: 0.78rem; font-weight: 800;">Quem paga / compra o bairro:</label><select id="tradeFrom" class="field-select" style="margin-top: 4px;">${players.map(p => `<option value="${p.id}">${p.name} (${formatMoney(p.money)})</option>`).join('')}</select></div>
-          <div><label style="font-size: 0.78rem; font-weight: 800;">Quem recebe o dinheiro / vende:</label><select id="tradeTo" class="field-select" style="margin-top: 4px;">${players.map((p, i) => `<option value="${p.id}" ${i === 1 ? 'selected' : ''}>${p.name}</option>`).join('')}</select></div>
+          <div><label style="font-size: 0.78rem; font-weight: 700;">Quem paga / compra o bairro:</label><select id="tradeFrom" class="field-select" style="margin-top: 4px;">${players.map(p => `<option value="${p.id}">${p.name} (${formatMoney(p.money)})</option>`).join('')}</select></div>
+          <div><label style="font-size: 0.78rem; font-weight: 700;">Quem recebe o dinheiro / vende:</label><select id="tradeTo" class="field-select" style="margin-top: 4px;">${players.map((p, i) => `<option value="${p.id}" ${i === 1 ? 'selected' : ''}>${p.name}</option>`).join('')}</select></div>
         </div>
         <div class="two-col-grid" style="margin-top: 10px;">
-          <div><label style="font-size: 0.78rem; font-weight: 800;">Valor (R$):</label><input id="tradeAmount" class="field-input" type="number" value="10000" min="0" step="1000" style="margin-top: 4px;" /></div>
-          <div><label style="font-size: 0.78rem; font-weight: 800;">Transferir bairro (opcional):</label><select id="tradeProp" class="field-select" style="margin-top: 4px;"><option value="">Nenhum</option>${BOARD_SPACES.filter(s => s.type === 'prop' && (ownership[s.id] || ownership[String(s.id)])).map(s => { const own = ownership[s.id] || ownership[String(s.id)]; const owner = players.find(p => Number(p.id) === Number(own.ownerId)); return `<option value="${s.id}">${s.name} (de ${owner ? owner.name : ''})</option>`; }).join('')}</select></div>
+          <div><label style="font-size: 0.78rem; font-weight: 700;">Valor (R$):</label><input id="tradeAmount" class="field-input" type="number" value="10000" min="0" step="1000" style="margin-top: 4px;" /></div>
+          <div><label style="font-size: 0.78rem; font-weight: 700;">Transferir bairro (opcional):</label><select id="tradeProp" class="field-select" style="margin-top: 4px;"><option value="">Nenhum</option>${BOARD_SPACES.filter(s => s.type === 'prop' && (ownership[s.id] || ownership[String(s.id)])).map(s => { const own = ownership[s.id] || ownership[String(s.id)]; const owner = players.find(p => Number(p.id) === Number(own.ownerId)); return `<option value="${s.id}">${s.name} (de ${owner ? owner.name : ''})</option>`; }).join('')}</select></div>
         </div>
         <div class="flex-row" style="justify-content: flex-end; margin-top: 16px;">
           <button class="cozy-btn btn-cream" onclick="closeModal('tradeModal')">Cancelar</button>
@@ -2580,12 +2618,12 @@
       const selectablePlayers = currentRole === 'admin' ? players.filter(p => !p.bankrupt) : players.filter(p => Number(p.id) === Number(activeViewerPlayerId) && !p.bankrupt);
       if (!selectablePlayers.length) { body.innerHTML = `<p style="font-weight:700;">${t('loanNoPlayers')}</p>`; document.getElementById('loanModal').classList.remove('hidden'); return; }
       body.innerHTML = `
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 12px;">${t('loanInfo')}</div>
-        <div style="margin-bottom: 10px;"><label style="font-size: 0.78rem; font-weight: 800;">${t('loanPlayerLabel')}</label><select id="loanPlayerId" class="field-select" style="margin-top: 4px;" onchange="updateLoanInfo()">${selectablePlayers.map(p => `<option value="${p.id}">${p.name} — ${t('loanDebtTag')}: ${formatMoney(p.debt || 0)}</option>`).join('')}</select></div>
-        <div id="loanStatusBox" style="background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700;"></div>
+        <div style="font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 12px;">${t('loanInfo')}</div>
+        <div style="margin-bottom: 10px;"><label style="font-size: 0.78rem; font-weight: 700;">${t('loanPlayerLabel')}</label><select id="loanPlayerId" class="field-select" style="margin-top: 4px;" onchange="updateLoanInfo()">${selectablePlayers.map(p => `<option value="${p.id}">${p.name} — ${t('loanDebtTag')}: ${formatMoney(p.debt || 0)}</option>`).join('')}</select></div>
+        <div id="loanStatusBox" style="background: var(--surface-alt); border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem; font-weight: 600;"></div>
         <div class="two-col-grid">
-          <div class="cozy-card-sm" style="padding: 12px;"><div class="font-display" style="font-weight: 700; margin-bottom: 6px;">${t('loanTakeTitle')}</div><label style="font-size: 0.74rem; font-weight: 800;">${t('loanTakeLabel')}</label><input id="loanTakeAmount" class="field-input" type="number" value="50000" min="5000" step="5000" style="margin-top: 4px; margin-bottom: 8px;" /><button class="cozy-btn btn-sage" style="width: 100%;" onclick="takeBankLoan()">${t('loanTakeBtn')}</button></div>
-          <div class="cozy-card-sm" style="padding: 12px;"><div class="font-display" style="font-weight: 700; margin-bottom: 6px;">${t('loanPayTitle')}</div><label style="font-size: 0.74rem; font-weight: 800;">${t('loanPayLabel')}</label><input id="loanPayAmount" class="field-input" type="number" value="25000" min="1000" step="1000" style="margin-top: 4px; margin-bottom: 8px;" /><button class="cozy-btn btn-butter" style="width: 100%;" onclick="payBankLoan()">${t('loanPayBtn')}</button></div>
+          <div class="cozy-card-sm" style="padding: 12px;"><div style="font-weight: 700; margin-bottom: 6px;">${t('loanTakeTitle')}</div><label style="font-size: 0.74rem; font-weight: 700;">${t('loanTakeLabel')}</label><input id="loanTakeAmount" class="field-input" type="number" value="50000" min="5000" step="5000" style="margin-top: 4px; margin-bottom: 8px;" /><button class="cozy-btn btn-sage" style="width: 100%;" onclick="takeBankLoan()">${t('loanTakeBtn')}</button></div>
+          <div class="cozy-card-sm" style="padding: 12px;"><div style="font-weight: 700; margin-bottom: 6px;">${t('loanPayTitle')}</div><label style="font-size: 0.74rem; font-weight: 700;">${t('loanPayLabel')}</label><input id="loanPayAmount" class="field-input" type="number" value="25000" min="1000" step="1000" style="margin-top: 4px; margin-bottom: 8px;" /><button class="cozy-btn btn-butter" style="width: 100%;" onclick="payBankLoan()">${t('loanPayBtn')}</button></div>
         </div>
       `;
       updateLoanInfo(); document.getElementById('loanModal').classList.remove('hidden');
@@ -2597,7 +2635,7 @@
       const p = players.find(pl => Number(pl.id) === pid);
       if (!box || !p) return;
       const debt = Number(p.debt) || 0;
-      box.innerHTML = `<div class="flex-between"><span>${t('loanCashLabel')}</span><b>${formatMoney(p.money)}</b></div><div class="flex-between" style="margin-top: 4px;"><span>${t('loanCurrentDebtLabel')}</span><b style="color:${debt > 0 ? '#B54C56' : 'var(--sage-deep)'};">${formatMoney(debt)}</b></div>`;
+      box.innerHTML = `<div class="flex-between"><span>${t('loanCashLabel')}</span><b>${formatMoney(p.money)}</b></div><div class="flex-between" style="margin-top: 4px;"><span>${t('loanCurrentDebtLabel')}</span><b style="color:${debt > 0 ? '#D9483B' : 'var(--sage-strong)'};">${formatMoney(debt)}</b></div>`;
     }
 
     function takeBankLoan() {
@@ -2633,7 +2671,7 @@
       const btn = document.getElementById('themeToggleBtn');
       if (btn) btn.textContent = isDark ? t('lightTheme') : t('darkTheme');
       try { localStorage.setItem('arneiroz_dark_theme', isDark ? '1' : '0'); } catch (_) {}
-      showToast(isDark ? '🌙 Modo Noturno Pastel ativado' : '☀️ Modo Pastel Claro ativado');
+      showToast(isDark ? '🌙 Modo Noturno Retrô ativado' : '☀️ Modo Retrô Claro ativado');
     }
 
     function openSetupModal() { renderSetupList(); document.getElementById('setupModal').classList.remove('hidden'); }
@@ -2696,13 +2734,13 @@
       const list = document.getElementById('profileSwitcherList');
       list.innerHTML = `
         <button class="player-row ${currentRole === 'admin' ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('admin', null)">
-          <div class="flex-row"><span style="font-size: 1.35rem;">👑</span><div><div class="font-display" style="font-weight: 700;">Administrador / TV</div><div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Sala ${roomCode || '-'} • Vê códigos e mapa completo</div></div></div>
-          ${currentRole === 'admin' ? '<span class="pill-tag" style="background: var(--butter); color: #3E332B;">Ativo</span>' : ''}
+          <div class="flex-row"><span style="font-size: 1.35rem;">👑</span><div><div style="font-weight: 700;">Administrador / TV</div><div style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Sala ${roomCode || '-'} • Vê códigos e mapa completo</div></div></div>
+          ${currentRole === 'admin' ? '<span class="pill-tag" style="background: var(--butter); color: #1E1B18;">Ativo</span>' : ''}
         </button>
         ${players.map(p => `
           <button class="player-row ${currentRole === 'player' && activeViewerPlayerId === p.id ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('player', ${p.id})">
-            <div class="flex-row"><div class="avatar-circle" style="background:${p.color}; width: 32px; height: 32px;">${getInitials(p.name)}</div><div><div class="font-display" style="font-weight: 700;">${p.name}</div><div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Código: ${p.accessCode}</div></div></div>
-            ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac); color: #3E332B;">Ativo</span>' : ''}
+            <div class="flex-row"><div class="avatar-circle" style="background:${p.color}; width: 32px; height: 32px;">${getInitials(p.name)}</div><div><div style="font-weight: 700;">${p.name}</div><div style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Código: ${p.accessCode}</div></div></div>
+            ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac); color: #FFFFFF;">Ativo</span>' : ''}
           </button>
         `).join('')}
       `;
