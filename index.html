@@ -39,7 +39,7 @@
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
       --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
     }
 
@@ -93,58 +93,15 @@
       letter-spacing: 0.01em;
       margin: 0;
     }
-    /* Cozy Pastel Surfaces & Buttons */
-    .cozy-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-    }
-
-    .cozy-card-sm {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .cozy-btn {
-      border: 1.5px solid var(--border-strong);
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: var(--shadow-btn);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
-      user-select: none;
-    }
-
-    .cozy-btn:hover:not(:disabled) {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
-
-    .cozy-btn:active:not(:disabled) {
-      transform: translateY(1px);
-      box-shadow: 0 1px 0 rgba(62, 51, 43, 0.15);
-    }
 
     .hidden { display: none !important; }
 
-    /* App Container */
     .app-shell {
       max-width: 1460px;
       margin: 0 auto;
       padding: 14px 16px 32px;
     }
 
-    /* Cozy Surfaces & Buttons */
     .cozy-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -166,7 +123,6 @@
       font-weight: 600;
       font-size: 0.88rem;
       letter-spacing: 0.01em;
-      text-transform: none;
       padding: 8px 14px;
       cursor: pointer;
       display: inline-flex;
@@ -205,6 +161,7 @@
     body.dark-theme .btn-lilac { color: #F8F4FF; }
     body.dark-theme .btn-coral { color: #FFF5F6; }
     body.dark-theme .btn-terra { color: #FFF7F0; }
+
     .top-header {
       display: flex;
       flex-wrap: wrap;
@@ -216,11 +173,7 @@
       border-bottom: 2px solid var(--border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-icon {
       width: 48px;
@@ -266,7 +219,6 @@
       font-weight: 800;
     }
 
-    /* Main Grid Layout */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -280,7 +232,6 @@
       }
     }
 
-    /* 32-Space Board Container (9x9 CSS Grid) */
     .board-wrap {
       padding: 10px;
       background: var(--bg-cream-2);
@@ -305,7 +256,6 @@
       .board-grid { gap: 2px; }
     }
 
-    /* Individual Tile */
     .tile {
       position: relative;
       background: var(--surface);
@@ -340,7 +290,6 @@
       font-family: var(--font-display);
       font-size: clamp(0.46rem, 0.72vw, 0.7rem);
       font-weight: 600;
-      text-transform: none;
       line-height: 1.05;
       color: var(--ink);
       word-break: break-word;
@@ -357,43 +306,13 @@
       margin-top: 1px;
     }
 
-    .tile-corner {
-      background: var(--bg-cream-2);
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .tile-corner-icon {
-      font-size: clamp(0.95rem, 1.8vw, 1.55rem);
-      line-height: 1;
-    }
-
-    .tile-church {
-      background: var(--sage);
-    }
-
-    .tile-chance {
-      background: var(--butter-soft);
-    }
-
-    .tile-tax {
-      background: #FADADD;
-      color: #5C2B32;
-    }
-    body.dark-theme .tile-tax {
-      background: #4A2B32;
-      color: #FADADD;
-    }
-
-    .tile-chance {
-      background: #FFF3C4;
-      border-color: #E2C667;
-    }
-
-    .tile-tax {
-      background: #FCE3E5;
-      border-color: #E5B4B9;
-    }
+    .tile-corner { background: var(--bg-cream-2); justify-content: center; gap: 2px; }
+    .tile-corner-icon { font-size: clamp(0.95rem, 1.8vw, 1.55rem); line-height: 1; }
+    .tile-church { background: var(--sage); }
+    .tile-chance { background: #FFF3C4; border-color: #E2C667; }
+    body.dark-theme .tile-chance { background: #3D3522; border-color: #8F7631; }
+    .tile-tax { background: #FCE3E5; border-color: #E5B4B9; color: #5C2B32; }
+    body.dark-theme .tile-tax { background: #4A2B32; border-color: #7D444F; color: #FADADD; }
 
     .tile-owner-dot {
       position: absolute;
@@ -438,20 +357,16 @@
       font-family: var(--font-display);
       font-size: clamp(0.44rem, 0.68vw, 0.62rem);
       font-weight: 700;
-      color: var(--ink);
+      color: #3E332B;
     }
 
-    .pawn-hop {
-      animation: pawnHop 0.32s cubic-bezier(.28,.84,.42,1);
-    }
-
+    .pawn-hop { animation: pawnHop 0.32s cubic-bezier(.28,.84,.42,1); }
     @keyframes pawnHop {
       0% { transform: translateY(0) scale(1); }
       45% { transform: translateY(-10px) scale(1.18); }
       100% { transform: translateY(0) scale(1); }
     }
 
-    /* Board Center Panel */
     .board-center {
       grid-column: 2 / 9;
       grid-row: 2 / 9;
@@ -469,16 +384,8 @@
       text-align: center;
     }
 
-    body.dark-theme .ceara-map-bg {
-      opacity: 0.22;
-      filter: brightness(0.75) saturate(0.8);
-    }
-
-    .board-center > *:not(.ceara-map-bg) {
-      position: relative;
-      z-index: 2;
-    }
-
+    body.dark-theme .ceara-map-bg { opacity: 0.22; filter: brightness(0.75) saturate(0.8); }
+    .board-center > *:not(.ceara-map-bg) { position: relative; z-index: 2; }
     .ceara-map-bg {
       position: absolute;
       inset: 0;
@@ -489,12 +396,7 @@
       z-index: 1;
       opacity: 0.92;
     }
-
-    .ceara-map-svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .ceara-map-svg { width: 100%; height: 100%; object-fit: cover; }
 
     .center-title-card {
       background: var(--surface);
@@ -503,7 +405,6 @@
       padding: 6px 18px 8px;
       box-shadow: var(--shadow-sm);
     }
-
     .center-title {
       font-family: var(--font-display);
       font-size: clamp(1.1rem, 2.5vw, 2rem);
@@ -511,7 +412,6 @@
       color: var(--ink);
       line-height: 1.05;
     }
-
     .center-badge {
       display: inline-block;
       background: var(--butter);
@@ -524,7 +424,6 @@
       font-weight: 600;
       margin-bottom: 4px;
     }
-
     .turn-pill {
       display: inline-flex;
       align-items: center;
@@ -538,15 +437,7 @@
       font-weight: 800;
     }
 
-    /* Dice */
-    .dice-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(8px, 1.5vw, 16px);
-      margin: 4px 0;
-    }
-
+    .dice-row { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.5vw, 16px); margin: 4px 0; }
     .die {
       width: clamp(38px, 5vw, 56px);
       height: clamp(38px, 5vw, 56px);
@@ -561,17 +452,8 @@
       gap: 2px;
       place-items: center;
     }
-    .pip {
-      width: clamp(6px, 0.78vw, 9px);
-      height: clamp(6px, 0.78vw, 9px);
-      border-radius: 999px;
-      background: #3E332B;
-    }
-
-    .die-rolling {
-      animation: dieShake 0.45s linear infinite;
-    }
-
+    .pip { width: clamp(6px, 0.78vw, 9px); height: clamp(6px, 0.78vw, 9px); border-radius: 999px; background: #3E332B; }
+    .die-rolling { animation: dieShake 0.45s linear infinite; }
     @keyframes dieShake {
       0% { transform: rotate(0deg) scale(1); }
       25% { transform: rotate(12deg) scale(1.06); }
@@ -580,21 +462,7 @@
       100% { transform: rotate(0deg) scale(1); }
     }
 
-    .pip {
-      width: clamp(6px, 0.78vw, 9px);
-      height: clamp(6px, 0.78vw, 9px);
-      border-radius: 999px;
-      background: var(--ink);
-    }
-
-    .center-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
+    .center-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
     .center-hint {
       font-size: clamp(0.56rem, 0.78vw, 0.74rem);
       font-weight: 700;
@@ -605,7 +473,6 @@
       padding: 5px 10px;
     }
 
-    /* Manual Physical Dice Picker */
     .manual-dice-box {
       display: flex;
       flex-direction: column;
@@ -618,15 +485,7 @@
       box-shadow: var(--shadow-sm);
       margin: 4px 0;
     }
-
-    .manual-dice-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
+    .manual-dice-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .manual-die-select {
       background: #fff;
       border: 1.5px solid var(--border-strong);
@@ -635,10 +494,9 @@
       font-family: var(--font-display);
       font-size: 0.88rem;
       font-weight: 600;
-      color: var(--ink);
+      color: #3E332B;
       cursor: pointer;
     }
-
     .manual-total-badge {
       background: var(--butter);
       color: var(--butter-deep);
@@ -649,7 +507,6 @@
       font-weight: 600;
     }
 
-    /* Monopoly Status Pill */
     .monopoly-pill {
       display: inline-flex;
       align-items: center;
@@ -661,17 +518,8 @@
       padding: 4px 10px;
       margin-top: 8px;
     }
-
-    .monopoly-ok {
-      background: var(--sage-strong);
-      color: var(--sage-deep);
-    }
-
-    .monopoly-missing {
-      background: var(--butter-soft);
-      color: var(--butter-deep);
-    }
-
+    .monopoly-ok { background: var(--sage-strong); color: var(--sage-deep); }
+    .monopoly-missing { background: var(--butter-soft); color: var(--butter-deep); }
     .monopoly-hint {
       font-size: 0.74rem;
       font-weight: 700;
@@ -684,17 +532,8 @@
       text-align: center;
     }
 
-    /* Sidebar */
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .panel {
-      padding: 16px;
-    }
-
+    .sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .panel { padding: 16px; }
     .panel-header {
       display: flex;
       align-items: center;
@@ -704,17 +543,6 @@
       padding-bottom: 6px;
       border-bottom: 1.5px solid var(--border);
     }
-
-    .pill-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: var(--bg-cream-2);
-      border: 1px solid var(--border-strong);
-      color: var(--ink-muted);
-      border-radius: 999px;
-      padding: 2px 9px;
-    }
-
     .pill-tag {
       font-family: var(--font-display);
       font-size: 0.72rem;
@@ -734,11 +562,9 @@
       overflow-y: auto;
       padding-right: 4px;
     }
-
     @media (min-width: 600px) and (max-width: 1079px) {
       .players-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     .player-row {
       display: flex;
       align-items: center;
@@ -748,13 +574,9 @@
       border-radius: 12px;
       background: var(--surface-alt);
       border: 1.5px solid var(--border);
+      color: var(--ink);
     }
-
-    .player-row.is-active {
-      background: var(--butter-soft);
-      border-color: var(--butter);
-      box-shadow: var(--shadow-sm);
-    }
+    .player-row.is-active { background: var(--butter-soft); border-color: var(--butter); box-shadow: var(--shadow-sm); }
 
     .avatar-circle {
       width: 36px;
@@ -767,11 +589,12 @@
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.82rem;
+      color: #3E332B;
       flex-shrink: 0;
     }
-
     .code-chip {
       background: #fff;
+      color: #3E332B;
       border: 1.5px solid var(--border-strong);
       border-radius: 8px;
       padding: 2px 8px;
@@ -781,15 +604,7 @@
       letter-spacing: 0.08em;
     }
 
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 200px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
+    .log-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; padding-right: 4px; }
     .log-item {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -801,7 +616,6 @@
       color: var(--ink);
     }
 
-    /* Modals & Form Helpers */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -813,7 +627,6 @@
       padding: 14px;
       z-index: 100;
     }
-
     .modal-box {
       width: 100%;
       max-height: 92vh;
@@ -821,13 +634,11 @@
       padding: 22px;
       animation: popIn 0.18s ease-out;
     }
-
     @keyframes popIn {
       from { transform: scale(0.94); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* Deed Card */
     .deed-card {
       position: relative;
       background: var(--surface);
@@ -836,7 +647,6 @@
       overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
-
     .deed-header {
       position: relative;
       z-index: 1;
@@ -845,25 +655,10 @@
       color: #3E332B;
       border-bottom: 1.5px solid rgba(62, 51, 43, 0.15);
     }
-
-    .deed-body {
-      position: relative;
-      z-index: 1;
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .deed-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border-strong);
-    }
-
+    .deed-body { position: relative; z-index: 1; padding: 12px 14px; font-size: 0.82rem; font-weight: 700; }
+    .deed-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border-strong); }
     .deed-row:last-child { border-bottom: none; }
 
-    /* Form Fields & Modal Grids */
     .field-input, .field-select {
       width: 100%;
       background: var(--surface);
@@ -875,83 +670,18 @@
       font-weight: 700;
       outline: none;
     }
-    .field-input:focus, .field-select:focus {
-      border-color: var(--lilac);
-    }
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .two-col-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
+    .field-input:focus, .field-select:focus { border-color: var(--lilac); }
+    .two-col-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .two-col-grid { grid-template-columns: 1fr 1fr; } }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 12px;
-    }
-
-    .field-input, .field-select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink);
-      outline: none;
-    }
-
-    .field-input:focus, .field-select:focus {
-      border-color: var(--lilac-deep);
-    }
-
-    /* Deed Card */
-    .deed-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .deed-header {
-      padding: 12px 14px;
-      text-align: center;
-      border-bottom: 1.5px solid rgba(70, 58, 50, 0.12);
-    }
-
-    .deed-body {
-      padding: 12px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .deed-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .deed-row:last-child { border-bottom: none; }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--butter);
-      color: var(--butter-deep);
+      color: #3E332B;
       border: 1.5px solid rgba(70, 58, 50, 0.16);
       box-shadow: var(--shadow-card);
       padding: 10px 18px;
@@ -963,7 +693,6 @@
       animation: popIn 0.18s ease;
     }
 
-    /* Card Flip Scene for Sorte ou Revés */
     .flip-card {
       background: var(--butter-soft);
       border: 2px solid var(--butter);
@@ -972,47 +701,23 @@
       text-align: center;
       box-shadow: var(--shadow-sm);
     }
-
-    .flip-card.revealed {
-      background: var(--surface);
-      border-color: var(--border-strong);
-      animation: flipReveal 0.35s ease;
-    }
-
+    .flip-card.revealed { background: var(--surface); border-color: var(--border-strong); animation: flipReveal 0.35s ease; }
     @keyframes flipReveal {
       0% { transform: rotateY(90deg) scale(0.95); opacity: 0.4; }
       100% { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      padding: 0;
+    @keyframes holoShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    .divider {
-      height: 1.5px;
-      background: var(--border);
-      margin: 14px 0;
-    }
-
-    .flex-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .flex-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .close-btn { width: 34px; height: 34px; border-radius: 10px; padding: 0; }
+    .divider { height: 1.5px; background: var(--border); margin: 14px 0; }
+    .flex-row { display: flex; align-items: center; gap: 8px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .flex-wrap { flex-wrap: wrap; }
 
-    /* Fullscreen Board Mode */
     body.board-fullscreen .app-shell {
       max-width: 100vw;
       height: 100vh;
@@ -1022,12 +727,7 @@
       justify-content: center;
       overflow: hidden;
     }
-
-    body.board-fullscreen .top-header,
-    body.board-fullscreen .sidebar {
-      display: none !important;
-    }
-
+    body.board-fullscreen .top-header, body.board-fullscreen .sidebar { display: none !important; }
     body.board-fullscreen .main-grid {
       grid-template-columns: 1fr !important;
       width: 100%;
@@ -1036,7 +736,6 @@
       align-items: center;
       justify-items: center;
     }
-
     body.board-fullscreen .board-wrap {
       width: min(96vw, 96vh);
       height: min(96vw, 96vh);
@@ -1045,24 +744,9 @@
       align-items: center;
       justify-content: center;
     }
-
-    body.board-fullscreen .board-grid {
-      width: 100%;
-      height: 100%;
-      max-height: none;
-    }
-
-    .exit-fullscreen-btn {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 90;
-      display: none;
-    }
-
-    body.board-fullscreen .exit-fullscreen-btn {
-      display: inline-flex;
-    }
+    body.board-fullscreen .board-grid { width: 100%; height: 100%; max-height: none; }
+    .exit-fullscreen-btn { position: fixed; top: 12px; right: 12px; z-index: 90; display: none; }
+    body.board-fullscreen .exit-fullscreen-btn { display: inline-flex; }
   </style>
 </head>
 <body>
@@ -1089,7 +773,7 @@
           <span>💳</span> <span id="moneyModeLabel">Banco Digital</span>
         </button>
         <button id="toggleDiceModeBtn" class="cozy-btn btn-sky" onclick="toggleDiceMode()">
-          <span>🎲</span> <span id="diceModeLabel">Dados Virtuais</span>
+          <span>🎲</span> <span id="diceModeLabel">Dado Virtual</span>
         </button>
         <button id="myCardsTopBtn" class="cozy-btn btn-lilac hidden" onclick="openMyCardsModal()">
           🔒 Minhas Cartas
@@ -1126,28 +810,18 @@
 
     <!-- MAIN WORKSPACE -->
     <main class="main-grid">
-      <!-- BOARD -->
       <section class="board-wrap">
         <div id="boardGrid" class="board-grid">
-          <!-- Tiles rendered by JS -->
           <div class="board-center">
-            <!-- Illustrated Imaginary Map of Arneiroz - CE (inspired by Sede aerial view) -->
             <div class="ceara-map-bg" aria-hidden="true">
               <svg class="ceara-map-svg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Soft pastel terrain base -->
                 <rect width="420" height="420" fill="#E6EFE0"/>
-
-                <!-- Rolling serra / hills at the top & bottom corners -->
                 <path d="M0 0 H185 Q140 65 80 78 Q35 88 0 130 Z" fill="#D2E2C9"/>
                 <path d="M420 0 H290 Q315 55 365 82 Q395 98 420 120 Z" fill="#D8E6CE"/>
                 <path d="M0 420 V305 Q65 320 115 362 Q150 392 175 420 Z" fill="#D2E2C9"/>
                 <path d="M420 420 V330 Q355 340 318 378 Q290 404 275 420 Z" fill="#D5E4CC"/>
-
-                <!-- Curved river / Riacho & Açude cutting through the valley -->
                 <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#B6DDF0" stroke-width="28" stroke-linecap="round" fill="none"/>
                 <path d="M-15 168 Q62 152 108 192 T218 228 T340 198 T435 232" stroke="#9FCDE6" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" fill="none" opacity="0.65"/>
-
-                <!-- Imaginary roads / streets radiating from the Sede -->
                 <g stroke="#F7EFE0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M210 25 L210 395"/>
                   <path d="M45 268 Q125 256 210 264 T385 278"/>
@@ -1160,49 +834,34 @@
                   <path d="M210 25 L210 395"/>
                   <path d="M45 268 Q125 256 210 264 T385 278"/>
                 </g>
-
-                <!-- Bridge over the river -->
                 <rect x="196" y="210" width="28" height="32" rx="4" fill="#EFE4CE" stroke="#CBBCA4" stroke-width="2"/>
-
-                <!-- Central Square (Praça da Igreja Matriz) -->
                 <rect x="176" y="246" width="68" height="44" rx="10" fill="#CFE2C4" stroke="#B4CBA7" stroke-width="2"/>
                 <circle cx="210" cy="268" r="10" fill="#F8E29A" stroke="#DFC36B" stroke-width="1.5"/>
-
-                <!-- Little pastel house blocks representing Sede & Bairros -->
                 <g stroke="#CBBCA4" stroke-width="1">
-                  <!-- North neighborhood -->
                   <rect x="148" y="96" width="16" height="12" rx="2" fill="#F7C2D0"/>
                   <rect x="168" y="92" width="18" height="14" rx="2" fill="#FFFCF6"/>
                   <rect x="232" y="94" width="18" height="14" rx="2" fill="#F9E69B"/>
                   <rect x="254" y="102" width="16" height="12" rx="2" fill="#F7C2D0"/>
-                  <!-- East & West blocks -->
                   <rect x="96" y="286" width="18" height="13" rx="2" fill="#F9E69B"/>
                   <rect x="118" y="290" width="16" height="12" rx="2" fill="#FFFCF6"/>
                   <rect x="282" y="288" width="18" height="13" rx="2" fill="#F7C2D0"/>
                   <rect x="304" y="284" width="16" height="12" rx="2" fill="#B8DCF0"/>
-                  <!-- South blocks -->
                   <rect x="160" y="324" width="18" height="13" rx="2" fill="#FFFCF6"/>
                   <rect x="182" y="328" width="16" height="12" rx="2" fill="#F9E69B"/>
                   <rect x="224" y="326" width="18" height="13" rx="2" fill="#F7C2D0"/>
                   <rect x="246" y="322" width="16" height="12" rx="2" fill="#FFFCF6"/>
                 </g>
-
-                <!-- Tiny trees around the town -->
                 <g fill="#A8C99F">
                   <circle cx="88" cy="148" r="8"/><circle cx="102" cy="154" r="6"/>
                   <circle cx="328" cy="152" r="8"/><circle cx="342" cy="146" r="6"/>
                   <circle cx="76" cy="242" r="7"/><circle cx="348" cy="248" r="7"/>
                   <circle cx="136" cy="364" r="8"/><circle cx="290" cy="368" r="8"/>
                 </g>
-
-                <!-- Minimal Compass Rose (Top-right corner) -->
                 <g transform="translate(368, 56)" opacity="0.72">
                   <circle cx="0" cy="0" r="18" fill="#FFFCF6" stroke="#CBBCA4" stroke-width="1.5"/>
                   <path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#C9A87C"/>
                   <text x="0" y="-19" text-anchor="middle" font-size="8" font-weight="800" fill="#6E5A48" font-family="Nunito, sans-serif">N</text>
                 </g>
-
-                <!-- Subtle location labels -->
                 <g font-family="Fredoka, Nunito, sans-serif" font-size="9" font-weight="600" fill="#5B6E5C" text-anchor="middle">
                   <text x="210" y="302">Praça da Matriz</text>
                   <text x="72" y="138" font-size="8">Serra</text>
@@ -1223,15 +882,13 @@
               <span>Aguardando jogadores...</span>
             </div>
 
-            <!-- Virtual Die (1 Dado) -->
             <div id="virtualDiceBox" class="dice-row">
               <div id="die1" class="die"></div>
             </div>
 
-            <!-- Manual / Physical Die (1 Dado) -->
             <div id="manualDiceBox" class="manual-dice-box hidden">
               <div class="manual-dice-row">
-                <label for="manualDie1" style="font-size: 0.78rem; font-weight: 800;" data-i18n="dieLabel">Dado</label>
+                <label for="manualDie1" style="font-size: 0.78rem; font-weight: 800;">Dado</label>
                 <select id="manualDie1" class="manual-die-select" onchange="updateManualDiceTotal()">
                   <option value="1">1</option>
                   <option value="2">2</option>
@@ -1254,7 +911,7 @@
               <button id="moveManualBtn" class="cozy-btn btn-terra hidden" onclick="handleManualMove()">
                 🚶 Mover Peão
               </button>
-              <button id="endTurnBtn" class="cozy-btn btn-sage" onclick="endTurn()" disabled>
+              <button id="endTurnBtn" class="cozy-btn btn-sage" onclick="endTurn()">
                 ⏭️ Passar Vez
               </button>
             </div>
@@ -1267,7 +924,6 @@
         </div>
       </section>
 
-      <!-- SIDEBAR -->
       <aside class="sidebar">
         <div id="rolePanel" class="cozy-card panel"></div>
 
@@ -1307,12 +963,11 @@
       </div>
 
       <div class="two-col-grid">
-        <!-- Admin / TV -->
-        <div class="cozy-card-sm" style="padding: 18px; background: #FDF0C4; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+        <div class="cozy-card-sm" style="padding: 18px; background: #FDF0C4; color: #3E332B; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
           <div>
             <div style="font-size: 2rem; margin-bottom: 6px;">👑</div>
             <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Administrador / TV</h3>
-            <p style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); line-height: 1.45;">
+            <p style="font-size: 0.8rem; font-weight: 700; color: #6B5215; line-height: 1.45;">
               Cria a sala (ex: <b>ARN-482</b>), projeta o mapa completo na TV, edita os nomes dos amigos e distribui os códigos pessoais de 4 caracteres.
             </p>
           </div>
@@ -1321,7 +976,6 @@
           </button>
         </div>
 
-        <!-- Player Join -->
         <div class="cozy-card-sm" style="padding: 18px; background: var(--lilac-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
           <div>
             <div style="font-size: 2rem; margin-bottom: 6px;">🎮</div>
@@ -1391,9 +1045,7 @@
         </div>
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('setupModal')">✕</button>
       </div>
-
       <div id="setupPlayersList" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;"></div>
-
       <div class="flex-between flex-wrap">
         <div class="flex-row">
           <button class="cozy-btn btn-sky" onclick="addSetupPlayer()">➕ Adicionar</button>
@@ -1422,13 +1074,13 @@
       <div class="flex-between flex-wrap" style="margin-bottom: 14px;">
         <div>
           <h3 id="allCardsTitle">🃏 Todas as Cartas de Arneiroz</h3>
-          <p id="allCardsSub" style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">22 Escrituras de Bairros/Vilas e 16 Cartas de Sorte ou Revés.</p>
+          <p id="allCardsSub" style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">22 Escrituras de Bairros/Vilas e 19 Cartas de Sorte ou Revés.</p>
         </div>
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('allCardsModal')">✕</button>
       </div>
       <div class="flex-row" style="margin-bottom: 14px;">
         <button id="tabEscrituras" class="cozy-btn btn-butter" onclick="renderAllCards('escrituras')">🏡 Escrituras (22)</button>
-        <button id="tabSorte" class="cozy-btn btn-cream" onclick="renderAllCards('sorte')">❓ Sorte ou Revés (16)</button>
+        <button id="tabSorte" class="cozy-btn btn-cream" onclick="renderAllCards('sorte')">❓ Sorte ou Revés (19)</button>
       </div>
       <div id="allCardsContent" class="cards-grid"></div>
     </div>
@@ -1452,7 +1104,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LOAN (EMPRÉSTIMOS DO BANCO) -->
+  <!-- MODAL: LOAN -->
   <div id="loanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('loanModal')">
     <div class="cozy-card modal-box" style="max-width: 520px;">
       <div class="flex-between" style="margin-bottom: 12px;">
@@ -1464,9 +1116,6 @@
   </div>
 
   <script>
-    /* =====================================================================
-       DATA: 32 SPACES OF ARNEIROZ (22 PROPERTIES + 10 SPECIALS)
-       ===================================================================== */
     const BUILDING_LEVELS = [
       { level: 0, label: 'Terreno vazio', icon: '', mult: 1 },
       { level: 1, label: 'Casa', icon: '🏠', mult: 1.5 },
@@ -1485,7 +1134,6 @@
       { id: 6,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Agrovila', price: 16000, rent: 2000, buildCost: 8000 },
       { id: 7,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Campo Preto', price: 18000, rent: 2000, buildCost: 8000 },
       { id: 8,  type: 'jail',   name: 'Cadeia / Visita', icon: '🚓' },
-
       { id: 9,  type: 'prop',   group: 'Comunidades', color: '#B8DCF0', name: 'Lagoa dos Rodrigues', price: 20000, rent: 2000, buildCost: 9000 },
       { id: 10, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
       { id: 11, type: 'prop',   group: 'Barras', color: '#F7C2D0', name: "Barra d'Aroeira", price: 22000, rent: 2000, buildCost: 10000 },
@@ -1494,7 +1142,6 @@
       { id: 14, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Mucuim', price: 28000, rent: 3000, buildCost: 14000 },
       { id: 15, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Figueiredo', price: 30000, rent: 3000, buildCost: 14000 },
       { id: 16, type: 'church', name: 'Igreja Matriz', icon: '⛪' },
-
       { id: 17, type: 'prop',   group: 'Distritos', color: '#F8CFA0', name: 'Cachoeira de Fora', price: 32000, rent: 3000, buildCost: 16000 },
       { id: 18, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
       { id: 19, type: 'prop',   group: 'Destaques', color: '#F4A9A3', name: 'Planalto', price: 35000, rent: 4000, buildCost: 18000 },
@@ -1503,7 +1150,6 @@
       { id: 22, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Arneirozinho', price: 40000, rent: 4000, buildCost: 20000 },
       { id: 23, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Santa Luzia', price: 42000, rent: 4000, buildCost: 20000 },
       { id: 24, type: 'gotojail', name: 'Vá para a Cadeia', icon: '🚨' },
-
       { id: 25, type: 'prop',   group: 'Bairros', color: '#F9E69B', name: 'Cecília Alves Bezerra', price: 44000, rent: 4000, buildCost: 22000 },
       { id: 26, type: 'prop',   group: 'Principais', color: '#BFE3C4', name: 'Santo Antônio', price: 46000, rent: 5000, buildCost: 24000 },
       { id: 27, type: 'chance', name: 'Sorte ou Revés', icon: '❓' },
@@ -1513,13 +1159,16 @@
       { id: 31, type: 'prop',   group: 'Coração', color: '#D3C1F5', name: 'Centro', price: 60000, rent: 7000, buildCost: 32000 }
     ];
 
-    /* 16 CUSTOM ARNEIROZ SORTE OU REVÉS CARDS */
+    /* 19 CARTAS DE SORTE OU REVÉS */
     const CHANCE_CARDS = [
       { id: 1,  kind: 'gain', icon: '🎉', title: 'Festa de Nossa Senhora da Paz', text: 'Você vendeu muito bem nas festas de setembro e conseguiu o bônus! Receba R$ 25.000.', amount: 25000 },
       { id: 2,  kind: 'gain', icon: '🎊', title: 'Festa do Planalto', text: 'Seu ponto bombou durante a Festa do Planalto! Receba R$ 20.000.', amount: 20000 },
       { id: 3,  kind: 'gain', icon: '🙏', title: 'Festa de Santo Antônio', text: 'Sucesso total no evento e no movimento do seu bairro! Receba R$ 20.000.', amount: 20000 },
       { id: 4,  kind: 'gain', icon: '🎂', title: 'Aniversário de Arneiroz', text: 'A cidade está em festa e seu comércio lucrou alto! Receba R$ 15.000.', amount: 15000 },
       { id: 5,  kind: 'gain', icon: '📈', title: 'Bairro em Alta', text: 'Valorização no seu pedaço de Arneiroz! Receba R$ 12.000.', amount: 12000 },
+      { id: 17, kind: 'moveTo', icon: '🏁', title: 'Avance ao Ponto de Partida', text: 'Pegou um atalho até a entrada da cidade! Avance direto para o Ponto de Partida e receba R$ 25.000.', target: 0 },
+      { id: 18, kind: 'moveTo', icon: '🏙️', title: 'Passeio no Centro', text: 'Foi resolver umas coisas no coração de Arneiroz! Avance direto para o Centro.', target: 31 },
+      { id: 19, kind: 'moveForward', icon: '⏩', title: 'Carona na Serra', text: 'Um amigo te deu uma carona! Avance 4 casas.', steps: 4 },
       { id: 6,  kind: 'pay',  icon: '🚗', title: 'Caminhada da Paz', text: 'Seu carro quebrou no meio da estrada do Planalto e precisou de socorro. Pague R$ 12.000.', amount: 12000 },
       { id: 7,  kind: 'pay',  icon: '🤠', title: 'Parque de Vaquejada', text: 'Foi ao parque de vaquejada e rasgou a bota. Pague R$ 8.000.', amount: 8000 },
       { id: 8,  kind: 'pay',  icon: '🎡', title: 'Parques das Festas de Setembro', text: 'Se empolgou nos parques das festas de setembro e gastou demais. Pague R$ 10.000.', amount: 10000 },
@@ -1535,9 +1184,6 @@
 
     const PAWN_COLORS = ['#F7B8BF', '#B8DCF0', '#BCE0C5', '#F6D87B', '#C9B6F2', '#F5CBA0', '#AEE5E0', '#E8B8D9'];
 
-    /* =====================================================================
-       I18N: PORTUGUÊS (pt) & ENGLISH (en)
-       ===================================================================== */
     let currentLang = 'pt';
     try {
       const savedLang = localStorage.getItem('arneiroz_lang');
@@ -1549,10 +1195,8 @@
         appTitle: 'Banco Imobiliário de Arneiroz',
         subtitleAdmin: '👑 Visão Administrador / TV • Saldos e cartas privadas protegidos',
         subtitlePlayer: 'Visão de Jogador',
-        room: 'Sala',
         centerBadge: 'Noite de Jogos • 32 Casas',
         centerSub: 'Banco Imobiliário',
-        waitingPlayers: 'Aguardando jogadores...',
         turnOf: 'Vez de',
         rollDie: '🎲 Jogar Dado',
         movePawn: '🚶 Mover Peão',
@@ -1606,8 +1250,6 @@
         completeGroupHint: 'Complete todo o grupo de cor <b>{group}</b> para construir!',
         buildBtn: '🏗️ Construir',
         close: 'Fechar',
-        pass: 'Passar',
-        buy: 'Comprar',
         purchase: 'Compra',
         baseRent: 'Aluguel base',
         withMall: 'Com Shopping',
@@ -1615,40 +1257,20 @@
         level: 'Nível',
         noDeeds: 'Você ainda não possui escrituras.',
         allCardsTitle: '🃏 Todas as Cartas de Arneiroz',
-        allCardsSub: '22 Escrituras de Bairros/Vilas e 16 Cartas de Sorte ou Revés.',
+        allCardsSub: '22 Escrituras de Bairros/Vilas e 19 Cartas de Sorte ou Revés.',
         tabDeeds: '🏡 Escrituras (22)',
-        tabChance: '❓ Sorte ou Revés (16)',
+        tabChance: '❓ Sorte ou Revés (19)',
         testOnCurrent: '🧪 Testar no jogador da vez',
         chanceTitle: 'Sorte ou Revés!',
         chanceSub: '<b>{name}</b> caiu em uma casa surpresa de Arneiroz.',
         showAll: '👁️ Mostrar para Todos',
         viewPrivate: '🔒 Ver em Privado',
         applyEffect: '✅ Aplicar Efeito',
-        showedCard: 'mostrou uma Carta!',
-        rentIn: '💸 Aluguel em',
-        landedOn: 'Você caiu no bairro de',
-        rentLabel: 'Aluguel',
-        paperNote: '(Modo Dinheiro de Papel: entregue as notas!)',
-        payBank: 'ao Banco.',
-        goToJailTitle: '🚨 Vá para a Cadeia!',
-        goToJailBody: '<b>{name}</b> foi preso(a) e ficará <b>5 rodadas sem jogar</b> (a menos que tire 6 no dado ou use um Habeas Corpus).',
-        jailTitle: '🚓 Cadeia',
-        jailBody: '<b>{name}</b> está preso(a) e ficará <b>{turns} rodada(s)</b> sem jogar.',
-        jailVisitTitle: '🚓 Cadeia (Só de Visita)',
-        jailVisitBody: '<b>{name}</b> passou na Cadeia apenas de visita e continua no jogo normalmente!',
-        churchTitle: '⛪ Igreja Matriz',
-        churchBody: 'Um lugar de paz em Arneiroz! Quem cai aqui descansa tranquilo na rodada.',
-        churchAmen: 'Amém!',
         inJailAlert: 'está preso(a)! Tire 6 no dado ou use um Habeas Corpus.',
         freedByHabeas: 'usou o Habeas Corpus e saiu da Cadeia!',
         freedBySix: 'tirou 6 no dado e saiu da Cadeia!',
-        stayedInJailTitle: '🚓 Preso na Cadeia!',
-        stayedInJailBody: '<b>{name}</b> não tirou 6.<br/>Faltam <b>{turns} rodada(s)</b>.',
-        releasedTitle: '🔓 Liberado da Cadeia!',
-        releasedBody: '<b>{name}</b> cumpriu as 5 rodadas sem jogar e está livre para a próxima rodada!',
         rankingTitle: '🏆 Ranking por Patrimônio',
         rankingSub: 'Soma dinheiro em caixa + valor dos bairros + construções.',
-        cashLabel: 'Caixa',
         keepPlaying: 'Continuar Jogando',
         newGame: '🔄 Nova Partida',
         hint: 'Toque em qualquer bairro para ver a <b>Escritura</b> e construir!<br/>Casas amarelas <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.',
@@ -1693,10 +1315,8 @@
         appTitle: 'Arneiroz Monopoly',
         subtitleAdmin: '👑 Admin / TV View • Private balances and cards protected',
         subtitlePlayer: 'Player View',
-        room: 'Room',
         centerBadge: 'Game Night • 32 Spaces',
         centerSub: 'Monopoly',
-        waitingPlayers: 'Waiting for players...',
         turnOf: 'Turn of',
         rollDie: '🎲 Roll Dice',
         movePawn: '🚶 Move Pawn',
@@ -1750,8 +1370,6 @@
         completeGroupHint: 'Complete the entire <b>{group}</b> color group to build!',
         buildBtn: '🏗️ Build',
         close: 'Close',
-        pass: 'Pass',
-        buy: 'Buy',
         purchase: 'Price',
         baseRent: 'Base rent',
         withMall: 'With Mall',
@@ -1759,40 +1377,20 @@
         level: 'Level',
         noDeeds: 'You do not own any title deeds yet.',
         allCardsTitle: '🃏 All Arneiroz Cards',
-        allCardsSub: '22 Property Title Deeds and 16 Chance Cards.',
+        allCardsSub: '22 Property Title Deeds and 19 Chance Cards.',
         tabDeeds: '🏡 Title Deeds (22)',
-        tabChance: '❓ Chance Cards (16)',
+        tabChance: '❓ Chance Cards (19)',
         testOnCurrent: '🧪 Test on active player',
         chanceTitle: 'Chance!',
         chanceSub: '<b>{name}</b> landed on a surprise space in Arneiroz.',
         showAll: '👁️ Show to Everyone',
         viewPrivate: '🔒 View Privately',
         applyEffect: '✅ Apply Effect',
-        showedCard: 'showed a Card!',
-        rentIn: '💸 Rent at',
-        landedOn: 'You landed on the property of',
-        rentLabel: 'Rent',
-        paperNote: '(Paper Money Mode: hand over the bills!)',
-        payBank: 'to the Bank.',
-        goToJailTitle: '🚨 Go to Jail!',
-        goToJailBody: '<b>{name}</b> was arrested and will stay for <b>5 turns</b> (unless rolling a 6 or using Get Out of Jail Free).',
-        jailTitle: '🚓 Jail',
-        jailBody: '<b>{name}</b> is in Jail for <b>{turns} more turn(s)</b>.',
-        jailVisitTitle: '🚓 Jail (Just Visiting)',
-        jailVisitBody: '<b>{name}</b> is just visiting Jail and keeps playing normally!',
-        churchTitle: '⛪ Mother Church',
-        churchBody: 'A peaceful place in Arneiroz! Rest quietly this turn.',
-        churchAmen: 'Amen!',
         inJailAlert: 'is in Jail! Roll a 6 or use Get Out of Jail Free.',
         freedByHabeas: 'used Get Out of Jail Free and left Jail!',
         freedBySix: 'rolled a 6 and left Jail!',
-        stayedInJailTitle: '🚓 Still in Jail!',
-        stayedInJailBody: '<b>{name}</b> did not roll a 6.<br/><b>{turns} turn(s)</b> remaining.',
-        releasedTitle: '🔓 Released from Jail!',
-        releasedBody: '<b>{name}</b> served all 5 turns and is free on the next turn!',
         rankingTitle: '🏆 Net Worth Ranking',
         rankingSub: 'Includes cash + property values + buildings.',
-        cashLabel: 'Cash',
         keepPlaying: 'Keep Playing',
         newGame: '🔄 New Game',
         hint: 'Tap any neighborhood to view its <b>Title Deed</b> and build!<br/>Yellow <b>?</b> spaces draw <b>Chance</b> cards.',
@@ -1835,40 +1433,9 @@
       }
     };
 
-    const BUILDING_LABELS_EN = {
-      0: 'Empty lot',
-      1: 'House',
-      2: 'Shop',
-      3: 'Chapel / Church',
-      4: 'Mall'
-    };
-
-    const GROUP_NAMES_EN = {
-      'Vilas': 'Villages',
-      'Comunidades': 'Communities',
-      'Barras': 'Riverbanks',
-      'Distritos': 'Districts',
-      'Destaques': 'Highlights',
-      'Bairros': 'Neighborhoods',
-      'Principais': 'Main Avenues',
-      'Coração': 'Town Heart'
-    };
-
-    const SPACE_NAMES_EN = {
-      0: 'Start',
-      2: 'Chance',
-      5: 'Water Tax',
-      8: 'Jail / Visiting',
-      10: 'Chance',
-      16: 'Mother Church',
-      18: 'Chance',
-      21: 'Downtown Tax',
-      24: 'Go to Jail',
-      27: 'Chance',
-      30: 'Labigó',
-      31: 'Downtown'
-    };
-
+    const BUILDING_LABELS_EN = { 0: 'Empty lot', 1: 'House', 2: 'Shop', 3: 'Chapel / Church', 4: 'Mall' };
+    const GROUP_NAMES_EN = { 'Vilas': 'Villages', 'Comunidades': 'Communities', 'Barras': 'Riverbanks', 'Distritos': 'Districts', 'Destaques': 'Highlights', 'Bairros': 'Neighborhoods', 'Principais': 'Main Avenues', 'Coração': 'Town Heart' };
+    const SPACE_NAMES_EN = { 0: 'Start', 2: 'Chance', 5: 'Water Tax', 8: 'Jail / Visiting', 10: 'Chance', 16: 'Mother Church', 18: 'Chance', 21: 'Downtown Tax', 24: 'Go to Jail', 27: 'Chance', 30: 'Labigó', 31: 'Downtown' };
     const CHANCE_CARDS_EN = {
       1: { title: 'Feast of Our Lady of Peace', text: 'Great sales during the September festival! Collect R$ 25,000.' },
       2: { title: 'Planalto Festival', text: 'Your spot boomed during the Planalto Festival! Collect R$ 20,000.' },
@@ -1885,45 +1452,25 @@
       13: { title: 'Mother Church', text: 'Time to rest in peace. Advance directly to Mother Church.' },
       14: { title: 'Trouble at the Square', text: 'Got into a fight at the church square! Go straight to Jail.' },
       15: { title: 'Bahamas Sound System', text: 'Played the sound system way too loud! Go straight to Jail.' },
-      16: { title: 'Get Out of Jail Free (Habeas Corpus)', text: 'Keep this card to leave Jail for free whenever you need it.' }
+      16: { title: 'Get Out of Jail Free (Habeas Corpus)', text: 'Keep this card to leave Jail for free whenever you need it.' },
+      17: { title: 'Advance to Start', text: 'Shortcut to the entrance of town! Advance directly to Start and collect R$ 25,000.' },
+      18: { title: 'Trip to Downtown', text: 'Headed to the heart of Arneiroz! Advance directly to Downtown.' },
+      19: { title: 'Hillside Ride', text: 'A friend gave you a lift! Move forward 4 spaces.' }
     };
 
     function t(key, vars = {}) {
       let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.pt[key] || key;
-      Object.keys(vars).forEach(k => {
-        str = str.replaceAll('{' + k + '}', vars[k]);
-      });
+      Object.keys(vars).forEach(k => { str = str.replaceAll('{' + k + '}', vars[k]); });
       return str;
     }
-
-    function getCardDisplay(card) {
-      if (currentLang === 'en' && CHANCE_CARDS_EN[card.id]) {
-        return { ...card, ...CHANCE_CARDS_EN[card.id] };
-      }
-      return card;
-    }
-
-    function getSpaceName(space) {
-      if (!space) return '';
-      if (currentLang === 'en' && SPACE_NAMES_EN[space.id]) return SPACE_NAMES_EN[space.id];
-      return space.name;
-    }
-
-    function getGroupName(group) {
-      if (currentLang === 'en' && GROUP_NAMES_EN[group]) return GROUP_NAMES_EN[group];
-      return group;
-    }
-
-    function getBuildingLabel(level) {
-      if (currentLang === 'en' && BUILDING_LABELS_EN[level] !== undefined) return BUILDING_LABELS_EN[level];
-      const obj = BUILDING_LEVELS[level] || BUILDING_LEVELS[0];
-      return obj.label;
-    }
+    function getCardDisplay(card) { return (currentLang === 'en' && CHANCE_CARDS_EN[card.id]) ? { ...card, ...CHANCE_CARDS_EN[card.id] } : card; }
+    function getSpaceName(space) { return (space && currentLang === 'en' && SPACE_NAMES_EN[space.id]) ? SPACE_NAMES_EN[space.id] : (space ? space.name : ''); }
+    function getGroupName(group) { return (currentLang === 'en' && GROUP_NAMES_EN[group]) ? GROUP_NAMES_EN[group] : group; }
+    function getBuildingLabel(level) { return (currentLang === 'en' && BUILDING_LABELS_EN[level] !== undefined) ? BUILDING_LABELS_EN[level] : ((BUILDING_LEVELS[level] || BUILDING_LEVELS[0]).label); }
 
     function applyLanguageUI() {
       const setTxt = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
       const setHtml = (sel, htmlStr) => { const el = document.querySelector(sel); if (el) el.innerHTML = htmlStr; };
-
       const langBtn = document.getElementById('langToggleBtn');
       if (langBtn) langBtn.textContent = currentLang === 'pt' ? '🌐 EN' : '🌐 PT';
       setTxt('.brand-title', t('appTitle'));
@@ -1949,22 +1496,15 @@
       if (tbtn) tbtn.textContent = document.body.classList.contains('dark-theme') ? t('lightTheme') : t('darkTheme');
       setTxt('label[for="manualDie1"]', t('dieLabel'));
       setHtml('.center-hint', t('hint'));
-
       const sideHeaders = document.querySelectorAll('.sidebar .panel-header h3');
       if (sideHeaders.length >= 2) {
         sideHeaders[0].textContent = t('playersTitle');
         sideHeaders[1].textContent = t('eventsTitle');
       }
       setTxt('.sidebar .panel-header .pill-tag', t('startMoneyTag'));
-
       document.title = t('appTitle');
       document.documentElement.lang = currentLang === 'en' ? 'en' : 'pt-BR';
-
-      if (players.length) {
-        renderBoard();
-        renderPlayers();
-        renderLogs();
-      }
+      if (players.length) { renderBoard(); renderPlayers(); renderLogs(); }
     }
 
     function toggleLanguage() {
@@ -1984,18 +1524,13 @@
       showToast(digitalMoney ? `💳 ${t('digitalBank')}` : `💵 ${t('paperMoney')}`);
     }
 
-    function toggleBoardFullscreen() {
-      document.body.classList.toggle('board-fullscreen');
-    }
+    function toggleBoardFullscreen() { document.body.classList.toggle('board-fullscreen'); }
 
     function useHabeasCorpus(playerId = null) {
-      const player = playerId
-        ? players.find(p => Number(p.id) === Number(playerId))
-        : players[currentPlayerIndex];
+      const player = playerId ? players.find(p => Number(p.id) === Number(playerId)) : players[currentPlayerIndex];
       if (!player) return;
       if (!player.inJail) return showToast(currentLang === 'en' ? 'You are not in Jail!' : 'Você não está na Cadeia!');
       if ((Number(player.getOutJailCards) || 0) <= 0) return showToast(currentLang === 'en' ? 'You have no Get Out of Jail Free card!' : 'Você não possui Habeas Corpus!');
-
       player.getOutJailCards = Number(player.getOutJailCards) - 1;
       player.inJail = false;
       player.jailTurns = 0;
@@ -2008,9 +1543,7 @@
       showToast(`⚖️ ${player.name} ${t('freedByHabeas')}`);
     }
 
-    /* =====================================================================
-       STATE
-       ===================================================================== */
+    /* STATE */
     let setupDraft = [
       { name: 'Ana', color: PAWN_COLORS[0] },
       { name: 'Bruno', color: PAWN_COLORS[1] },
@@ -2019,10 +1552,10 @@
       { name: 'Eva', color: PAWN_COLORS[4] },
       { name: 'Lucas', color: PAWN_COLORS[5] }
     ];
-
     let players = [];
     let ownership = {};
     let chanceDeck = [];
+    let chanceDeckIds = [];
     let currentPlayerIndex = 0;
     let hasRolledThisTurn = false;
     let isRolling = false;
@@ -2039,14 +1572,13 @@
     let lastSeenDiceEventId = 0;
     let sharedChanceCard = null;
     let lastSeenChanceEventId = 0;
+    let sharedActionEvent = null;
+    let lastSeenActionEventId = 0;
     let cloudUnsubscribe = null;
     let cloudReady = false;
     let isApplyingRemote = false;
     const STORAGE_KEY = 'arneiroz_monopoly_room_v1';
 
-    /* =====================================================================
-       PERSISTENCE (Real-time Cloud Sync + Version Guard + localStorage)
-       ===================================================================== */
     function updateSyncBadge(text, ok = false) {
       const pill = document.getElementById('syncStatusPill');
       if (!pill) return;
@@ -2058,20 +1590,14 @@
     function subscribeToCloudRoom(code) {
       if (!cloudReady || !window.__arneirozCloud || !code) return;
       const cleanCode = code.trim().toUpperCase();
-      if (cloudUnsubscribe) {
-        try { cloudUnsubscribe(); } catch (_) {}
-        cloudUnsubscribe = null;
-      }
+      if (cloudUnsubscribe) { try { cloudUnsubscribe(); } catch (_) {} cloudUnsubscribe = null; }
       cloudUnsubscribe = window.__arneirozCloud.subscribeRoom(cleanCode, (remoteData) => {
         if (!remoteData) return;
         const remoteVer = Number(remoteData.stateVersion) || 0;
-        if (remoteVer && stateVersion && remoteVer <= stateVersion) {
-          return; // Ignora ecos antigos ou da mesma versão para não resetar saldo/bairros
-        }
+        if (remoteVer && stateVersion && remoteVer <= stateVersion) return;
         isApplyingRemote = true;
         applyLoadedState(remoteData);
         renderDie('die1', lastDie1);
-        renderDie('die2', lastDie2);
         renderBoard();
         renderPlayers();
         renderLogs();
@@ -2080,15 +1606,18 @@
       });
     }
 
+    function broadcastActionEvent(title, message, icon = '📣') {
+      sharedActionEvent = { id: Date.now() + Math.floor(Math.random() * 1000), title, message, icon };
+      lastSeenActionEventId = sharedActionEvent.id;
+      saveRoomState();
+    }
+
     function handleRemoteEvents(data) {
-      // 1) Broadcast dice roll to Admin/TV and all players
       if (data.lastDiceEvent && Number(data.lastDiceEvent.id) > lastSeenDiceEventId) {
         lastSeenDiceEventId = Number(data.lastDiceEvent.id);
         renderDie('die1', data.lastDiceEvent.v1);
-        renderDie('die2', data.lastDiceEvent.v2);
-        showToast(`🎲 ${data.lastDiceEvent.playerName} tirou ${data.lastDiceEvent.v1} + ${data.lastDiceEvent.v2} = ${data.lastDiceEvent.total}`);
+        showToast(`🎲 ${data.lastDiceEvent.playerName} tirou ${data.lastDiceEvent.v1}`);
       }
-      // 2) Broadcast public Chance card ("Mostrar para Todos") to Admin/TV and all players
       if (data.sharedChanceCard && Number(data.sharedChanceCard.id) > lastSeenChanceEventId) {
         lastSeenChanceEventId = Number(data.sharedChanceCard.id);
         const c = data.sharedChanceCard;
@@ -2102,41 +1631,34 @@
           `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
         );
       }
+      if (data.sharedActionEvent && Number(data.sharedActionEvent.id) > lastSeenActionEventId) {
+        lastSeenActionEventId = Number(data.sharedActionEvent.id);
+        const ev = data.sharedActionEvent;
+        showToast(`${ev.icon || '📣'} ${ev.title}`);
+        showActionModal(
+          `${ev.icon || '📣'} ${ev.title}`,
+          `<p style="font-size: 0.9rem; font-weight: 700; line-height: 1.45;">${ev.message}</p>`,
+          `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
+        );
+      }
     }
 
     function saveRoomState() {
       try {
         if (!roomCode || !players.length) return;
-        if (!isApplyingRemote) {
-          stateVersion = Math.max(Date.now(), stateVersion + 1);
-        }
+        if (!isApplyingRemote) stateVersion = Math.max(Date.now(), stateVersion + 1);
         const payload = {
-          roomCode,
-          stateVersion,
-          players,
-          ownership: normalizeOwnership(ownership),
-          currentPlayerIndex,
-          hasRolledThisTurn,
-          digitalMoney,
-          manualDiceMode,
-          currentRole,
-          activeViewerPlayerId,
-          screenMode: 'board',
-          lastDie1,
-          lastDie2,
-          lastDiceEvent,
-          sharedChanceCard,
-          logs,
-          updatedAt: Date.now()
+          roomCode, stateVersion, players, ownership: normalizeOwnership(ownership),
+          currentPlayerIndex, hasRolledThisTurn, digitalMoney, manualDiceMode,
+          currentRole, activeViewerPlayerId, screenMode: 'board', lastDie1, lastDie2,
+          lastDiceEvent, sharedChanceCard, sharedActionEvent, chanceDeckIds, logs, updatedAt: Date.now()
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         localStorage.setItem(STORAGE_KEY + '_' + roomCode.toUpperCase(), JSON.stringify(payload));
         if (!isApplyingRemote && cloudReady && window.__arneirozCloud) {
           window.__arneirozCloud.saveRoom(roomCode.toUpperCase(), payload);
         }
-      } catch (e) {
-        // Ignore storage errors (private mode / quota)
-      }
+      } catch (e) {}
     }
 
     function loadRoomState(targetRoomCode = '') {
@@ -2146,16 +1668,12 @@
         if (cleanCode) {
           raw = localStorage.getItem(STORAGE_KEY + '_' + cleanCode);
           if (!raw && cleanCode.startsWith('ARN') && !cleanCode.includes('-')) {
-            const withDash = 'ARN-' + cleanCode.slice(3);
-            raw = localStorage.getItem(STORAGE_KEY + '_' + withDash);
+            raw = localStorage.getItem(STORAGE_KEY + '_ARN-' + cleanCode.slice(3));
           }
         }
         if (!raw) raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        return JSON.parse(raw);
-      } catch (e) {
-        return null;
-      }
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
     }
 
     function applyLoadedState(data) {
@@ -2163,14 +1681,8 @@
       roomCode = data.roomCode || roomCode;
       if (Number(data.stateVersion)) stateVersion = Math.max(stateVersion, Number(data.stateVersion));
       players = Array.isArray(data.players) ? data.players.map(p => ({
-        ...p,
-        id: Number(p.id),
-        money: Number(p.money),
-        debt: Number(p.debt) || 0,
-        pos: Number(p.pos) || 0,
-        jailTurns: Number(p.jailTurns) || 0,
-        bankrupt: Boolean(p.bankrupt),
-        avatarUrl: p.avatarUrl || ''
+        ...p, id: Number(p.id), money: Number(p.money), debt: Number(p.debt) || 0,
+        pos: Number(p.pos) || 0, jailTurns: Number(p.jailTurns) || 0, bankrupt: Boolean(p.bankrupt), avatarUrl: p.avatarUrl || ''
       })) : players;
       ownership = normalizeOwnership(data.ownership || {});
       currentPlayerIndex = Number(data.currentPlayerIndex) || 0;
@@ -2179,16 +1691,19 @@
       if (typeof data.manualDiceMode === 'boolean') manualDiceMode = data.manualDiceMode;
       if (typeof data.lastDie1 === 'number') lastDie1 = data.lastDie1;
       if (typeof data.lastDie2 === 'number') lastDie2 = data.lastDie2;
-      if (data.lastDiceEvent) lastDiceEvent = data.lastDiceEvent;
-      if (data.sharedChanceCard) sharedChanceCard = data.sharedChanceCard;
+      if (data.lastDiceEvent) { lastDiceEvent = data.lastDiceEvent; if (lastSeenDiceEventId === 0) lastSeenDiceEventId = Number(data.lastDiceEvent.id) || 0; }
+      if (data.sharedChanceCard) { sharedChanceCard = data.sharedChanceCard; if (lastSeenChanceEventId === 0) lastSeenChanceEventId = Number(data.sharedChanceCard.id) || 0; }
+      if (data.sharedActionEvent) { sharedActionEvent = data.sharedActionEvent; if (lastSeenActionEventId === 0) lastSeenActionEventId = Number(data.sharedActionEvent.id) || 0; }
+      if (Array.isArray(data.chanceDeckIds) && data.chanceDeckIds.length) {
+        chanceDeckIds = data.chanceDeckIds.map(Number).filter(n => !isNaN(n));
+        chanceDeck = chanceDeckIds.map(id => CHANCE_CARDS.find(c => c.id === id)).filter(Boolean);
+      }
       logs = Array.isArray(data.logs) ? data.logs : logs;
       return true;
     }
 
     function renderAvatarContent(player) {
-      if (player && player.avatarUrl) {
-        return `<img src="${player.avatarUrl}" alt="${player.name}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;display:block;" />`;
-      }
+      if (player && player.avatarUrl) return `<img src="${player.avatarUrl}" alt="${player.name}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;display:block;" />`;
       return getInitials(player ? player.name : '?');
     }
 
@@ -2199,20 +1714,15 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            canvas.width = maxSize;
-            canvas.height = maxSize;
+            canvas.width = maxSize; canvas.height = maxSize;
             const ctx = canvas.getContext('2d');
             const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxSize, maxSize);
+            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, maxSize, maxSize);
             resolve(canvas.toDataURL('image/jpeg', 0.72));
           };
-          img.onerror = reject;
-          img.src = ev.target.result;
+          img.onerror = reject; img.src = ev.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
@@ -2220,29 +1730,19 @@
       const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file) return;
       try {
-        const dataUrl = await compressImageToDataUrl(file, 96);
         const p = players.find(pl => Number(pl.id) === Number(playerId));
         if (!p) return;
-        p.avatarUrl = dataUrl;
-        saveRoomState();
-        renderBoard();
-        renderPlayers();
+        p.avatarUrl = await compressImageToDataUrl(file, 96);
+        saveRoomState(); renderBoard(); renderPlayers();
         showToast(`📸 Foto de ${p.name} atualizada!`);
-      } catch (e) {
-        showToast('⚠️ Não foi possível carregar essa imagem.');
-      }
+      } catch (e) { showToast('⚠️ Não foi possível carregar essa imagem.'); }
     }
 
     async function handleSetupAvatarUpload(idx, inputEl) {
       const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file || !setupDraft[idx]) return;
-      try {
-        setupDraft[idx].avatarUrl = await compressImageToDataUrl(file, 96);
-        renderSetupList();
-        showToast('📸 Foto adicionada!');
-      } catch (e) {
-        showToast('⚠️ Erro ao carregar imagem.');
-      }
+      try { setupDraft[idx].avatarUrl = await compressImageToDataUrl(file, 96); renderSetupList(); showToast('📸 Foto adicionada!'); }
+      catch (e) { showToast('⚠️ Erro ao carregar imagem.'); }
     }
 
     function resumeSavedSession() {
@@ -2252,10 +1752,7 @@
       subscribeToCloudRoom(roomCode);
       closeModal('accessModal');
       renderDie('die1', lastDie1);
-      renderDie('die2', lastDie2);
-      renderBoard();
-      renderPlayers();
-      renderLogs();
+      renderBoard(); renderPlayers(); renderLogs();
       showToast(`▶️ Sala ${roomCode} retomada!`);
     }
 
@@ -2265,89 +1762,43 @@
       Object.keys(raw).forEach(k => {
         const numKey = Number(k);
         const val = raw[k];
-        if (!isNaN(numKey) && val && typeof val === 'object') {
-          clean[numKey] = {
-            ...val,
-            ownerId: Number(val.ownerId),
-            level: Number(val.level) || 0
-          };
-        }
+        if (!isNaN(numKey) && val && typeof val === 'object') clean[numKey] = { ...val, ownerId: Number(val.ownerId), level: Number(val.level) || 0 };
       });
       return clean;
     }
 
-    /* =====================================================================
-       HELPERS
-       ===================================================================== */
-    function formatMoney(val) {
-      return 'R$ ' + Number(val || 0).toLocaleString('pt-BR');
-    }
-
-    function getInitials(name) {
-      return (name || '?').trim().slice(0, 2).toUpperCase();
-    }
-
-    function generateRoomCode() {
-      return 'ARN-' + Math.floor(100 + Math.random() * 900);
-    }
-
+    function formatMoney(val) { return 'R$ ' + Number(val || 0).toLocaleString('pt-BR'); }
+    function getInitials(name) { return (name || '?').trim().slice(0, 2).toUpperCase(); }
+    function generateRoomCode() { return 'ARN-' + Math.floor(100 + Math.random() * 900); }
     function generateAccessCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let code = '';
       for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
       return code;
     }
-
     function shuffle(arr) {
       const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
+      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
       return copy;
     }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    }
-
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
     function showToast(msg) {
-      const t = document.createElement('div');
-      t.className = 'toast';
-      t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), 2200);
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2200);
     }
-
     function copyTextSafe(text, label) {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('📋 ' + (label || 'Copiado!'));
-      } catch (e) {
-        showToast('⚠️ Não foi possível copiar.');
-      }
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('📋 ' + (label || 'Copiado!')); }
+      catch (e) { showToast('⚠️ Não foi possível copiar.'); }
       document.body.removeChild(ta);
     }
-
-    function addLog(msg) {
-      logs.unshift(msg);
-      logs = logs.slice(0, 30);
-      renderLogs();
-    }
-
-    function renderLogs() {
-      const el = document.getElementById('turnLog');
-      if (!el) return;
-      el.innerHTML = logs.map(m => `<div class="log-item">${m}</div>`).join('');
-    }
-
+    function addLog(msg) { logs.unshift(msg); logs = logs.slice(0, 30); renderLogs(); }
+    function renderLogs() { const el = document.getElementById('turnLog'); if (el) el.innerHTML = logs.map(m => `<div class="log-item">${m}</div>`).join(''); }
     function getTileGridPos(id) {
       if (id <= 8) return { row: 9, col: 9 - id };
       if (id <= 16) return { row: 9 - (id - 8), col: 1 };
@@ -2355,9 +1806,6 @@
       return { row: 1 + (id - 24), col: 9 };
     }
 
-    /* =====================================================================
-       RENDER BOARD
-       ===================================================================== */
     function renderBoard(hopPlayerId = null) {
       const grid = document.getElementById('boardGrid');
       const center = grid.querySelector('.board-center');
@@ -2384,20 +1832,14 @@
         let inner = '';
         if (space.type === 'prop') {
           inner += `<div class="tile-band" style="background:${space.color};"></div>`;
-          if (levelObj && levelObj.icon) {
-            inner += `<div class="tile-buildings">${levelObj.icon}</div>`;
-          }
+          if (levelObj && levelObj.icon) inner += `<div class="tile-buildings">${levelObj.icon}</div>`;
           inner += `<div class="tile-name">${getSpaceName(space)}</div>`;
           inner += `<div class="tile-price">${Math.round(space.price / 1000)}k</div>`;
-          if (owner) {
-            inner += `<div class="tile-owner-dot" style="background:${owner.color};" title="Dono: ${owner.name}"></div>`;
-          }
+          if (owner) inner += `<div class="tile-owner-dot" style="background:${owner.color};" title="Dono: ${owner.name}"></div>`;
         } else {
           inner += `<div class="tile-corner-icon">${space.icon || ''}</div>`;
           inner += `<div class="tile-name">${getSpaceName(space)}</div>`;
-          if (space.type === 'tax') {
-            inner += `<div class="tile-price">-${Math.round(space.amount / 1000)}k</div>`;
-          }
+          if (space.type === 'tax') inner += `<div class="tile-price">-${Math.round(space.amount / 1000)}k</div>`;
         }
 
         const pawnsHere = players.filter(p => p.pos === space.id);
@@ -2408,27 +1850,18 @@
             </span>
           `).join('')}</div>`;
         }
-
         tile.innerHTML = inner;
         grid.appendChild(tile);
       });
     }
 
     function onTileClick(space) {
-      if (space.type === 'prop') {
-        openDeedModal(space.id);
-      } else if (space.type === 'church') {
-        showActionModal('⛪ Igreja Matriz', 'Um lugar de paz em Arneiroz! Quem cai aqui descansa tranquilo na rodada.', `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Amém!</button>`);
-      } else if (space.type === 'chance') {
-        showActionModal('❓ Sorte ou Revés', 'Quando um jogador para nesta casa amarela, uma carta surpresa de Arneiroz é puxada automaticamente com opção de abrir em privado ou mostrar para todos.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">Entendi</button>`);
-      } else {
-        showActionModal(`${space.icon || '📍'} ${space.name}`, space.type === 'tax' ? `Imposto local: <b>${formatMoney(space.amount)}</b>.` : 'Casa especial do tabuleiro de Arneiroz.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`);
-      }
+      if (space.type === 'prop') openDeedModal(space.id);
+      else if (space.type === 'church') showActionModal('⛪ Igreja Matriz', 'Um lugar de paz em Arneiroz! Quem cai aqui descansa tranquilo na rodada.', `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Amém!</button>`);
+      else if (space.type === 'chance') showActionModal('❓ Sorte ou Revés', 'Quando um jogador para nesta casa amarela, uma carta surpresa de Arneiroz é puxada automaticamente sem repetição até acabar o baralho.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">Entendi</button>`);
+      else showActionModal(`${space.icon || '📍'} ${space.name}`, space.type === 'tax' ? `Imposto local: <b>${formatMoney(space.amount)}</b>.` : 'Casa especial do tabuleiro de Arneiroz.', `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`);
     }
 
-    /* =====================================================================
-       RENDER PLAYERS & ROLE PANEL
-       ===================================================================== */
     function renderPlayers() {
       const list = document.getElementById('playersList');
       list.innerHTML = players.map((p, idx) => {
@@ -2467,7 +1900,6 @@
           <span>${t('turnOf')} <b>${active.name}</b></span>
         `;
       }
-
       renderRolePanel();
       updateControls();
     }
@@ -2483,37 +1915,21 @@
       const virtualBox = document.getElementById('virtualDiceBox');
       const manualBox = document.getElementById('manualDiceBox');
 
-      if (habeasBtn) {
-        habeasBtn.classList.toggle('hidden', !canUseHabeas);
-        habeasBtn.textContent = t('useHabeas');
-      }
+      if (habeasBtn) { habeasBtn.classList.toggle('hidden', !canUseHabeas); habeasBtn.textContent = t('useHabeas'); }
       if (virtualBox) virtualBox.classList.toggle('hidden', manualDiceMode);
-      if (rollBtn) {
-        rollBtn.classList.toggle('hidden', manualDiceMode);
-        rollBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
-      }
+      if (rollBtn) { rollBtn.classList.toggle('hidden', manualDiceMode); rollBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn; }
       if (manualBox) manualBox.classList.toggle('hidden', !manualDiceMode);
-      if (moveManualBtn) {
-        moveManualBtn.classList.toggle('hidden', !manualDiceMode);
-        moveManualBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn;
-      }
-      if (endTurnBtn) {
-        endTurnBtn.disabled = isRolling || !hasRolledThisTurn || !isMyTurn;
-      }
+      if (moveManualBtn) { moveManualBtn.classList.toggle('hidden', !manualDiceMode); moveManualBtn.disabled = isRolling || hasRolledThisTurn || !isMyTurn; }
+      if (endTurnBtn) endTurnBtn.disabled = isRolling || !isMyTurn;
 
       const roomBadge = document.getElementById('roomBadge');
-      if (roomCode) {
-        roomBadge.classList.remove('hidden');
-        document.getElementById('headerRoomCode').textContent = roomCode;
-      }
-
+      if (roomCode) { roomBadge.classList.remove('hidden'); document.getElementById('headerRoomCode').textContent = roomCode; }
       document.getElementById('myCardsTopBtn').classList.toggle('hidden', currentRole !== 'player');
       document.getElementById('adminSetupTopBtn').classList.toggle('hidden', currentRole !== 'admin');
 
       const sub = document.getElementById('roleSubtitle');
-      if (currentRole === 'admin') {
-        sub.textContent = t('subtitleAdmin');
-      } else {
+      if (currentRole === 'admin') sub.textContent = t('subtitleAdmin');
+      else {
         const me = players.find(p => p.id === activeViewerPlayerId);
         sub.textContent = me ? `🎮 Visão Privada de ${me.name} (Código: ${me.accessCode})` : 'Visão de Jogador';
       }
@@ -2522,7 +1938,6 @@
     function renderRolePanel() {
       const panel = document.getElementById('rolePanel');
       if (!panel || !players.length) return;
-
       if (currentRole === 'admin') {
         panel.innerHTML = `
           <div class="panel-header">
@@ -2541,8 +1956,8 @@
                 </div>
                 <div class="flex-row" style="gap: 4px; flex-shrink: 0;">
                   <span class="code-chip">${p.accessCode}</span>
-                  <button class="cozy-btn btn-sage" style="padding: 3px 6px; font-size: 0.7rem;" title="Copiar convite" onclick="copyTextSafe('Sala: ${roomCode} | Jogador: ${p.name} | Código: ${p.accessCode}', 'Convite de ${p.name} copiado!')">📋</button>
-                  <button class="cozy-btn btn-sky" style="padding: 3px 6px; font-size: 0.7rem;" title="Novo código" onclick="regeneratePlayerCode(${p.id})">↻</button>
+                  <button class="cozy-btn btn-sage" style="padding: 3px 6px; font-size: 0.7rem;" onclick="copyTextSafe('Sala: ${roomCode} | Jogador: ${p.name} | Código: ${p.accessCode}', 'Convite de ${p.name} copiado!')">📋</button>
+                  <button class="cozy-btn btn-sky" style="padding: 3px 6px; font-size: 0.7rem;" onclick="regeneratePlayerCode(${p.id})">↻</button>
                 </div>
               </div>
             `).join('')}
@@ -2577,47 +1992,31 @@
       }
     }
 
-    function copyAllInvites() {
-      const text = players.map(p => `Sala: ${roomCode} | ${p.name}: ${p.accessCode}`).join('\n');
-      copyTextSafe(text, 'Todos os convites copiados!');
-    }
-
+    function copyAllInvites() { copyTextSafe(players.map(p => `Sala: ${roomCode} | ${p.name}: ${p.accessCode}`).join('\n'), 'Todos os convites copiados!'); }
     function regeneratePlayerCode(playerId) {
       const p = players.find(pl => pl.id === playerId);
       if (!p) return;
       p.accessCode = generateAccessCode();
-      saveRoomState();
-      renderPlayers();
+      saveRoomState(); renderPlayers();
       showToast(`🔑 Novo código para ${p.name}: ${p.accessCode}`);
     }
 
     function renderDie(elementId, value) {
       const el = document.getElementById(elementId);
       if (!el) return;
-      const layouts = {
-        1: [4],
-        2: [0, 8],
-        3: [0, 4, 8],
-        4: [0, 2, 6, 8],
-        5: [0, 2, 4, 6, 8],
-        6: [0, 2, 3, 5, 6, 8]
-      };
+      const layouts = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
       const pips = layouts[value] || [];
       let html = '';
-      for (let i = 0; i < 9; i++) {
-        html += pips.includes(i) ? '<span class="pip"></span>' : '<span></span>';
-      }
+      for (let i = 0; i < 9; i++) html += pips.includes(i) ? '<span class="pip"></span>' : '<span></span>';
       el.innerHTML = html;
     }
 
     function toggleDiceMode() {
       manualDiceMode = !manualDiceMode;
-      document.getElementById('diceModeLabel').textContent = manualDiceMode ? 'Dados Presenciais' : 'Dados Virtuais';
+      document.getElementById('diceModeLabel').textContent = manualDiceMode ? t('manualDie') : t('virtualDie');
       document.getElementById('toggleDiceModeBtn').className = manualDiceMode ? 'cozy-btn btn-terra' : 'cozy-btn btn-sky';
-      updateManualDiceTotal();
-      updateControls();
-      saveRoomState();
-      showToast(manualDiceMode ? '🎲 Modo Dados Presenciais (Manual) ativado' : '🎲 Modo Dados Virtuais ativado');
+      updateManualDiceTotal(); updateControls(); saveRoomState();
+      showToast(manualDiceMode ? '🎲 Modo Dado Presencial (Manual) ativado' : '🎲 Modo Dado Virtual ativado');
     }
 
     function updateManualDiceTotal() {
@@ -2629,11 +2028,7 @@
     function getGroupProgress(playerId, groupName) {
       const groupProps = BOARD_SPACES.filter(s => s.type === 'prop' && s.group === groupName);
       const ownedCount = groupProps.filter(s => ownership[s.id] && ownership[s.id].ownerId === playerId).length;
-      return {
-        owned: ownedCount,
-        total: groupProps.length,
-        hasMonopoly: groupProps.length > 0 && ownedCount === groupProps.length
-      };
+      return { owned: ownedCount, total: groupProps.length, hasMonopoly: groupProps.length > 0 && ownedCount === groupProps.length };
     }
 
     function buildDeedCardHtml(s, own = null, owner = null) {
@@ -2665,8 +2060,7 @@
     async function executeMoveWithDice(v1) {
       const player = players[currentPlayerIndex];
       if (!player) return;
-      lastDie1 = v1;
-      lastDie2 = 0;
+      lastDie1 = v1; lastDie2 = 0;
       const total = v1;
       lastDiceEvent = { id: Date.now(), playerName: player.name, v1, v2: 0, total };
       lastSeenDiceEventId = lastDiceEvent.id;
@@ -2674,20 +2068,17 @@
 
       if (player.inJail) {
         if (v1 === 6) {
-          player.inJail = false;
-          player.jailTurns = 0;
+          player.inJail = false; player.jailTurns = 0;
           addLog(`🎉 <b>${player.name}</b> ${t('freedBySix')}`);
         } else {
           player.jailTurns = Math.max(0, (Number(player.jailTurns) || 1) - 1);
           if (player.jailTurns <= 0) {
-            player.inJail = false;
-            player.jailTurns = 0;
-            addLog(`🚓 <b>${player.name}</b> cumpriu as 5 rodadas na Cadeia e já pode jogar na próxima!`);
-            showActionModal(
-              '🔓 Liberado da Cadeia!',
-              `<b>${player.name}</b> cumpriu as 5 rodadas sem jogar e está livre para a próxima rodada!`,
-              `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">OK</button>`
-            );
+            player.inJail = false; player.jailTurns = 0;
+            hasRolledThisTurn = false; isRolling = false;
+            addLog(`🔓 <b>${player.name}</b> cumpriu as 5 rodadas na Cadeia e já pode jogar agora!`);
+            broadcastActionEvent('Liberado da Cadeia!', `<b>${player.name}</b> ficou livre da Cadeia e já pode jogar agora!`, '🔓');
+            showActionModal('🔓 Liberado da Cadeia!', `<b>${player.name}</b> cumpriu as 5 rodadas e já está livre para jogar agora mesmo!`, `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Jogar Agora!</button>`);
+            saveRoomState(); renderPlayers(); return;
           } else {
             addLog(`🚓 <b>${player.name}</b> ${t('inJailAlert')} (${player.jailTurns} rodada(s) restante(s))`);
             const hasHabeas = (Number(player.getOutJailCards) || 0) > 0;
@@ -2695,14 +2086,11 @@
               '🚓 Preso na Cadeia!',
               `<b>${player.name}</b> não tirou 6.<br/>Faltam <b>${player.jailTurns} rodada(s)</b>.`,
               `${hasHabeas ? `<button class="cozy-btn btn-lilac" onclick="closeModal('actionModal'); useHabeasCorpus(${player.id});">${t('useHabeas')}</button>` : ''}
-               <button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
+               <button class="cozy-btn btn-coral" onclick="closeModal('actionModal'); endTurn();">OK</button>`
             );
           }
-          isRolling = false;
-          hasRolledThisTurn = true;
-          saveRoomState();
-          renderPlayers();
-          return;
+          isRolling = false; hasRolledThisTurn = true;
+          saveRoomState(); renderPlayers(); return;
         }
       }
 
@@ -2720,39 +2108,34 @@
             }
           }
           addLog(t('logPassedStart', { name: player.name }));
+          broadcastActionEvent('Volta Completa!', `<b>${player.name}</b> completou uma volta no tabuleiro e recebeu <b>R$ 25.000</b>!`, '🏁');
+          showToast(`🏁 ${player.name} completou uma volta e recebeu R$ 25.000!`);
         }
         renderBoard(player.id);
         await new Promise(r => setTimeout(r, 170));
       }
 
-      isRolling = false;
-      hasRolledThisTurn = true;
-      renderPlayers();
-      saveRoomState();
+      isRolling = false; hasRolledThisTurn = true;
+      renderPlayers(); saveRoomState();
       resolveSpace(player, BOARD_SPACES[player.pos]);
     }
 
     async function handleManualMove() {
       if (isRolling || hasRolledThisTurn) return;
       const v1 = Number(document.getElementById('manualDie1').value);
-      isRolling = true;
-      updateControls();
+      isRolling = true; updateControls();
       await executeMoveWithDice(v1);
     }
 
     async function handleRollDice() {
       if (isRolling || hasRolledThisTurn) return;
-      isRolling = true;
-      updateControls();
-
+      isRolling = true; updateControls();
       const d1 = document.getElementById('die1');
       if (d1) d1.classList.add('die-rolling');
-
       await new Promise(r => setTimeout(r, 550));
       const v1 = Math.floor(Math.random() * 6) + 1;
       if (d1) d1.classList.remove('die-rolling');
       renderDie('die1', v1);
-
       await executeMoveWithDice(v1);
     }
 
@@ -2760,13 +2143,11 @@
       if (space.type === 'prop') {
         const own = ownership[space.id];
         if (!own) {
-          // 1. FULL PROPERTY DEED CARD inside the Buy Popup
+          broadcastActionEvent(space.name, `<b>${player.name}</b> caiu em <b>${space.name}</b>.`, '📍');
           document.getElementById('actionModalBody').innerHTML = `
-            <div style="margin-bottom: 12px;">
-              ${buildDeedCardHtml(space, null, null)}
-            </div>
+            <div style="margin-bottom: 12px;">${buildDeedCardHtml(space, null, null)}</div>
             <div class="flex-row flex-wrap" style="justify-content: flex-end;">
-              <button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Passar</button>
+              <button class="cozy-btn btn-cream" onclick="closeModal('actionModal'); endTurn();">Passar</button>
               <button class="cozy-btn btn-sage" onclick="buyProperty(${player.id}, ${space.id})">Comprar (${formatMoney(space.price)})</button>
             </div>
           `;
@@ -2775,17 +2156,14 @@
           const owner = players.find(p => Number(p.id) === Number(own.ownerId));
           const lvl = BUILDING_LEVELS[own.level || 0];
           const rent = Math.round((Number(space.rent) * Number(lvl.mult)) / 1000) * 1000;
-          if (digitalMoney && owner) {
-            player.money = Number(player.money) - rent;
-            owner.money = Number(owner.money) + rent;
-          }
+          if (digitalMoney && owner) { player.money = Number(player.money) - rent; owner.money = Number(owner.money) + rent; }
           addLog(t('logPaidRent', { name: player.name, rent: formatMoney(rent), prop: getSpaceName(space), owner: owner ? owner.name : '' }));
-          saveRoomState();
-          renderPlayers();
+          saveRoomState(); renderPlayers();
+          broadcastActionEvent(`Aluguel em ${space.name}`, `<b>${player.name}</b> pagou <b>${formatMoney(rent)}</b> de aluguel em <b>${space.name}</b> para <b>${owner ? owner.name : ''}</b>.`, '💸');
           showActionModal(
             `💸 Aluguel em ${space.name}`,
             `Você caiu no bairro de <b>${owner ? owner.name : ''}</b> (${lvl.label}).<br/>Aluguel: <b>${formatMoney(rent)}</b>.${!digitalMoney ? '<br/><small>(Modo Dinheiro de Papel: entregue as notas!)</small>' : ''}`,
-            `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
+            `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); endTurn();">OK</button>`
           );
           checkBankruptcyAndWinner();
         } else {
@@ -2796,49 +2174,26 @@
       } else if (space.type === 'tax') {
         if (digitalMoney) player.money -= space.amount;
         addLog(t('logTax', { name: player.name, amount: formatMoney(space.amount), tax: getSpaceName(space) }));
-        saveRoomState();
-        renderPlayers();
-        showActionModal(
-          `${space.icon} ${space.name}`,
-          `Pague <b>${formatMoney(space.amount)}</b> ao Banco.`,
-          `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
-        );
+        saveRoomState(); renderPlayers();
+        showActionModal(`${space.icon} ${space.name}`, `Pague <b>${formatMoney(space.amount)}</b> ao Banco.`, `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal'); endTurn();">OK</button>`);
         checkBankruptcyAndWinner();
       } else if (space.type === 'gotojail') {
-        player.pos = 8;
-        player.inJail = true;
-        player.jailTurns = 5;
+        player.pos = 8; player.inJail = true; player.jailTurns = 5;
         addLog(t('logJail', { name: player.name }));
-        saveRoomState();
-        renderBoard(player.id);
-        renderPlayers();
-        showActionModal(
-          '🚨 Vá para a Cadeia!',
-          `<b>${player.name}</b> foi preso(a) e ficará <b>5 rodadas sem jogar</b> (a menos que tire dados iguais ou use um Habeas Corpus).`,
-          `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
-        );
+        saveRoomState(); renderBoard(player.id); renderPlayers();
+        broadcastActionEvent('Vá para a Cadeia!', `<b>${player.name}</b> foi para a Cadeia!`, '🚨');
+        showActionModal('🚨 Vá para a Cadeia!', `<b>${player.name}</b> foi preso(a) e ficará <b>5 rodadas sem jogar</b> (a menos que tire <b>6 no dado</b> ou use um Habeas Corpus).`, `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal'); endTurn();">OK</button>`);
       } else if (space.type === 'jail') {
-        if (player.inJail) {
-          showActionModal(
-            '🚓 Cadeia',
-            `<b>${player.name}</b> está preso(a) e ficará <b>${player.jailTurns || 5} rodada(s)</b> sem jogar.`,
-            `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal')">OK</button>`
-          );
-        } else {
+        if (player.inJail) showActionModal('🚓 Cadeia', `<b>${player.name}</b> está preso(a) e ficará <b>${player.jailTurns || 5} rodada(s)</b> sem jogar.`, `<button class="cozy-btn btn-coral" onclick="closeModal('actionModal'); endTurn();">OK</button>`);
+        else {
           addLog(t('logJailVisit', { name: player.name }));
-          showActionModal(
-            '🚓 Cadeia (Só de Visita)',
-            `<b>${player.name}</b> passou na Cadeia apenas de visita e continua no jogo normalmente!`,
-            `<button class="cozy-btn btn-sky" onclick="closeModal('actionModal')">OK</button>`
-          );
+          broadcastActionEvent('Cadeia (Visita)', `<b>${player.name}</b> passou na Cadeia apenas de visita.`, '🚓');
+          showActionModal('🚓 Cadeia (Só de Visita)', `<b>${player.name}</b> passou na Cadeia apenas de visita e continua no jogo normalmente!`, `<button class="cozy-btn btn-sky" onclick="closeModal('actionModal'); endTurn();">OK</button>`);
         }
       } else if (space.type === 'church') {
         addLog(t('logChurch', { name: player.name }));
-        showActionModal(
-          '⛪ Igreja Matriz',
-          `<b>${player.name}</b> caiu na <b>Igreja Matriz</b>.<br/>Aqui é um lugar de paz — <b>não faz nada</b> nesta rodada, apenas descansa tranquilo!`,
-          `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Amém!</button>`
-        );
+        broadcastActionEvent('Igreja Matriz', `<b>${player.name}</b> caiu na Igreja Matriz para descansar em paz.`, '⛪');
+        showActionModal('⛪ Igreja Matriz', `<b>${player.name}</b> caiu na <b>Igreja Matriz</b>.<br/>Aqui é um lugar de paz — <b>não faz nada</b> nesta rodada, apenas descansa tranquilo!`, `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); endTurn();">Amém!</button>`);
       }
     }
 
@@ -2848,17 +2203,12 @@
       if (!player || !space) return;
       const currentMoney = Number(player.money) || 0;
       const price = Number(space.price) || 0;
-      if (digitalMoney && currentMoney < price) {
-        showToast('💸 Saldo insuficiente!');
-        return;
-      }
+      if (digitalMoney && currentMoney < price) { showToast('💸 Saldo insuficiente!'); return; }
       if (digitalMoney) player.money = currentMoney - price;
       ownership[space.id] = { ownerId: Number(player.id), level: 0 };
       addLog(t('logBought', { name: player.name, prop: getSpaceName(space), price: formatMoney(price) }));
-      saveRoomState();
-      closeModal('actionModal');
-      renderBoard();
-      renderPlayers();
+      broadcastActionEvent('Nova Compra!', `<b>${player.name}</b> comprou <b>${space.name}</b> por <b>${formatMoney(price)}</b>!`, '🏡');
+      saveRoomState(); closeModal('actionModal'); renderBoard(); renderPlayers(); endTurn();
     }
 
     function upgradeProperty(spaceId) {
@@ -2867,62 +2217,35 @@
       if (!space || !own) return;
       const owner = players.find(p => Number(p.id) === Number(own.ownerId));
       if (!owner) return;
-
-      // Strict Monopoly Rule check
       const groupInfo = getGroupProgress(owner.id, space.group);
-      if (!groupInfo.hasMonopoly) {
-        showToast(`⚠️ Complete todo o grupo de cor (${groupInfo.owned}/${groupInfo.total}) para construir!`);
-        return;
-      }
-
-      if (own.level >= 4) {
-        showToast('🏬 Já está no nível máximo (Shopping)!');
-        return;
-      }
+      if (!groupInfo.hasMonopoly) { showToast(`⚠️ Complete todo o grupo de cor (${groupInfo.owned}/${groupInfo.total}) para construir!`); return; }
+      if (own.level >= 4) { showToast('🏬 Já está no nível máximo (Shopping)!'); return; }
       const ownerMoney = Number(owner.money) || 0;
       const buildCost = Number(space.buildCost) || 0;
-      if (digitalMoney && ownerMoney < buildCost) {
-        showToast('💸 Saldo insuficiente para construir!');
-        return;
-      }
+      if (digitalMoney && ownerMoney < buildCost) { showToast('💸 Saldo insuficiente para construir!'); return; }
       if (digitalMoney) owner.money = ownerMoney - buildCost;
       own.level++;
       const lvl = BUILDING_LEVELS[own.level];
       addLog(t('logBuilt', { icon: lvl.icon, name: owner.name, level: getBuildingLabel(own.level), prop: getSpaceName(space) }));
-      saveRoomState();
-      renderBoard();
-      renderPlayers();
-      openDeedModal(spaceId);
+      saveRoomState(); renderBoard(); renderPlayers(); openDeedModal(spaceId);
     }
 
     function endTurn() {
       const alive = players.filter(p => !p.bankrupt);
-      if (alive.length <= 1) {
-        checkBankruptcyAndWinner();
-        return;
-      }
+      if (alive.length <= 1) { checkBankruptcyAndWinner(); return; }
       let next = (currentPlayerIndex + 1) % players.length;
       let guard = 0;
-      while (players[next] && players[next].bankrupt && guard < players.length) {
-        next = (next + 1) % players.length;
-        guard++;
-      }
-      currentPlayerIndex = next;
-      hasRolledThisTurn = false;
-      saveRoomState();
-      renderPlayers();
+      while (players[next] && players[next].bankrupt && guard < players.length) { next = (next + 1) % players.length; guard++; }
+      currentPlayerIndex = next; hasRolledThisTurn = false;
+      saveRoomState(); renderPlayers();
     }
 
-    /* =====================================================================
-       BANKRUPTCY, NET WORTH RANKING & WINNER
-       ===================================================================== */
     function getPlayerNetWorth(player) {
       let total = Math.max(0, Number(player.money) || 0) - (Number(player.debt) || 0);
       BOARD_SPACES.forEach(s => {
         const own = ownership[s.id];
         if (s.type === 'prop' && own && Number(own.ownerId) === Number(player.id)) {
-          total += Number(s.price) || 0;
-          total += (Number(own.level) || 0) * (Number(s.buildCost) || 0);
+          total += (Number(s.price) || 0) + (Number(own.level) || 0) * (Number(s.buildCost) || 0);
         }
       });
       return total;
@@ -2931,33 +2254,20 @@
     function checkBankruptcyAndWinner() {
       if (!digitalMoney) return;
       let changed = false;
-
       players.forEach(p => {
         if (!p.bankrupt && Number(p.money) < 0) {
-          p.bankrupt = true;
-          p.money = 0;
-          changed = true;
-          // Devolve todas as propriedades ao Banco
-          Object.keys(ownership).forEach(k => {
-            if (ownership[k] && Number(ownership[k].ownerId) === Number(p.id)) {
-              delete ownership[k];
-            }
-          });
+          p.bankrupt = true; p.money = 0; changed = true;
+          Object.keys(ownership).forEach(k => { if (ownership[k] && Number(ownership[k].ownerId) === Number(p.id)) delete ownership[k]; });
           addLog(`💀 <b>${p.name}</b> faliu e foi eliminado(a)! Suas propriedades voltaram para o Banco.`);
         }
       });
-
       if (changed) {
-        // Se o jogador atual faliu, pula para o próximo ativo
         if (players[currentPlayerIndex] && players[currentPlayerIndex].bankrupt) {
           const aliveIdx = players.findIndex(p => !p.bankrupt);
           if (aliveIdx !== -1) currentPlayerIndex = aliveIdx;
         }
-        saveRoomState();
-        renderBoard();
-        renderPlayers();
+        saveRoomState(); renderBoard(); renderPlayers();
       }
-
       const alive = players.filter(p => !p.bankrupt);
       if (players.length >= 2 && alive.length === 1) {
         const winner = alive[0];
@@ -2966,22 +2276,14 @@
         saveRoomState();
         showActionModal(
           `🏆 Temos um(a) Campeão(ã)!`,
-          `<div style="text-align:center;">
-            <div style="font-size: 3rem; margin-bottom: 6px;">🎉🏆🎉</div>
-            <div class="font-display" style="font-size: 1.5rem; margin-bottom: 6px;"><b>${winner.name}</b> venceu a partida!</div>
-            <p style="font-size: 0.9rem;">Patrimônio final: <b>${formatMoney(worth)}</b></p>
-          </div>`,
-          `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Fechar</button>
-           <button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`
+          `<div style="text-align:center;"><div style="font-size: 3rem; margin-bottom: 6px;">🎉🏆🎉</div><div class="font-display" style="font-size: 1.5rem; margin-bottom: 6px;"><b>${winner.name}</b> venceu a partida!</div><p style="font-size: 0.9rem;">Patrimônio final: <b>${formatMoney(worth)}</b></p></div>`,
+          `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Fechar</button><button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`
         );
       }
     }
 
     function openRankingModal() {
-      const ranked = [...players].sort((a, b) => {
-        if (a.bankrupt !== b.bankrupt) return a.bankrupt ? 1 : -1;
-        return getPlayerNetWorth(b) - getPlayerNetWorth(a);
-      });
+      const ranked = [...players].sort((a, b) => (a.bankrupt !== b.bankrupt ? (a.bankrupt ? 1 : -1) : getPlayerNetWorth(b) - getPlayerNetWorth(a)));
       const medals = ['🥇', '🥈', '🥉'];
       const rows = ranked.map((p, idx) => `
         <div class="player-row ${idx === 0 && !p.bankrupt ? 'is-active' : ''}" style="margin-bottom: 6px; ${p.bankrupt ? 'opacity: 0.55;' : ''}">
@@ -2990,56 +2292,34 @@
             <div class="avatar-circle" style="background:${p.color}; width: 30px; height: 30px; font-size: 0.7rem;">${getInitials(p.name)}</div>
             <div>
               <div class="font-display" style="font-weight: 700;">${p.name}</div>
-              <div style="font-size: 0.7rem; font-weight: 700; color: var(--ink-muted);">
-                ${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}
-              </div>
+              <div style="font-size: 0.7rem; font-weight: 700; color: var(--ink-muted);">${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}</div>
             </div>
           </div>
-          <div class="font-display" style="font-weight: 700; font-size: 0.9rem;">
-            ${p.bankrupt ? '—' : formatMoney(getPlayerNetWorth(p))}
-          </div>
+          <div class="font-display" style="font-weight: 700; font-size: 0.9rem;">${p.bankrupt ? '—' : formatMoney(getPlayerNetWorth(p))}</div>
         </div>
       `).join('');
-
-      showActionModal(
-        t('rankingTitle'),
-        `<div style="margin-bottom: 8px; font-size: 0.78rem; color: var(--ink-muted);">${t('rankingSub')}</div>${rows}`,
-        `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">${t('keepPlaying')}</button>
-         <button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`
-      );
+      showActionModal(t('rankingTitle'), `<div style="margin-bottom: 8px; font-size: 0.78rem; color: var(--ink-muted);">${t('rankingSub')}</div>${rows}`, `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">${t('keepPlaying')}</button><button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`);
     }
 
-    /* =====================================================================
-       MODALS: ACTION, SORTE OU REVÉS, DEED, ALL CARDS, PRIVATE HAND, TRADE
-       ===================================================================== */
     function showActionModal(title, htmlBody, buttonsHtml = '') {
       const body = document.getElementById('actionModalBody');
       if (!body) return;
-      body.innerHTML = `
-        <h3 style="font-size: 1.25rem; margin-bottom: 10px;">${title}</h3>
-        <div style="font-size: 0.88rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px;">
-          ${htmlBody}
-        </div>
-        <div class="flex-row flex-wrap" style="justify-content: flex-end;">
-          ${buttonsHtml || `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`}
-        </div>
-      `;
+      body.innerHTML = `<h3 style="font-size: 1.25rem; margin-bottom: 10px;">${title}</h3><div style="font-size: 0.88rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px;">${htmlBody}</div><div class="flex-row flex-wrap" style="justify-content: flex-end;">${buttonsHtml || `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`}</div>`;
       document.getElementById('actionModal').classList.remove('hidden');
     }
 
     function drawChanceCard(player) {
-      if (!chanceDeck.length) chanceDeck = shuffle(CHANCE_CARDS);
+      if (!chanceDeck.length) { chanceDeck = shuffle(CHANCE_CARDS); chanceDeckIds = chanceDeck.map(c => c.id); }
       const card = chanceDeck.pop();
+      chanceDeckIds = chanceDeck.map(c => c.id);
+      saveRoomState();
       window.__pendingChanceCard = card;
       window.__pendingChancePlayerId = player.id;
-
       document.getElementById('actionModalBody').innerHTML = `
         <div class="flip-card">
           <div style="font-size: 2.5rem; margin-bottom: 6px;">❓</div>
           <h3 style="font-size: 1.2rem; margin-bottom: 4px;">${t('chanceTitle')}</h3>
-          <p style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">
-            ${t('chanceSub', { name: player.name })}
-          </p>
+          <p style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">${t('chanceSub', { name: player.name })}</p>
         </div>
         <div class="flex-row flex-wrap" style="justify-content: center; margin-top: 14px;">
           <button class="cozy-btn btn-butter" onclick="revealChanceCard(false)">${t('showAll')}</button>
@@ -3054,30 +2334,19 @@
       const player = players.find(p => Number(p.id) === Number(window.__pendingChancePlayerId));
       if (!rawCard || !player) return;
       const card = getCardDisplay(rawCard);
-
       if (!isPrivate) {
-        sharedChanceCard = {
-          id: Date.now(),
-          cardId: rawCard.id,
-          playerName: player.name,
-          icon: card.icon,
-          title: card.title,
-          text: card.text
-        };
+        sharedChanceCard = { id: Date.now(), cardId: rawCard.id, playerName: player.name, icon: card.icon, title: card.title, text: card.text };
         lastSeenChanceEventId = sharedChanceCard.id;
         saveRoomState();
       }
-
       document.getElementById('actionModalBody').innerHTML = `
         <div class="flip-card revealed">
           <div style="font-size: 2.4rem; margin-bottom: 6px;">${card.icon}</div>
           <h3 style="font-size: 1.2rem; margin-bottom: 6px;">${card.title}</h3>
-          <p style="font-size: 0.85rem; font-weight: 700; color: var(--ink); line-height: 1.45;">
-            ${card.text}
-          </p>
+          <p style="font-size: 0.85rem; font-weight: 700; color: var(--ink); line-height: 1.45;">${card.text}</p>
         </div>
         <div class="flex-row flex-wrap" style="justify-content: flex-end; margin-top: 14px;">
-          <button class="cozy-btn btn-sage" onclick="applyChanceEffect(${player.id}, ${rawCard.id}, ${isPrivate ? 'true' : 'false'}); closeModal('actionModal');">
+          <button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); const passed = applyChanceEffect(${player.id}, ${rawCard.id}, ${isPrivate ? 'true' : 'false'}); if (!passed) endTurn(); else endTurn();">
             ${t('applyEffect')}
           </button>
         </div>
@@ -3088,21 +2357,19 @@
       const player = players[currentPlayerIndex];
       if (!player) return;
       closeModal('allCardsModal');
-      applyChanceEffect(player.id, cardId, false);
-      const rawC = CHANCE_CARDS.find(c => c.id === cardId); const card = rawC ? getCardDisplay(rawC) : null;
-      if (card) {
-        showActionModal(
-          `🧪 Teste: ${card.icon} ${card.title}`,
-          `Aplicado em <b>${player.name}</b>:<br/>${card.text}`,
-          `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
-        );
+      const passedStart = applyChanceEffect(player.id, cardId, false);
+      const rawC = CHANCE_CARDS.find(c => c.id === cardId);
+      const card = rawC ? getCardDisplay(rawC) : null;
+      if (card && !passedStart) {
+        showActionModal(`🧪 Teste: ${card.icon} ${card.title}`, `Aplicado em <b>${player.name}</b>:<br/>${card.text}`, `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`);
       }
     }
 
     function applyChanceEffect(playerId, cardId, isPrivate = false) {
       const player = players.find(p => Number(p.id) === Number(playerId));
       const card = CHANCE_CARDS.find(c => c.id === Number(cardId));
-      if (!player || !card) return;
+      if (!player || !card) return false;
+      let passedStart = false;
 
       if (card.kind === 'gain' && digitalMoney) {
         player.money = Number(player.money) + Number(card.amount);
@@ -3119,25 +2386,48 @@
       } else if (card.kind === 'moveBack') {
         const steps = Number(card.steps) || 3;
         player.pos = (Number(player.pos) - steps + BOARD_SPACES.length) % BOARD_SPACES.length;
+      } else if (card.kind === 'moveForward') {
+        const steps = Number(card.steps) || 4;
+        const oldPos = Number(player.pos);
+        player.pos = (oldPos + steps) % BOARD_SPACES.length;
+        if (oldPos + steps >= BOARD_SPACES.length) {
+          passedStart = true;
+          if (digitalMoney) player.money = Number(player.money) + 25000;
+          addLog(t('logPassedStart', { name: player.name }));
+          broadcastActionEvent('Volta Completa!', `<b>${player.name}</b> completou uma volta no tabuleiro e recebeu <b>R$ 25.000</b>!`, '🏁');
+          showActionModal(
+            '🏁 Volta Completa!',
+            `<b>${player.name}</b> passou pelo Ponto de Partida ao avançar ${steps} casas e recebeu <b>R$ 25.000</b>!`,
+            `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
+          );
+        }
       } else if (card.kind === 'moveTo') {
+        const oldPos = Number(player.pos);
         player.pos = Number(card.target);
+        if (card.target === 0 || player.pos < oldPos) {
+          passedStart = true;
+          if (digitalMoney) player.money = Number(player.money) + 25000;
+          addLog(t('logPassedStart', { name: player.name }));
+          broadcastActionEvent('Volta Completa!', `<b>${player.name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!`, '🏁');
+          showActionModal(
+            '🏁 Volta Completa!',
+            `<b>${player.name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!`,
+            `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal')">OK</button>`
+          );
+        }
       } else if (card.kind === 'jail') {
-        player.pos = 8;
-        player.inJail = true;
-        player.jailTurns = 5;
+        player.pos = 8; player.inJail = true; player.jailTurns = 5;
       } else if (card.kind === 'habeas') {
         player.getOutJailCards = (Number(player.getOutJailCards) || 0) + 1;
       }
 
       const dispCard = getCardDisplay(card);
-      addLog(isPrivate
-        ? t('logPrivateCard', { name: player.name })
-        : t('logPublicCard', { icon: dispCard.icon, name: player.name, title: dispCard.title, text: dispCard.text })
-      );
+      addLog(isPrivate ? t('logPrivateCard', { name: player.name }) : t('logPublicCard', { icon: dispCard.icon, name: player.name, title: dispCard.title, text: dispCard.text }));
       saveRoomState();
       renderBoard(player.id);
       renderPlayers();
       checkBankruptcyAndWinner();
+      return passedStart;
     }
 
     function openDeedModal(spaceId) {
@@ -3147,7 +2437,6 @@
       const owner = own ? players.find(p => Number(p.id) === Number(own.ownerId)) : null;
       const canManage = owner && (currentRole === 'admin' || Number(owner.id) === Number(activeViewerPlayerId));
       const groupInfo = owner ? getGroupProgress(owner.id, s.group) : null;
-
       document.getElementById('deedModalContent').innerHTML = `
         <div style="animation: popIn 0.2s ease;">
           ${buildDeedCardHtml(s, own, owner)}
@@ -3158,20 +2447,10 @@
                   ${groupInfo.hasMonopoly ? t('monopolyComplete') : t('groupLabel')} ${groupInfo.owned}/${groupInfo.total} ${t('propsCount')}
                 </span>
               </div>
-              ${canManage && own.level < 4 && !groupInfo.hasMonopoly ? `
-                <div class="monopoly-hint">
-                  ${t('completeGroupHint', { group: getGroupName(s.group) })}
-                </div>
-              ` : ''}
+              ${canManage && own.level < 4 && !groupInfo.hasMonopoly ? `<div class="monopoly-hint">${t('completeGroupHint', { group: getGroupName(s.group) })}</div>` : ''}
             ` : ''}
             <div class="flex-row flex-wrap" style="justify-content: flex-end; margin-top: 12px;">
-              ${canManage && own.level < 4 ? `
-                <button class="cozy-btn btn-sage"
-                  ${!groupInfo.hasMonopoly ? 'disabled title="Complete todo o grupo de cor para construir!"' : ''}
-                  onclick="upgradeProperty(${s.id})">
-                  ${t('buildBtn')} (${formatMoney(s.buildCost)})
-                </button>
-              ` : ''}
+              ${canManage && own.level < 4 ? `<button class="cozy-btn btn-sage" ${!groupInfo.hasMonopoly ? 'disabled' : ''} onclick="upgradeProperty(${s.id})">${t('buildBtn')} (${formatMoney(s.buildCost)})</button>` : ''}
               <button class="cozy-btn btn-cream" onclick="closeModal('deedModal')">${t('close')}</button>
             </div>
           </div>
@@ -3180,11 +2459,7 @@
       document.getElementById('deedModal').classList.remove('hidden');
     }
 
-    function openAllCardsModal(tab) {
-      renderAllCards(tab || 'escrituras');
-      document.getElementById('allCardsModal').classList.remove('hidden');
-    }
-
+    function openAllCardsModal(tab) { renderAllCards(tab || 'escrituras'); document.getElementById('allCardsModal').classList.remove('hidden'); }
     function renderAllCards(tab) {
       const titleEl = document.getElementById('allCardsTitle');
       const subEl = document.getElementById('allCardsSub');
@@ -3213,17 +2488,14 @@
         box.innerHTML = CHANCE_CARDS.map(rawC => {
           const c = getCardDisplay(rawC);
           return `
-          <div class="cozy-card-sm" style="padding: 14px; background: linear-gradient(135deg, #FFF8DC 0%, #FCECEE 38%, #F2ECFA 70%, #E8F4FA 100%); background-size: 260% 260%; animation: holoShift 11s ease-in-out infinite; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+          <div class="cozy-card-sm" style="padding: 14px; color: #3E332B; background: linear-gradient(135deg, #FFF8DC 0%, #FCECEE 38%, #F2ECFA 70%, #E8F4FA 100%); background-size: 260% 260%; animation: holoShift 11s ease-in-out infinite; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
             <div>
               <div style="font-size: 1.7rem; margin-bottom: 4px;">${c.icon}</div>
               <div class="font-display" style="font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;">${c.title}</div>
-              <p style="font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); line-height: 1.4;">${c.text}</p>
+              <p style="font-size: 0.76rem; font-weight: 700; color: #5C4F46; line-height: 1.4;">${c.text}</p>
             </div>
-            <button class="cozy-btn btn-sage" style="width: 100%; font-size: 0.75rem; padding: 6px 10px;" onclick="testChanceCard(${c.id})">
-              ${t('testOnCurrent')}
-            </button>
-          </div>
-        `;
+            <button class="cozy-btn btn-sage" style="width: 100%; font-size: 0.75rem; padding: 6px 10px;" onclick="testChanceCard(${c.id})">${t('testOnCurrent')}</button>
+          </div>`;
         }).join('');
       }
     }
@@ -3243,9 +2515,7 @@
         <div class="cards-grid">
           ${owned.length ? owned.map(s => `
             <div class="deed-card" style="cursor: pointer;" onclick="closeModal('privateModal'); openDeedModal(${s.id});">
-              <div class="deed-header" style="background:${s.color}; padding: 10px;">
-                <div class="font-display" style="font-weight: 700;">${s.name}</div>
-              </div>
+              <div class="deed-header" style="background:${s.color}; padding: 10px;"><div class="font-display" style="font-weight: 700;">${s.name}</div></div>
               <div class="deed-body">
                 <div class="deed-row"><span>${t('level')}</span><b>${getBuildingLabel(ownership[s.id].level || 0)}</b></div>
                 <div class="deed-row"><span>${t('currentRent')}</span><b>${formatMoney(Math.round((s.rent * BUILDING_LEVELS[ownership[s.id].level || 0].mult) / 1000) * 1000)}</b></div>
@@ -3261,35 +2531,12 @@
       const body = document.getElementById('tradeModalBody');
       body.innerHTML = `
         <div class="two-col-grid">
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 800;">Quem paga / compra o bairro:</label>
-            <select id="tradeFrom" class="field-select" style="margin-top: 4px;">
-              ${players.map(p => `<option value="${p.id}">${p.name} (${formatMoney(p.money)})</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 800;">Quem recebe o dinheiro / vende:</label>
-            <select id="tradeTo" class="field-select" style="margin-top: 4px;">
-              ${players.map((p, i) => `<option value="${p.id}" ${i === 1 ? 'selected' : ''}>${p.name}</option>`).join('')}
-            </select>
-          </div>
+          <div><label style="font-size: 0.78rem; font-weight: 800;">Quem paga / compra o bairro:</label><select id="tradeFrom" class="field-select" style="margin-top: 4px;">${players.map(p => `<option value="${p.id}">${p.name} (${formatMoney(p.money)})</option>`).join('')}</select></div>
+          <div><label style="font-size: 0.78rem; font-weight: 800;">Quem recebe o dinheiro / vende:</label><select id="tradeTo" class="field-select" style="margin-top: 4px;">${players.map((p, i) => `<option value="${p.id}" ${i === 1 ? 'selected' : ''}>${p.name}</option>`).join('')}</select></div>
         </div>
         <div class="two-col-grid" style="margin-top: 10px;">
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 800;">Valor (R$):</label>
-            <input id="tradeAmount" class="field-input" type="number" value="10000" min="0" step="1000" style="margin-top: 4px;" />
-          </div>
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 800;">Transferir bairro (opcional):</label>
-            <select id="tradeProp" class="field-select" style="margin-top: 4px;">
-              <option value="">Nenhum</option>
-              ${BOARD_SPACES.filter(s => s.type === 'prop' && (ownership[s.id] || ownership[String(s.id)])).map(s => {
-                const own = ownership[s.id] || ownership[String(s.id)];
-                const owner = players.find(p => Number(p.id) === Number(own.ownerId));
-                return `<option value="${s.id}">${s.name} (de ${owner ? owner.name : ''})</option>`;
-              }).join('')}
-            </select>
-          </div>
+          <div><label style="font-size: 0.78rem; font-weight: 800;">Valor (R$):</label><input id="tradeAmount" class="field-input" type="number" value="10000" min="0" step="1000" style="margin-top: 4px;" /></div>
+          <div><label style="font-size: 0.78rem; font-weight: 800;">Transferir bairro (opcional):</label><select id="tradeProp" class="field-select" style="margin-top: 4px;"><option value="">Nenhum</option>${BOARD_SPACES.filter(s => s.type === 'prop' && (ownership[s.id] || ownership[String(s.id)])).map(s => { const own = ownership[s.id] || ownership[String(s.id)]; const owner = players.find(p => Number(p.id) === Number(own.ownerId)); return `<option value="${s.id}">${s.name} (de ${owner ? owner.name : ''})</option>`; }).join('')}</select></div>
         </div>
         <div class="flex-row" style="justify-content: flex-end; margin-top: 16px;">
           <button class="cozy-btn btn-cream" onclick="closeModal('tradeModal')">Cancelar</button>
@@ -3304,18 +2551,11 @@
       const toId = Number(document.getElementById('tradeTo').value);
       const amount = Number(document.getElementById('tradeAmount').value) || 0;
       const propId = document.getElementById('tradeProp').value;
-      if (fromId === toId) {
-        showToast('Escolha dois jogadores diferentes!');
-        return;
-      }
+      if (fromId === toId) { showToast('Escolha dois jogadores diferentes!'); return; }
       const from = players.find(p => Number(p.id) === fromId);
       const to = players.find(p => Number(p.id) === toId);
       if (!from || !to) return;
-
-      if (amount > 0 && digitalMoney) {
-        from.money = Number(from.money) - amount;
-        to.money = Number(to.money) + amount;
-      }
+      if (amount > 0 && digitalMoney) { from.money = Number(from.money) - amount; to.money = Number(to.money) + amount; }
       let extra = '';
       if (propId !== '') {
         const numPropId = Number(propId);
@@ -3328,10 +2568,7 @@
         }
       }
       addLog(t('logTrade', { from: from.name, amount: formatMoney(amount), to: to.name, extra }));
-      saveRoomState();
-      closeModal('tradeModal');
-      renderBoard();
-      renderPlayers();
+      saveRoomState(); closeModal('tradeModal'); renderBoard(); renderPlayers();
       showToast('✅ Acordo realizado com sucesso!');
     }
 
@@ -3340,44 +2577,18 @@
       if (titleEl) titleEl.textContent = t('loanModalTitle');
       const body = document.getElementById('loanModalBody');
       if (!body) return;
-      const selectablePlayers = currentRole === 'admin'
-        ? players.filter(p => !p.bankrupt)
-        : players.filter(p => Number(p.id) === Number(activeViewerPlayerId) && !p.bankrupt);
-
-      if (!selectablePlayers.length) {
-        body.innerHTML = `<p style="font-weight:700;">${t('loanNoPlayers')}</p>`;
-        document.getElementById('loanModal').classList.remove('hidden');
-        return;
-      }
-
+      const selectablePlayers = currentRole === 'admin' ? players.filter(p => !p.bankrupt) : players.filter(p => Number(p.id) === Number(activeViewerPlayerId) && !p.bankrupt);
+      if (!selectablePlayers.length) { body.innerHTML = `<p style="font-weight:700;">${t('loanNoPlayers')}</p>`; document.getElementById('loanModal').classList.remove('hidden'); return; }
       body.innerHTML = `
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 12px;">
-          ${t('loanInfo')}
-        </div>
-        <div style="margin-bottom: 10px;">
-          <label style="font-size: 0.78rem; font-weight: 800;">${t('loanPlayerLabel')}</label>
-          <select id="loanPlayerId" class="field-select" style="margin-top: 4px;" onchange="updateLoanInfo()">
-            ${selectablePlayers.map(p => `<option value="${p.id}">${p.name} — ${t('loanDebtTag')}: ${formatMoney(p.debt || 0)}</option>`).join('')}
-          </select>
-        </div>
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 12px;">${t('loanInfo')}</div>
+        <div style="margin-bottom: 10px;"><label style="font-size: 0.78rem; font-weight: 800;">${t('loanPlayerLabel')}</label><select id="loanPlayerId" class="field-select" style="margin-top: 4px;" onchange="updateLoanInfo()">${selectablePlayers.map(p => `<option value="${p.id}">${p.name} — ${t('loanDebtTag')}: ${formatMoney(p.debt || 0)}</option>`).join('')}</select></div>
         <div id="loanStatusBox" style="background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700;"></div>
         <div class="two-col-grid">
-          <div class="cozy-card-sm" style="padding: 12px;">
-            <div class="font-display" style="font-weight: 700; margin-bottom: 6px;">${t('loanTakeTitle')}</div>
-            <label style="font-size: 0.74rem; font-weight: 800;">${t('loanTakeLabel')}</label>
-            <input id="loanTakeAmount" class="field-input" type="number" value="50000" min="5000" step="5000" style="margin-top: 4px; margin-bottom: 8px;" />
-            <button class="cozy-btn btn-sage" style="width: 100%;" onclick="takeBankLoan()">${t('loanTakeBtn')}</button>
-          </div>
-          <div class="cozy-card-sm" style="padding: 12px;">
-            <div class="font-display" style="font-weight: 700; margin-bottom: 6px;">${t('loanPayTitle')}</div>
-            <label style="font-size: 0.74rem; font-weight: 800;">${t('loanPayLabel')}</label>
-            <input id="loanPayAmount" class="field-input" type="number" value="25000" min="1000" step="1000" style="margin-top: 4px; margin-bottom: 8px;" />
-            <button class="cozy-btn btn-butter" style="width: 100%;" onclick="payBankLoan()">${t('loanPayBtn')}</button>
-          </div>
+          <div class="cozy-card-sm" style="padding: 12px;"><div class="font-display" style="font-weight: 700; margin-bottom: 6px;">${t('loanTakeTitle')}</div><label style="font-size: 0.74rem; font-weight: 800;">${t('loanTakeLabel')}</label><input id="loanTakeAmount" class="field-input" type="number" value="50000" min="5000" step="5000" style="margin-top: 4px; margin-bottom: 8px;" /><button class="cozy-btn btn-sage" style="width: 100%;" onclick="takeBankLoan()">${t('loanTakeBtn')}</button></div>
+          <div class="cozy-card-sm" style="padding: 12px;"><div class="font-display" style="font-weight: 700; margin-bottom: 6px;">${t('loanPayTitle')}</div><label style="font-size: 0.74rem; font-weight: 800;">${t('loanPayLabel')}</label><input id="loanPayAmount" class="field-input" type="number" value="25000" min="1000" step="1000" style="margin-top: 4px; margin-bottom: 8px;" /><button class="cozy-btn btn-butter" style="width: 100%;" onclick="payBankLoan()">${t('loanPayBtn')}</button></div>
         </div>
       `;
-      updateLoanInfo();
-      document.getElementById('loanModal').classList.remove('hidden');
+      updateLoanInfo(); document.getElementById('loanModal').classList.remove('hidden');
     }
 
     function updateLoanInfo() {
@@ -3386,10 +2597,7 @@
       const p = players.find(pl => Number(pl.id) === pid);
       if (!box || !p) return;
       const debt = Number(p.debt) || 0;
-      box.innerHTML = `
-        <div class="flex-between"><span>${t('loanCashLabel')}</span><b>${formatMoney(p.money)}</b></div>
-        <div class="flex-between" style="margin-top: 4px;"><span>${t('loanCurrentDebtLabel')}</span><b style="color:${debt > 0 ? '#B54C56' : 'var(--sage-deep)'};">${formatMoney(debt)}</b></div>
-      `;
+      box.innerHTML = `<div class="flex-between"><span>${t('loanCashLabel')}</span><b>${formatMoney(p.money)}</b></div><div class="flex-between" style="margin-top: 4px;"><span>${t('loanCurrentDebtLabel')}</span><b style="color:${debt > 0 ? '#B54C56' : 'var(--sage-deep)'};">${formatMoney(debt)}</b></div>`;
     }
 
     function takeBankLoan() {
@@ -3398,12 +2606,9 @@
       const p = players.find(pl => Number(pl.id) === pid);
       if (!p || amount <= 0) return showToast(t('toastInvalidAmt'));
       const totalWithInterest = Math.round(amount * 1.2);
-      p.money = Number(p.money) + amount;
-      p.debt = (Number(p.debt) || 0) + totalWithInterest;
+      p.money = Number(p.money) + amount; p.debt = (Number(p.debt) || 0) + totalWithInterest;
       addLog(t('logLoanTaken', { name: p.name, amount: formatMoney(amount), total: formatMoney(totalWithInterest) }));
-      saveRoomState();
-      renderPlayers();
-      updateLoanInfo();
+      saveRoomState(); renderPlayers(); updateLoanInfo();
       showToast(t('toastLoanOk', { amount: formatMoney(amount) }));
     }
 
@@ -3419,98 +2624,45 @@
       if (digitalMoney) p.money = Number(p.money) - pay;
       p.debt = currentDebt - pay;
       addLog(t('logLoanPaid', { name: p.name, pay: formatMoney(pay), remaining: formatMoney(p.debt) }));
-      saveRoomState();
-      renderPlayers();
-      updateLoanInfo();
+      saveRoomState(); renderPlayers(); updateLoanInfo();
       showToast(t('toastLoanPaid', { pay: formatMoney(pay) }));
     }
 
     function toggleDarkTheme() {
       const isDark = document.body.classList.toggle('dark-theme');
       const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = isDark ? '☀️ Claro' : '🌙 Noturno';
+      if (btn) btn.textContent = isDark ? t('lightTheme') : t('darkTheme');
       try { localStorage.setItem('arneiroz_dark_theme', isDark ? '1' : '0'); } catch (_) {}
       showToast(isDark ? '🌙 Modo Noturno Pastel ativado' : '☀️ Modo Pastel Claro ativado');
     }
 
-    /* =====================================================================
-       SETUP & PROFILE ACCESS
-       ===================================================================== */
-    function openSetupModal() {
-      renderSetupList();
-      document.getElementById('setupModal').classList.remove('hidden');
-    }
-
+    function openSetupModal() { renderSetupList(); document.getElementById('setupModal').classList.remove('hidden'); }
     function renderSetupList() {
       document.getElementById('setupPlayersList').innerHTML = setupDraft.map((p, i) => `
         <div class="flex-row">
           <div class="avatar-circle" style="background:${p.color}; width: 34px; height: 34px; overflow:hidden; padding:0;">${p.avatarUrl ? `<img src="${p.avatarUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;" />` : (i + 1)}</div>
           <input class="field-input" value="${p.name}" oninput="setupDraft[${i}].name=this.value" placeholder="Nome do jogador ${i + 1}" />
-          <label class="cozy-btn btn-sky" style="padding: 6px 10px; font-size: 0.72rem; flex-shrink:0;" title="Adicionar foto do jogador">
-            📸
-            <input type="file" accept="image/*" style="display:none;" onchange="handleSetupAvatarUpload(${i}, this)" />
-          </label>
+          <label class="cozy-btn btn-sky" style="padding: 6px 10px; font-size: 0.72rem; flex-shrink:0;">📸<input type="file" accept="image/*" style="display:none;" onchange="handleSetupAvatarUpload(${i}, this)" /></label>
         </div>
       `).join('');
     }
-
-    function addSetupPlayer() {
-      if (setupDraft.length >= 8) return showToast('Máximo de 8 jogadores!');
-      setupDraft.push({ name: `Amigo ${setupDraft.length + 1}`, color: PAWN_COLORS[setupDraft.length % PAWN_COLORS.length] });
-      renderSetupList();
-    }
-
-    function removeSetupPlayer() {
-      if (setupDraft.length <= 2) return showToast('Mínimo de 2 jogadores!');
-      setupDraft.pop();
-      renderSetupList();
-    }
+    function addSetupPlayer() { if (setupDraft.length >= 8) return showToast('Máximo de 8 jogadores!'); setupDraft.push({ name: `Amigo ${setupDraft.length + 1}`, color: PAWN_COLORS[setupDraft.length % PAWN_COLORS.length] }); renderSetupList(); }
+    function removeSetupPlayer() { if (setupDraft.length <= 2) return showToast('Mínimo de 2 jogadores!'); setupDraft.pop(); renderSetupList(); }
 
     function saveSetupAndStart() {
       if (!roomCode) roomCode = generateRoomCode();
       players = setupDraft.map((p, i) => ({
-        id: i + 1,
-        name: (p.name || `Jogador ${i + 1}`).trim(),
-        color: p.color,
-        avatarUrl: p.avatarUrl || '',
-        accessCode: generateAccessCode(),
-        money: 500000,
-        pos: 0,
-        inJail: false,
-        jailTurns: 0,
-        getOutJailCards: 0
+        id: i + 1, name: (p.name || `Jogador ${i + 1}`).trim(), color: p.color, avatarUrl: p.avatarUrl || '',
+        accessCode: generateAccessCode(), money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
       }));
-      ownership = {};
-      currentPlayerIndex = 0;
-      hasRolledThisTurn = false;
-      chanceDeck = shuffle(CHANCE_CARDS);
+      ownership = {}; currentPlayerIndex = 0; hasRolledThisTurn = false;
+      chanceDeck = shuffle(CHANCE_CARDS); chanceDeckIds = chanceDeck.map(c => c.id);
       logs = [t('logRoomStarted', { room: roomCode, count: players.length })];
-      saveRoomState();
-      closeModal('setupModal');
-      renderBoard();
-      renderPlayers();
-      renderLogs();
+      saveRoomState(); closeModal('setupModal'); renderBoard(); renderPlayers(); renderLogs();
     }
 
-    function createAdminRoom() {
-      roomCode = generateRoomCode();
-      currentRole = 'admin';
-      activeViewerPlayerId = null;
-      saveRoomState();
-      subscribeToCloudRoom(roomCode);
-      closeModal('accessModal');
-      openSetupModal();
-    }
-
-    function startDemoRoomAndSwitch() {
-      roomCode = generateRoomCode();
-      currentRole = 'admin';
-      activeViewerPlayerId = null;
-      saveSetupAndStart();
-      subscribeToCloudRoom(roomCode);
-      closeModal('accessModal');
-      openProfileSwitcherModal();
-    }
+    function createAdminRoom() { roomCode = generateRoomCode(); currentRole = 'admin'; activeViewerPlayerId = null; saveRoomState(); subscribeToCloudRoom(roomCode); closeModal('accessModal'); openSetupModal(); }
+    function startDemoRoomAndSwitch() { roomCode = generateRoomCode(); currentRole = 'admin'; activeViewerPlayerId = null; saveSetupAndStart(); subscribeToCloudRoom(roomCode); closeModal('accessModal'); openProfileSwitcherModal(); }
 
     async function joinAsPlayer() {
       let rc = (document.getElementById('joinRoomInput').value || '').trim().toUpperCase();
@@ -3518,70 +2670,25 @@
       const newName = (document.getElementById('joinNameInput').value || '').trim();
       const err = document.getElementById('joinErrorMsg');
       err.classList.add('hidden');
-
-      if (!ac) {
-        err.textContent = 'Digite seu código pessoal de 4 caracteres (ex: A7K2).';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      // Normalize room code (accept ARN482 or ARN-482)
-      if (rc && rc.startsWith('ARN') && !rc.includes('-') && rc.length === 6) {
-        rc = 'ARN-' + rc.slice(3);
-      }
-
-      // 1) Try loading from cloud first (real-time across phones/internet)
+      if (!ac) { err.textContent = 'Digite seu código pessoal de 4 caracteres (ex: A7K2).'; err.classList.remove('hidden'); return; }
+      if (rc && rc.startsWith('ARN') && !rc.includes('-') && rc.length === 6) rc = 'ARN-' + rc.slice(3);
       let cloudErrMsg = '';
       if (rc && cloudReady && window.__arneirozCloud) {
         try {
           const remote = await window.__arneirozCloud.fetchRoom(rc);
-          if (remote && remote.players && remote.players.length) {
-            applyLoadedState(remote);
-          } else {
-            cloudErrMsg = `Sala ${rc} não encontrada na nuvem. Peça para o Admin/TV conferir se a sala está criada.`;
-          }
-        } catch (e) {
-          console.warn('Erro ao buscar sala na nuvem:', e);
-          if (e && e.code === 'permission-denied') {
-            cloudErrMsg = 'Permissão negada no Firebase Firestore. Confira as Regras do banco.';
-          } else {
-            cloudErrMsg = 'Não foi possível conectar à sala online agora.';
-          }
-        }
-      } else if (rc && !cloudReady) {
-        cloudErrMsg = 'Aguardando conexão online com o Firebase...';
+          if (remote && remote.players && remote.players.length) applyLoadedState(remote);
+          else cloudErrMsg = `Sala ${rc} não encontrada na nuvem.`;
+        } catch (e) { cloudErrMsg = 'Não foi possível conectar à sala online agora.'; }
       }
-
-      // 2) Fallback to localStorage (same browser/device)
       const saved = loadRoomState(rc);
       if ((!players.length || (rc && roomCode.toUpperCase() !== rc)) && saved && saved.players && saved.players.length) {
-        const matchesRoom = !rc || (saved.roomCode || '').toUpperCase() === rc;
-        if (matchesRoom) {
-          applyLoadedState(saved);
-        }
+        if (!rc || (saved.roomCode || '').toUpperCase() === rc) applyLoadedState(saved);
       }
-
       const found = players.find(p => (p.accessCode || '').toUpperCase() === ac);
-      if (!found) {
-        err.textContent = cloudErrMsg || 'Código pessoal não encontrado nesta sala. Confira o código da sala e o seu código no Painel Admin/TV.';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      if (rc && roomCode && rc !== roomCode.toUpperCase()) {
-        err.textContent = `Código da sala incorreto. A sala ativa aqui é ${roomCode}.`;
-        err.classList.remove('hidden');
-        return;
-      }
-
+      if (!found) { err.textContent = cloudErrMsg || 'Código pessoal não encontrado nesta sala.'; err.classList.remove('hidden'); return; }
       if (newName) found.name = newName;
-      currentRole = 'player';
-      activeViewerPlayerId = found.id;
-      subscribeToCloudRoom(roomCode);
-      saveRoomState();
-      closeModal('accessModal');
-      renderBoard();
-      renderPlayers();
+      currentRole = 'player'; activeViewerPlayerId = found.id;
+      subscribeToCloudRoom(roomCode); saveRoomState(); closeModal('accessModal'); renderBoard(); renderPlayers();
       showToast(`🎮 Bem-vindo(a), ${found.name}!`);
     }
 
@@ -3589,25 +2696,13 @@
       const list = document.getElementById('profileSwitcherList');
       list.innerHTML = `
         <button class="player-row ${currentRole === 'admin' ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('admin', null)">
-          <div class="flex-row">
-            <span style="font-size: 1.35rem;">👑</span>
-            <div>
-              <div class="font-display" style="font-weight: 700;">Administrador / TV</div>
-              <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Sala ${roomCode || '-'} • Vê códigos e mapa completo</div>
-            </div>
-          </div>
-          ${currentRole === 'admin' ? '<span class="pill-tag" style="background: var(--butter);">Ativo</span>' : ''}
+          <div class="flex-row"><span style="font-size: 1.35rem;">👑</span><div><div class="font-display" style="font-weight: 700;">Administrador / TV</div><div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Sala ${roomCode || '-'} • Vê códigos e mapa completo</div></div></div>
+          ${currentRole === 'admin' ? '<span class="pill-tag" style="background: var(--butter); color: #3E332B;">Ativo</span>' : ''}
         </button>
         ${players.map(p => `
           <button class="player-row ${currentRole === 'player' && activeViewerPlayerId === p.id ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('player', ${p.id})">
-            <div class="flex-row">
-              <div class="avatar-circle" style="background:${p.color}; width: 32px; height: 32px;">${getInitials(p.name)}</div>
-              <div>
-                <div class="font-display" style="font-weight: 700;">${p.name}</div>
-                <div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Código: ${p.accessCode}</div>
-              </div>
-            </div>
-            ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac);">Ativo</span>' : ''}
+            <div class="flex-row"><div class="avatar-circle" style="background:${p.color}; width: 32px; height: 32px;">${getInitials(p.name)}</div><div><div class="font-display" style="font-weight: 700;">${p.name}</div><div style="font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);">Código: ${p.accessCode}</div></div></div>
+            ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac); color: #3E332B;">Ativo</span>' : ''}
           </button>
         `).join('')}
       `;
@@ -3615,15 +2710,11 @@
     }
 
     function switchToProfile(role, playerId) {
-      currentRole = role;
-      activeViewerPlayerId = playerId;
-      closeModal('profileSwitcherModal');
-      renderBoard();
-      renderPlayers();
+      currentRole = role; activeViewerPlayerId = playerId; closeModal('profileSwitcherModal');
+      renderBoard(); renderPlayers();
       showToast(role === 'admin' ? '👑 Visão Admin / TV' : '🎮 Visão do Jogador');
     }
 
-    /* INIT */
     window.onload = function () {
       try {
         if (localStorage.getItem('arneiroz_dark_theme') === '1') {
@@ -3637,36 +2728,24 @@
         applyLoadedState(saved);
         if (saved.currentRole) currentRole = saved.currentRole;
         if (saved.activeViewerPlayerId) activeViewerPlayerId = saved.activeViewerPlayerId;
-        // Sempre abrir na tela de acesso/login; se houver sessão salva, mostrar opção de retomar
         const resumeBox = document.getElementById('resumeSessionBox');
         const resumeCode = document.getElementById('resumeRoomCode');
-        if (resumeBox && saved.roomCode) {
-          resumeBox.classList.remove('hidden');
-          if (resumeCode) resumeCode.textContent = saved.roomCode;
-        }
+        if (resumeBox && saved.roomCode) { resumeBox.classList.remove('hidden'); if (resumeCode) resumeCode.textContent = saved.roomCode; }
         subscribeToCloudRoom(roomCode);
       } else {
         players = setupDraft.map((p, i) => ({
-          id: i + 1,
-          name: p.name,
-          color: p.color,
-          accessCode: generateAccessCode(),
-          money: 500000,
-          pos: 0,
-          inJail: false,
-          jailTurns: 0,
-          getOutJailCards: 0
+          id: i + 1, name: p.name, color: p.color, accessCode: generateAccessCode(),
+          money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
         }));
         roomCode = generateRoomCode();
+        chanceDeck = shuffle(CHANCE_CARDS); chanceDeckIds = chanceDeck.map(c => c.id);
         logs = [t('logWelcome')];
       }
       renderDie('die1', lastDie1 || 3);
-      chanceDeck = shuffle(CHANCE_CARDS);
-      applyLanguageUI();
-      renderLogs();
+      if (!chanceDeck.length) { chanceDeck = shuffle(CHANCE_CARDS); chanceDeckIds = chanceDeck.map(c => c.id); }
+      applyLanguageUI(); renderLogs();
     };
 
-    // Sync state when another tab in the same browser updates the room
     window.addEventListener('storage', function (e) {
       if (e.key === STORAGE_KEY && e.newValue) {
         try {
@@ -3674,11 +2753,7 @@
           const remoteVer = Number(data.stateVersion) || 0;
           if (data && data.roomCode === roomCode && (!remoteVer || !stateVersion || remoteVer > stateVersion)) {
             applyLoadedState(data);
-            renderDie('die1', lastDie1);
-            renderDie('die2', lastDie2);
-            renderBoard();
-            renderPlayers();
-            renderLogs();
+            renderDie('die1', lastDie1); renderBoard(); renderPlayers(); renderLogs(); handleRemoteEvents(data);
           }
         } catch (_) {}
       }
@@ -3692,7 +2767,6 @@
     import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'arneiroz-monopoly';
-
     const firebaseConfig = {
       apiKey: "AIzaSyAK8yf8cOTzw11GdHreZu6v-CDoPpv26Ak",
       authDomain: "banco-imobiliario-arneiroz.firebaseapp.com",
@@ -3709,68 +2783,34 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Rule 3: Auth BEFORE any Firestore query
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          try {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } catch (tokenErr) {
-            console.warn('Custom token failed, falling back to anonymous auth:', tokenErr);
-            await signInAnonymously(auth);
-          }
+          try { await signInWithCustomToken(auth, __initial_auth_token); }
+          catch (tokenErr) { await signInAnonymously(auth); }
         } else {
           await signInAnonymously(auth);
         }
 
-        const user = auth.currentUser;
-        if (!user) {
-          updateSyncBadge('💾 Modo Local • Falha na autenticação online', false);
-          return;
-        }
+        if (!auth.currentUser) { updateSyncBadge('💾 Modo Local • Pronto para testar', false); return; }
 
-        // Rule 1: Strict public path /artifacts/{appId}/public/data/rooms/{roomCode}
         const roomRef = (code) => doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
 
         window.__arneirozCloud = {
-          async fetchRoom(code) {
-            if (!auth.currentUser) return null;
-            const snap = await getDoc(roomRef(code));
-            return snap.exists() ? snap.data() : null;
-          },
-          async saveRoom(code, payload) {
-            if (!auth.currentUser) return;
-            await setDoc(roomRef(code), payload);
-          },
+          async fetchRoom(code) { if (!auth.currentUser) return null; const snap = await getDoc(roomRef(code)); return snap.exists() ? snap.data() : null; },
+          async saveRoom(code, payload) { if (!auth.currentUser) return; await setDoc(roomRef(code), payload); },
           subscribeRoom(code, onUpdate) {
             if (!auth.currentUser) return null;
-            return onSnapshot(
-              roomRef(code),
-              (snap) => {
-                if (snap.exists()) onUpdate(snap.data());
-              },
-              (err) => {
-                console.error('Erro na sincronização em tempo real:', err);
-              }
-            );
+            return onSnapshot(roomRef(code), (snap) => { if (snap.exists()) onUpdate(snap.data()); }, (err) => console.error('Erro na sincronização:', err));
           }
         };
 
         cloudReady = true;
         updateSyncBadge('🟢 Online em Tempo Real • Pronto para TV + Celulares', true);
-
-        // If Admin already created a room before cloud finished connecting, sync it now
         if (roomCode && players.length) {
-          if (currentRole === 'admin') {
-            saveRoomState();
-          }
+          if (currentRole === 'admin') saveRoomState();
           subscribeToCloudRoom(roomCode);
         }
       } catch (err) {
-        console.error('Cloud sync init error:', err);
-        if (err && err.code === 'auth/configuration-not-found') {
-          updateSyncBadge('⚠️ Ative Authentication → Anônimo no Firebase Console (usando Modo Local)', false);
-        } else {
-          updateSyncBadge('💾 Modo Local • Usando sincronização local', false);
-        }
+        updateSyncBadge('💾 Modo Local • Pronto para testar', false);
       }
     }
 
