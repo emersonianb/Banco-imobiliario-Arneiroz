@@ -314,14 +314,12 @@
     .tile-corner { background: var(--butter-soft); justify-content: center; gap: 2px; }
     .tile-corner-icon { font-size: clamp(0.95rem, 1.8vw, 1.6rem); line-height: 1; }
 
-    /* Igreja Matriz — Azul-Petróleo Retrô #3E7E94 */
     .tile-church {
       background: #3E7E94 !important;
       color: #FFFDF5 !important;
     }
     .tile-church .tile-name { color: #FFFDF5 !important; }
 
-    /* Sorte ou Revés — Verde-Retrô #629A45 com ? amarelo inclinado */
     .tile-chance {
       background: #629A45 !important;
       color: #FFFDF5 !important;
@@ -336,7 +334,6 @@
       text-shadow: 2px 2px 0px #1E1B18;
     }
 
-    /* Impostos — Vermelho-Coral #E36B63 */
     .tile-tax {
       background: #E36B63 !important;
       color: #FFFDF5 !important;
@@ -375,11 +372,11 @@
     }
 
     .pawn {
-      width: clamp(15px, 1.85vw, 23px);
-      height: clamp(15px, 1.85vw, 23px);
+      width: clamp(18px, 2.25vw, 28px);
+      height: clamp(18px, 2.25vw, 28px);
       border-radius: 999px;
       border: 2px solid #1E1B18;
-      box-shadow: 2px 2px 0px rgba(30, 27, 24, 0.6);
+      box-shadow: 2px 2px 0px rgba(30, 27, 24, 0.65);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -468,7 +465,6 @@
       font-weight: 700;
     }
 
-    /* Dados inclinados retrô com pintas vermelhas */
     .dice-row { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.5vw, 16px); margin: 4px 0; }
     .die {
       width: clamp(42px, 5.2vw, 60px);
@@ -622,8 +618,8 @@
     }
 
     .avatar-circle {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 999px;
       border: 2px solid #1E1B18;
       display: flex;
@@ -716,6 +712,50 @@
     .two-col-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) { .two-col-grid { grid-template-columns: 1fr 1fr; } }
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+
+    /* Seletor de avatares bloqueado por senha */
+    .avatar-lock-box {
+      background: var(--bg-cream-2);
+      border: 2.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .avatar-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .avatar-preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .avatar-preset-btn:hover { transform: translateY(-2px); box-shadow: 2px 2px 0px var(--border); }
+    .avatar-preset-btn.selected {
+      background: var(--butter-soft);
+      color: #1E1B18;
+      outline: 3px solid var(--sage-strong);
+    }
+    .avatar-preset-btn img {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #1E1B18;
+    }
 
     .toast {
       position: fixed;
@@ -1075,14 +1115,51 @@
 
   <!-- MODAL: SETUP PLAYERS -->
   <div id="setupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('setupModal')">
-    <div class="cozy-card modal-box" style="max-width: 560px;">
+    <div class="cozy-card modal-box" style="max-width: 680px;">
       <div class="flex-between" style="margin-bottom: 12px;">
         <div>
           <h3>⚙️ Configurar Sala &amp; Jogadores</h3>
-          <p style="font-size: 0.78rem; font-weight: 600; color: var(--ink-muted);">De 2 a 8 amigos. Edite os nomes dos avatares coloridos.</p>
+          <p style="font-size: 0.78rem; font-weight: 600; color: var(--ink-muted);">De 2 a 8 amigos. Escolha ou edite os avatares protegidos por senha.</p>
         </div>
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('setupModal')">✕</button>
       </div>
+
+      <!-- SELETOR DE AVATARES BLOQUEADO POR SENHA -->
+      <div id="avatarGateBox" class="avatar-lock-box">
+        <div class="flex-between flex-wrap" style="gap: 8px;">
+          <div>
+            <div style="font-weight: 700; font-size: 0.9rem;">🔐 Avatares da Panelinha (Protegidos)</div>
+            <div id="avatarGateStatus" style="font-size: 0.75rem; font-weight: 600; color: var(--ink-muted);">
+              Digite a senha para liberar e escolher os avatares que andam no tabuleiro.
+            </div>
+          </div>
+          <div id="avatarGateControls" class="flex-row" style="flex-wrap: wrap;">
+            <input
+              id="avatarPasswordInput"
+              class="field-input"
+              type="password"
+              placeholder="Senha dos avatares"
+              style="width: 175px; padding: 6px 10px; font-size: 0.82rem;"
+              onkeydown="if(event.key==='Enter') unlockAvatars()"
+            />
+            <button class="cozy-btn btn-butter" style="padding: 6px 12px; font-size: 0.8rem;" onclick="unlockAvatars()">
+              🔓 Liberar
+            </button>
+          </div>
+          <button id="avatarLockBtn" class="cozy-btn btn-cream hidden" style="padding: 6px 10px; font-size: 0.76rem;" onclick="lockAvatars()">
+            🔒 Travar
+          </button>
+        </div>
+        <div id="avatarGateError" class="hidden" style="color: #D9483B; font-size: 0.76rem; font-weight: 700; margin-top: 6px;"></div>
+
+        <div id="avatarPickerArea" class="hidden">
+          <div style="font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); margin-top: 10px;">
+            Clique em um avatar abaixo para aplicar ao <span id="avatarTargetLabel" style="color: var(--ink);">Jogador 1</span>:
+          </div>
+          <div id="avatarPresetGrid" class="avatar-picker-grid"></div>
+        </div>
+      </div>
+
       <div id="setupPlayersList" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;"></div>
       <div class="flex-between flex-wrap">
         <div class="flex-row">
@@ -1154,6 +1231,23 @@
   </div>
 
   <script>
+    const AVATAR_PASSWORD = 'panelinha';
+
+    const PRESET_AVATARS = [
+      { label: 'Emerson', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Emerson-Avatar.png' },
+      { label: 'Bia', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Bia.png' },
+      { label: 'Clara', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Clara.png' },
+      { label: 'Alicia', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Alicia-Avatar.png' },
+      { label: 'Pai', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Pai.png' },
+      { label: 'Pedro', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Pedro.png' },
+      { label: 'Walleska', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Walleska.png' },
+      { label: 'Mae', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Mae.png' },
+      { label: 'Joao', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Joao.png' }
+    ];
+
+    let avatarsUnlocked = false;
+    let activeSetupAvatarSlot = 0;
+
     const BUILDING_LEVELS = [
       { level: 0, label: 'Terreno vazio', icon: '', mult: 1 },
       { level: 1, label: 'Casa', icon: '🏠', mult: 1.5 },
@@ -1583,12 +1677,12 @@
 
     /* STATE */
     let setupDraft = [
-      { name: 'Ana', color: PAWN_COLORS[0] },
-      { name: 'Bruno', color: PAWN_COLORS[1] },
-      { name: 'Carla', color: PAWN_COLORS[2] },
-      { name: 'Diego', color: PAWN_COLORS[3] },
-      { name: 'Eva', color: PAWN_COLORS[4] },
-      { name: 'Lucas', color: PAWN_COLORS[5] }
+      { name: 'Emerson', color: PAWN_COLORS[0], avatarUrl: PRESET_AVATARS[0].url },
+      { name: 'Bia', color: PAWN_COLORS[1], avatarUrl: PRESET_AVATARS[1].url },
+      { name: 'Clara', color: PAWN_COLORS[2], avatarUrl: PRESET_AVATARS[2].url },
+      { name: 'Alicia', color: PAWN_COLORS[3], avatarUrl: PRESET_AVATARS[3].url },
+      { name: 'Pai', color: PAWN_COLORS[4], avatarUrl: PRESET_AVATARS[4].url },
+      { name: 'Pedro', color: PAWN_COLORS[5], avatarUrl: PRESET_AVATARS[5].url }
     ];
     let players = [];
     let ownership = {};
@@ -1615,7 +1709,7 @@
     let cloudUnsubscribe = null;
     let cloudReady = false;
     let isApplyingRemote = false;
-    const STORAGE_KEY = 'arneiroz_monopoly_retro_v8';
+    const STORAGE_KEY = 'arneiroz_monopoly_retro_v9';
 
     function updateSyncBadge(text, ok = false) {
       const pill = document.getElementById('syncStatusPill');
@@ -1720,7 +1814,8 @@
       if (Number(data.stateVersion)) stateVersion = Math.max(stateVersion, Number(data.stateVersion));
       players = Array.isArray(data.players) ? data.players.map(p => ({
         ...p, id: Number(p.id), money: Number(p.money), debt: Number(p.debt) || 0,
-        pos: Number(p.pos) || 0, jailTurns: Number(p.jailTurns) || 0, bankrupt: Boolean(p.bankrupt), avatarUrl: p.avatarUrl || ''
+        pos: Number(p.pos) || 0, jailTurns: Number(p.jailTurns) || 0, bankrupt: Boolean(p.bankrupt),
+        avatarUrl: p.avatarUrl || (PRESET_AVATARS[(Number(p.id) - 1) % PRESET_AVATARS.length]?.url || '')
       })) : players;
       ownership = normalizeOwnership(data.ownership || {});
       currentPlayerIndex = Number(data.currentPlayerIndex) || 0;
@@ -1741,11 +1836,13 @@
     }
 
     function renderAvatarContent(player) {
-      if (player && player.avatarUrl) return `<img src="${player.avatarUrl}" alt="${player.name}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;display:block;" />`;
+      if (player && player.avatarUrl) {
+        return `<img src="${player.avatarUrl}" alt="${player.name}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;display:block;" onerror="this.style.display='none';this.parentElement.textContent='${getInitials(player.name)}';" />`;
+      }
       return getInitials(player ? player.name : '?');
     }
 
-    function compressImageToDataUrl(file, maxSize = 96) {
+    function compressImageToDataUrl(file, maxSize = 128) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -1756,7 +1853,7 @@
             const ctx = canvas.getContext('2d');
             const minSide = Math.min(img.width, img.height);
             ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, maxSize, maxSize);
-            resolve(canvas.toDataURL('image/jpeg', 0.72));
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
           };
           img.onerror = reject; img.src = ev.target.result;
         };
@@ -1770,7 +1867,7 @@
       try {
         const p = players.find(pl => Number(pl.id) === Number(playerId));
         if (!p) return;
-        p.avatarUrl = await compressImageToDataUrl(file, 96);
+        p.avatarUrl = await compressImageToDataUrl(file, 128);
         saveRoomState(); renderBoard(); renderPlayers();
         showToast(`📸 Foto de ${p.name} atualizada!`);
       } catch (e) { showToast('⚠️ Não foi possível carregar essa imagem.'); }
@@ -1779,8 +1876,91 @@
     async function handleSetupAvatarUpload(idx, inputEl) {
       const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file || !setupDraft[idx]) return;
-      try { setupDraft[idx].avatarUrl = await compressImageToDataUrl(file, 96); renderSetupList(); showToast('📸 Foto adicionada!'); }
+      try { setupDraft[idx].avatarUrl = await compressImageToDataUrl(file, 128); renderSetupList(); showToast('📸 Foto adicionada!'); }
       catch (e) { showToast('⚠️ Erro ao carregar imagem.'); }
+    }
+
+    /* SENHA DOS AVATARES ("panelinha") */
+    function unlockAvatars() {
+      const input = document.getElementById('avatarPasswordInput');
+      const err = document.getElementById('avatarGateError');
+      const typed = (input ? input.value : '').trim().toLowerCase();
+      if (typed !== AVATAR_PASSWORD) {
+        if (err) {
+          err.textContent = 'Senha incorreta. Tente novamente.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      avatarsUnlocked = true;
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      syncAvatarGateUI();
+      showToast('🔓 Avatares liberados!');
+    }
+
+    function lockAvatars() {
+      avatarsUnlocked = false;
+      syncAvatarGateUI();
+      showToast('🔒 Avatares travados novamente.');
+    }
+
+    function selectSetupAvatarSlot(idx) {
+      activeSetupAvatarSlot = idx;
+      syncAvatarGateUI();
+    }
+
+    function applyPresetAvatar(url, label) {
+      if (!avatarsUnlocked) {
+        showToast('🔒 Digite a senha para ver e escolher os avatares.');
+        return;
+      }
+      const slot = setupDraft[activeSetupAvatarSlot];
+      if (!slot) return;
+      slot.avatarUrl = url;
+      renderSetupList();
+      syncAvatarGateUI();
+      showToast(`✅ Avatar ${label} aplicado a ${slot.name || 'Jogador ' + (activeSetupAvatarSlot + 1)}!`);
+    }
+
+    function syncAvatarGateUI() {
+      const controls = document.getElementById('avatarGateControls');
+      const lockBtn = document.getElementById('avatarLockBtn');
+      const pickerArea = document.getElementById('avatarPickerArea');
+      const status = document.getElementById('avatarGateStatus');
+      const targetLabel = document.getElementById('avatarTargetLabel');
+      const grid = document.getElementById('avatarPresetGrid');
+
+      if (!controls || !lockBtn || !pickerArea || !status) return;
+
+      if (!avatarsUnlocked) {
+        controls.classList.remove('hidden');
+        lockBtn.classList.add('hidden');
+        pickerArea.classList.add('hidden');
+        status.textContent = 'Digite a senha para liberar e escolher os avatares que andam no tabuleiro.';
+        return;
+      }
+
+      controls.classList.add('hidden');
+      lockBtn.classList.remove('hidden');
+      pickerArea.classList.remove('hidden');
+      status.textContent = 'Liberado! Escolha um avatar da panelinha para o jogador selecionado.';
+
+      if (activeSetupAvatarSlot >= setupDraft.length) activeSetupAvatarSlot = 0;
+      const slot = setupDraft[activeSetupAvatarSlot];
+      if (targetLabel && slot) targetLabel.textContent = slot.name || `Jogador ${activeSetupAvatarSlot + 1}`;
+
+      if (grid) {
+        grid.innerHTML = PRESET_AVATARS.map(av => {
+          const isSel = slot && slot.avatarUrl === av.url;
+          return `
+            <button type="button" class="avatar-preset-btn ${isSel ? 'selected' : ''}" onclick="applyPresetAvatar('${av.url}', '${av.label}')">
+              <img src="${av.url}" alt="${av.label}" />
+              <span>${av.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
     }
 
     function resumeSavedSession() {
@@ -1989,7 +2169,7 @@
             ${players.map(p => `
               <div class="flex-between" style="background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px; font-size: 0.78rem;">
                 <div class="flex-row" style="min-width: 0;">
-                  <span class="avatar-circle" style="width: 24px; height: 24px; font-size: 0.62rem; background:${p.color};">${getInitials(p.name)}</span>
+                  <span class="avatar-circle" style="width: 26px; height: 26px; font-size: 0.62rem; background:${p.color}; overflow:hidden; padding:0;">${renderAvatarContent(p)}</span>
                   <span style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.name}</span>
                 </div>
                 <div class="flex-row" style="gap: 4px; flex-shrink: 0;">
@@ -2114,7 +2294,7 @@
             player.inJail = false; player.jailTurns = 0;
             hasRolledThisTurn = false; isRolling = false;
             addLog(`🔓 <b>${player.name}</b> cumpriu as 5 rodadas na Cadeia e já pode jogar agora!`);
-            broadcastActionEvent('Liberado da Cadeia!', `<b>${player.name}</b> ficou livre da Cadeia e já pode jogar agora!`, '🔓');
+            broadcastActionEvent('Liberado da Cadeia!', `<b>${player.name}</b> ficou livre da Cadeia e já pode jogar agora mesmo!`, '🔓');
             showActionModal('🔓 Liberado da Cadeia!', `<b>${player.name}</b> cumpriu as 5 rodadas e já está livre para jogar agora mesmo!`, `<button class="cozy-btn btn-sage" onclick="closeModal('actionModal')">Jogar Agora!</button>`);
             saveRoomState(); renderPlayers(); return;
           } else {
@@ -2327,7 +2507,7 @@
         <div class="player-row ${idx === 0 && !p.bankrupt ? 'is-active' : ''}" style="margin-bottom: 6px; ${p.bankrupt ? 'opacity: 0.55;' : ''}">
           <div class="flex-row">
             <span style="font-size: 1.2rem; width: 24px; text-align: center;">${p.bankrupt ? '💀' : (medals[idx] || (idx + 1) + 'º')}</span>
-            <div class="avatar-circle" style="background:${p.color}; width: 30px; height: 30px; font-size: 0.7rem;">${getInitials(p.name)}</div>
+            <div class="avatar-circle" style="background:${p.color}; width: 30px; height: 30px; font-size: 0.7rem; overflow:hidden; padding:0;">${renderAvatarContent(p)}</div>
             <div>
               <div style="font-weight: 700;">${p.name}</div>
               <div style="font-size: 0.7rem; font-weight: 600; color: var(--ink-muted);">${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}</div>
@@ -2446,7 +2626,7 @@
           passedStart = true;
           if (digitalMoney) player.money = Number(player.money) + 25000;
           addLog(t('logPassedStart', { name: player.name }));
-          broadcastActionEvent('Volta Completa!', `<b>${player.name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!`, '🏁');
+          broadcastActionEvent('Volta Completa!', `<b>${player.name}</b> completou uma volta no tabuleiro e recebeu <b>R$ 25.000</b>!`, '🏁');
           showActionModal(
             '🏁 Volta Completa!',
             `<b>${player.name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!`,
@@ -2674,23 +2854,51 @@
       showToast(isDark ? '🌙 Modo Noturno Retrô ativado' : '☀️ Modo Retrô Claro ativado');
     }
 
-    function openSetupModal() { renderSetupList(); document.getElementById('setupModal').classList.remove('hidden'); }
-    function renderSetupList() {
-      document.getElementById('setupPlayersList').innerHTML = setupDraft.map((p, i) => `
-        <div class="flex-row">
-          <div class="avatar-circle" style="background:${p.color}; width: 34px; height: 34px; overflow:hidden; padding:0;">${p.avatarUrl ? `<img src="${p.avatarUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;" />` : (i + 1)}</div>
-          <input class="field-input" value="${p.name}" oninput="setupDraft[${i}].name=this.value" placeholder="Nome do jogador ${i + 1}" />
-          <label class="cozy-btn btn-sky" style="padding: 6px 10px; font-size: 0.72rem; flex-shrink:0;">📸<input type="file" accept="image/*" style="display:none;" onchange="handleSetupAvatarUpload(${i}, this)" /></label>
-        </div>
-      `).join('');
+    function openSetupModal() {
+      activeSetupAvatarSlot = 0;
+      renderSetupList();
+      syncAvatarGateUI();
+      document.getElementById('setupModal').classList.remove('hidden');
     }
-    function addSetupPlayer() { if (setupDraft.length >= 8) return showToast('Máximo de 8 jogadores!'); setupDraft.push({ name: `Amigo ${setupDraft.length + 1}`, color: PAWN_COLORS[setupDraft.length % PAWN_COLORS.length] }); renderSetupList(); }
-    function removeSetupPlayer() { if (setupDraft.length <= 2) return showToast('Mínimo de 2 jogadores!'); setupDraft.pop(); renderSetupList(); }
+    function renderSetupList() {
+      document.getElementById('setupPlayersList').innerHTML = setupDraft.map((p, i) => {
+        const isTarget = activeSetupAvatarSlot === i;
+        const avatarPreview = (avatarsUnlocked && p.avatarUrl)
+          ? `<img src="${p.avatarUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;" />`
+          : (avatarsUnlocked ? getInitials(p.name) : '🔒');
+        return `
+          <div class="flex-row" style="${isTarget ? 'background: var(--butter-soft); padding: 6px 8px; border-radius: 12px; border: 2px solid var(--border); color: #1E1B18;' : ''}">
+            <button type="button" class="avatar-circle" style="background:${p.color}; width: 38px; height: 38px; overflow:hidden; padding:0; cursor:pointer;" onclick="selectSetupAvatarSlot(${i})" title="Selecionar este jogador para trocar avatar">${avatarPreview}</button>
+            <input class="field-input" value="${p.name}" oninput="setupDraft[${i}].name=this.value; if(activeSetupAvatarSlot===${i}) syncAvatarGateUI();" placeholder="Nome do jogador ${i + 1}" />
+            <label class="cozy-btn btn-sky" style="padding: 6px 10px; font-size: 0.72rem; flex-shrink:0;">📸<input type="file" accept="image/*" style="display:none;" onchange="handleSetupAvatarUpload(${i}, this)" /></label>
+          </div>
+        `;
+      }).join('');
+    }
+    function addSetupPlayer() {
+      if (setupDraft.length >= 8) return showToast('Máximo de 8 jogadores!');
+      const idx = setupDraft.length;
+      setupDraft.push({
+        name: `Amigo ${idx + 1}`,
+        color: PAWN_COLORS[idx % PAWN_COLORS.length],
+        avatarUrl: PRESET_AVATARS[idx % PRESET_AVATARS.length].url
+      });
+      renderSetupList();
+      syncAvatarGateUI();
+    }
+    function removeSetupPlayer() {
+      if (setupDraft.length <= 2) return showToast('Mínimo de 2 jogadores!');
+      setupDraft.pop();
+      if (activeSetupAvatarSlot >= setupDraft.length) activeSetupAvatarSlot = setupDraft.length - 1;
+      renderSetupList();
+      syncAvatarGateUI();
+    }
 
     function saveSetupAndStart() {
       if (!roomCode) roomCode = generateRoomCode();
       players = setupDraft.map((p, i) => ({
-        id: i + 1, name: (p.name || `Jogador ${i + 1}`).trim(), color: p.color, avatarUrl: p.avatarUrl || '',
+        id: i + 1, name: (p.name || `Jogador ${i + 1}`).trim(), color: p.color,
+        avatarUrl: p.avatarUrl || PRESET_AVATARS[i % PRESET_AVATARS.length].url,
         accessCode: generateAccessCode(), money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
       }));
       ownership = {}; currentPlayerIndex = 0; hasRolledThisTurn = false;
@@ -2739,7 +2947,7 @@
         </button>
         ${players.map(p => `
           <button class="player-row ${currentRole === 'player' && activeViewerPlayerId === p.id ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('player', ${p.id})">
-            <div class="flex-row"><div class="avatar-circle" style="background:${p.color}; width: 32px; height: 32px;">${getInitials(p.name)}</div><div><div style="font-weight: 700;">${p.name}</div><div style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Código: ${p.accessCode}</div></div></div>
+            <div class="flex-row"><div class="avatar-circle" style="background:${p.color}; width: 34px; height: 34px; overflow:hidden; padding:0;">${renderAvatarContent(p)}</div><div><div style="font-weight: 700;">${p.name}</div><div style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Código: ${p.accessCode}</div></div></div>
             ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac); color: #FFFFFF;">Ativo</span>' : ''}
           </button>
         `).join('')}
@@ -2772,8 +2980,9 @@
         subscribeToCloudRoom(roomCode);
       } else {
         players = setupDraft.map((p, i) => ({
-          id: i + 1, name: p.name, color: p.color, accessCode: generateAccessCode(),
-          money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
+          id: i + 1, name: p.name, color: p.color,
+          avatarUrl: p.avatarUrl || PRESET_AVATARS[i % PRESET_AVATARS.length].url,
+          accessCode: generateAccessCode(), money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
         }));
         roomCode = generateRoomCode();
         chanceDeck = shuffle(CHANCE_CARDS); chanceDeckIds = chanceDeck.map(c => c.id);
