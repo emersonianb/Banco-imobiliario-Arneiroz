@@ -278,8 +278,8 @@
     }
 
     .tile:hover {
-      transform: scale(1.07) rotate(-1deg);
-      z-index: 12;
+      transform: scale(1.03);
+      z-index: 25;
       box-shadow: 4px 4px 0px var(--border);
     }
 
@@ -288,6 +288,7 @@
       height: 12px;
       margin: -3px -3px 2px -3px;
       border-bottom: 2px solid var(--border);
+      border-radius: 6px 6px 0 0;
       flex-shrink: 0;
     }
 
@@ -357,33 +358,85 @@
       font-size: clamp(0.45rem, 0.68vw, 0.68rem);
       line-height: 1;
     }
-
+    /* AVATARES EM PÉ NO TABULEIRO (100% CONTIDOS NA CASA) */
     .tile-pawns {
       position: absolute;
-      inset: 0;
+      inset: 12px 2px 2px 2px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-wrap: nowrap;
+      align-items: flex-end;
       justify-content: center;
-      gap: 2px;
-      padding: 2px;
+      gap: 1px;
+      padding: 0;
       pointer-events: none;
-      z-index: 5;
+      z-index: 10;
+      overflow: hidden;
     }
 
-    .pawn {
-      width: clamp(18px, 2.25vw, 28px);
-      height: clamp(18px, 2.25vw, 28px);
-      border-radius: 999px;
+    .tile-corner .tile-pawns {
+      inset: 2px;
+    }
+
+    .pawn-standee {
+      pointer-events: auto;
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 88%;
+      max-height: 100%;
+      max-width: 96%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 0;
+      filter: drop-shadow(0px 3px 2px rgba(30, 27, 24, 0.65));
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .pawn-standee:hover {
+      transform: translateY(-2px) scale(1.08);
+      z-index: 35;
+      filter: drop-shadow(0px 5px 4px rgba(30, 27, 24, 0.8));
+    }
+
+    .pawn-standee img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
+
+    .pawn-standee-fallback {
+      width: clamp(22px, 2.8vw, 36px);
+      height: clamp(26px, 3.4vw, 44px);
+      border-radius: 10px 10px 6px 6px;
       border: 2px solid #1E1B18;
-      box-shadow: 2px 2px 0px rgba(30, 27, 24, 0.65);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-body);
-      font-size: clamp(0.44rem, 0.68vw, 0.64rem);
-      font-weight: 700;
+      font-size: clamp(0.5rem, 0.72vw, 0.72rem);
+      font-weight: 800;
       color: #1E1B18;
+      box-shadow: 2px 2px 0px #1E1B18;
+    }
+
+    .pawn-standee-tag {
+      position: absolute;
+      bottom: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 4px;
+      border-radius: 999px;
+      border: 1.5px solid #1E1B18;
+      pointer-events: none;
     }
 
     .pawn-hop { animation: pawnHop 0.32s cubic-bezier(.28,.84,.42,1); }
@@ -459,7 +512,7 @@
       background: var(--surface);
       border: 2.5px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 14px 5px 8px;
       box-shadow: var(--shadow-sm);
       font-size: clamp(0.7rem, 1vw, 0.9rem);
       font-weight: 700;
@@ -605,7 +658,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 12px;
       background: var(--surface-alt);
       border: 2px solid var(--border);
@@ -617,6 +670,30 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .avatar-standee-btn {
+      height: 64px;
+      min-width: 48px;
+      padding: 0 3px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0px 3px 3px rgba(30, 27, 24, 0.5));
+      transition: transform 0.12s ease;
+    }
+    .avatar-standee-btn:hover { transform: translateY(-3px) scale(1.1); }
+    .avatar-standee-btn img {
+      height: 100%;
+      width: auto;
+      max-width: 68px;
+      max-height: 68px;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
     .avatar-circle {
       width: 38px;
       height: 38px;
@@ -723,14 +800,59 @@
     }
     .avatar-picker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
       margin-top: 10px;
     }
     .avatar-preset-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .avatar-preset-btn:hover { transform: translateY(-2px); box-shadow: 2px 2px 0px var(--border); }
+    .avatar-preset-btn.selected {
+      background: var(--butter-soft);
+      color: #1E1B18;
+      outline: 3px solid var(--sage-strong);
+    }
+    .avatar-preset-btn img {
+      height: 92px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0px 3px 3px rgba(30, 27, 24, 0.42));
+    }
+
+    .avatar-showcase-img {
+      max-height: 340px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+      padding: 8px;
+      background: radial-gradient(circle at 50% 75%, rgba(246, 201, 69, 0.35), transparent 70%);
+      border-radius: 16px;
+      filter: drop-shadow(0px 8px 8px rgba(30, 27, 24, 0.55));
+    }
+    .avatar-preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
       gap: 4px;
       padding: 6px;
       border-radius: 12px;
@@ -750,11 +872,22 @@
       outline: 3px solid var(--sage-strong);
     }
     .avatar-preset-btn img {
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      object-fit: cover;
-      border: 2px solid #1E1B18;
+      height: 62px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0px 2px 2px rgba(30, 27, 24, 0.35));
+    }
+
+    .avatar-showcase-img {
+      max-height: 220px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0px 6px 6px rgba(30, 27, 24, 0.45));
     }
 
     .toast {
@@ -995,8 +1128,7 @@
             </div>
 
             <div class="center-hint">
-              Toque em qualquer bairro para ver a <b>Escritura</b> e construir!<br/>
-              Casas verdes <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.
+              Toque em qualquer avatar para ver ele grande • Toque em um bairro para ver a <b>Escritura</b>!
             </div>
           </div>
         </div>
@@ -1168,6 +1300,17 @@
         </div>
         <button class="cozy-btn btn-sage" onclick="saveSetupAndStart()">✅ Iniciar Partida</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AVATAR SHOWCASE (CLICAR NO AVATAR) -->
+  <div id="avatarModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('avatarModal')">
+    <div class="cozy-card modal-box" style="max-width: 380px; text-align: center;">
+      <div class="flex-between" style="margin-bottom: 10px;">
+        <h3 id="avatarModalName">Avatar</h3>
+        <button class="cozy-btn btn-coral close-btn" onclick="closeModal('avatarModal')">✕</button>
+      </div>
+      <div id="avatarModalBody"></div>
     </div>
   </div>
 
@@ -1405,7 +1548,7 @@
         rankingSub: 'Soma dinheiro em caixa + valor dos bairros + construções.',
         keepPlaying: 'Continuar Jogando',
         newGame: '🔄 Nova Partida',
-        hint: 'Toque em qualquer bairro para ver a <b>Escritura</b> e construir!<br/>Casas verdes <b>?</b> puxam cartas de <b>Sorte ou Revés</b>.',
+        hint: 'Toque em qualquer avatar para ver ele grande • Toque em um bairro para ver a <b>Escritura</b>!',
         logWelcome: '🎉 Bem-vindo ao <b>Banco Imobiliário de Arneiroz (Retrô 60s)</b>!',
         logRolled: '🎲 <b>{name}</b> tirou <b>{v1}</b>{mode}.',
         logPassedStart: '🏁 <b>{name}</b> passou pelo Ponto de Partida e recebeu <b>R$ 25.000</b>!',
@@ -1525,7 +1668,7 @@
         rankingSub: 'Includes cash + property values + buildings.',
         keepPlaying: 'Keep Playing',
         newGame: '🔄 New Game',
-        hint: 'Tap any neighborhood to view its <b>Title Deed</b> and build!<br/>Green <b>?</b> spaces draw <b>Chance</b> cards.',
+        hint: 'Tap any avatar to view it large • Tap a neighborhood to view its <b>Title Deed</b>!',
         logWelcome: '🎉 Welcome to <b>Arneiroz Monopoly (Retro 60s)</b>!',
         logRolled: '🎲 <b>{name}</b> rolled a <b>{v1}</b>{mode}.',
         logPassedStart: '🏁 <b>{name}</b> passed Start and collected <b>R$ 25,000</b>!',
@@ -1709,7 +1852,7 @@
     let cloudUnsubscribe = null;
     let cloudReady = false;
     let isApplyingRemote = false;
-    const STORAGE_KEY = 'arneiroz_monopoly_retro_v9';
+    const STORAGE_KEY = 'arneiroz_monopoly_retro_v10';
 
     function updateSyncBadge(text, ok = false) {
       const pill = document.getElementById('syncStatusPill');
@@ -1835,25 +1978,54 @@
       return true;
     }
 
-    function renderAvatarContent(player) {
+    function renderStandeeAvatar(player, sizeClass = 'board') {
+      const name = player ? player.name : '?';
+      const color = player ? player.color : '#F6C945';
       if (player && player.avatarUrl) {
-        return `<img src="${player.avatarUrl}" alt="${player.name}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;display:block;" onerror="this.style.display='none';this.parentElement.textContent='${getInitials(player.name)}';" />`;
+        if (sizeClass === 'sidebar') {
+          return `<img src="${player.avatarUrl}" alt="${name}" onerror="this.outerHTML='<span class=\\'pawn-standee-fallback\\' style=\\'background:${color};\\'>${getInitials(name)}</span>';" />`;
+        }
+        return `<img src="${player.avatarUrl}" alt="${name}" onerror="this.outerHTML='<span class=\\'pawn-standee-fallback\\' style=\\'background:${color};\\'>${getInitials(name)}</span>';" /><span class="pawn-standee-tag" style="background:${color};"></span>`;
       }
-      return getInitials(player ? player.name : '?');
+      return `<span class="pawn-standee-fallback" style="background:${color};">${getInitials(name)}</span>`;
     }
 
-    function compressImageToDataUrl(file, maxSize = 128) {
+    function openAvatarModal(playerId) {
+      const p = players.find(pl => Number(pl.id) === Number(playerId));
+      if (!p) return;
+      const canSeeBalance = currentRole === 'admin' || p.id === activeViewerPlayerId;
+      const ownedCount = Object.values(ownership).filter(o => o.ownerId === p.id).length;
+      const space = BOARD_SPACES[p.pos] || BOARD_SPACES[0];
+      document.getElementById('avatarModalName').textContent = p.name;
+      document.getElementById('avatarModalBody').innerHTML = `
+        ${p.avatarUrl
+          ? `<img src="${p.avatarUrl}" alt="${p.name}" class="avatar-showcase-img" />`
+          : `<div class="avatar-circle" style="width:96px;height:96px;font-size:2rem;background:${p.color};margin:0 auto 12px;">${getInitials(p.name)}</div>`
+        }
+        <div class="cozy-card-sm" style="padding:10px 12px;text-align:left;font-size:0.84rem;font-weight:600;">
+          <div class="deed-row"><span>Casa atual</span><b>${getSpaceName(space)} (#${p.pos})</b></div>
+          <div class="deed-row"><span>Saldo</span><b>${p.bankrupt ? 'R$ 0' : (canSeeBalance ? formatMoney(p.money) : '🔒 Privado')}</b></div>
+          <div class="deed-row"><span>Bairros</span><b>${ownedCount}</b></div>
+          <div class="deed-row"><span>Status</span><b>${p.bankrupt ? '💀 Faliu' : (p.inJail ? `🚓 Preso (${p.jailTurns} rod.)` : '✅ Em jogo')}</b></div>
+        </div>
+        <button class="cozy-btn btn-butter" style="width:100%;margin-top:12px;" onclick="closeModal('avatarModal')">Fechar</button>
+      `;
+      document.getElementById('avatarModal').classList.remove('hidden');
+    }
+
+    function compressImageToDataUrl(file, maxSize = 240) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
             const canvas = document.createElement('canvas');
-            canvas.width = maxSize; canvas.height = maxSize;
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext('2d');
-            const minSide = Math.min(img.width, img.height);
-            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, maxSize, maxSize);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/png'));
           };
           img.onerror = reject; img.src = ev.target.result;
         };
@@ -1867,16 +2039,16 @@
       try {
         const p = players.find(pl => Number(pl.id) === Number(playerId));
         if (!p) return;
-        p.avatarUrl = await compressImageToDataUrl(file, 128);
+        p.avatarUrl = await compressImageToDataUrl(file, 240);
         saveRoomState(); renderBoard(); renderPlayers();
-        showToast(`📸 Foto de ${p.name} atualizada!`);
+        showToast(`📸 Avatar de ${p.name} atualizado!`);
       } catch (e) { showToast('⚠️ Não foi possível carregar essa imagem.'); }
     }
 
     async function handleSetupAvatarUpload(idx, inputEl) {
       const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file || !setupDraft[idx]) return;
-      try { setupDraft[idx].avatarUrl = await compressImageToDataUrl(file, 128); renderSetupList(); showToast('📸 Foto adicionada!'); }
+      try { setupDraft[idx].avatarUrl = await compressImageToDataUrl(file, 240); renderSetupList(); showToast('📸 Avatar adicionado!'); }
       catch (e) { showToast('⚠️ Erro ao carregar imagem.'); }
     }
 
@@ -1895,18 +2067,21 @@
       avatarsUnlocked = true;
       if (err) err.classList.add('hidden');
       if (input) input.value = '';
+      renderSetupList();
       syncAvatarGateUI();
       showToast('🔓 Avatares liberados!');
     }
 
     function lockAvatars() {
       avatarsUnlocked = false;
+      renderSetupList();
       syncAvatarGateUI();
       showToast('🔒 Avatares travados novamente.');
     }
 
     function selectSetupAvatarSlot(idx) {
       activeSetupAvatarSlot = idx;
+      renderSetupList();
       syncAvatarGateUI();
     }
 
@@ -2063,9 +2238,9 @@
         const pawnsHere = players.filter(p => p.pos === space.id);
         if (pawnsHere.length) {
           inner += `<div class="tile-pawns">${pawnsHere.map(p => `
-            <span class="pawn ${p.id === hopPlayerId ? 'pawn-hop' : ''}" style="background:${p.color}; overflow:hidden; padding:0;" title="${p.name}">
-              ${renderAvatarContent(p)}
-            </span>
+            <button type="button" class="pawn-standee ${p.id === hopPlayerId ? 'pawn-hop' : ''}" onclick="event.stopPropagation(); openAvatarModal(${p.id});" title="Ver avatar de ${p.name}">
+              ${renderStandeeAvatar(p, 'board')}
+            </button>
           `).join('')}</div>`;
         }
         tile.innerHTML = inner;
@@ -2089,7 +2264,9 @@
         return `
           <div class="player-row ${isCurrent ? 'is-active' : ''}" style="${p.bankrupt ? 'opacity: 0.55; filter: grayscale(0.6);' : ''}">
             <div class="flex-row" style="min-width: 0;">
-              <div class="avatar-circle" style="background:${p.color}; overflow:hidden; padding:0;">${renderAvatarContent(p)}</div>
+              <button type="button" class="avatar-standee-btn" onclick="openAvatarModal(${p.id})" title="Ver avatar de ${p.name}">
+                ${renderStandeeAvatar(p, 'sidebar')}
+              </button>
               <div style="min-width: 0;">
                 <div style="font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   ${p.name} ${p.bankrupt ? '💀' : (p.inJail ? '🚓' : '')}
@@ -2114,7 +2291,9 @@
       const badge = document.getElementById('activeTurnBadge');
       if (active && badge) {
         badge.innerHTML = `
-          <span class="pawn" style="background:${active.color}; overflow:hidden; padding:0;">${renderAvatarContent(active)}</span>
+          <button type="button" class="avatar-standee-btn" style="height:44px;min-width:34px;" onclick="openAvatarModal(${active.id})" title="Ver avatar de ${active.name}">
+            ${renderStandeeAvatar(active, 'sidebar')}
+          </button>
           <span>${t('turnOf')} <b>${active.name}</b></span>
         `;
       }
@@ -2169,7 +2348,9 @@
             ${players.map(p => `
               <div class="flex-between" style="background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px; font-size: 0.78rem;">
                 <div class="flex-row" style="min-width: 0;">
-                  <span class="avatar-circle" style="width: 26px; height: 26px; font-size: 0.62rem; background:${p.color}; overflow:hidden; padding:0;">${renderAvatarContent(p)}</span>
+                  <button type="button" class="avatar-standee-btn" style="height:28px;min-width:22px;" onclick="openAvatarModal(${p.id})" title="Ver avatar de ${p.name}">
+                    ${renderStandeeAvatar(p, 'sidebar')}
+                  </button>
                   <span style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.name}</span>
                 </div>
                 <div class="flex-row" style="gap: 4px; flex-shrink: 0;">
@@ -2507,7 +2688,9 @@
         <div class="player-row ${idx === 0 && !p.bankrupt ? 'is-active' : ''}" style="margin-bottom: 6px; ${p.bankrupt ? 'opacity: 0.55;' : ''}">
           <div class="flex-row">
             <span style="font-size: 1.2rem; width: 24px; text-align: center;">${p.bankrupt ? '💀' : (medals[idx] || (idx + 1) + 'º')}</span>
-            <div class="avatar-circle" style="background:${p.color}; width: 30px; height: 30px; font-size: 0.7rem; overflow:hidden; padding:0;">${renderAvatarContent(p)}</div>
+            <button type="button" class="avatar-standee-btn" style="height:34px;min-width:26px;" onclick="closeModal('actionModal'); openAvatarModal(${p.id});" title="Ver avatar de ${p.name}">
+              ${renderStandeeAvatar(p, 'sidebar')}
+            </button>
             <div>
               <div style="font-weight: 700;">${p.name}</div>
               <div style="font-size: 0.7rem; font-weight: 600; color: var(--ink-muted);">${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}</div>
@@ -2864,11 +3047,11 @@
       document.getElementById('setupPlayersList').innerHTML = setupDraft.map((p, i) => {
         const isTarget = activeSetupAvatarSlot === i;
         const avatarPreview = (avatarsUnlocked && p.avatarUrl)
-          ? `<img src="${p.avatarUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;" />`
-          : (avatarsUnlocked ? getInitials(p.name) : '🔒');
+          ? `<img src="${p.avatarUrl}" style="height:100%;width:auto;max-width:44px;object-fit:contain;object-position:bottom center;" />`
+          : `<span class="pawn-standee-fallback" style="background:${p.color};">${avatarsUnlocked ? getInitials(p.name) : '🔒'}</span>`;
         return `
           <div class="flex-row" style="${isTarget ? 'background: var(--butter-soft); padding: 6px 8px; border-radius: 12px; border: 2px solid var(--border); color: #1E1B18;' : ''}">
-            <button type="button" class="avatar-circle" style="background:${p.color}; width: 38px; height: 38px; overflow:hidden; padding:0; cursor:pointer;" onclick="selectSetupAvatarSlot(${i})" title="Selecionar este jogador para trocar avatar">${avatarPreview}</button>
+            <button type="button" class="avatar-standee-btn" style="height:40px;min-width:34px;" onclick="selectSetupAvatarSlot(${i})" title="Selecionar este jogador para trocar avatar">${avatarPreview}</button>
             <input class="field-input" value="${p.name}" oninput="setupDraft[${i}].name=this.value; if(activeSetupAvatarSlot===${i}) syncAvatarGateUI();" placeholder="Nome do jogador ${i + 1}" />
             <label class="cozy-btn btn-sky" style="padding: 6px 10px; font-size: 0.72rem; flex-shrink:0;">📸<input type="file" accept="image/*" style="display:none;" onchange="handleSetupAvatarUpload(${i}, this)" /></label>
           </div>
@@ -2947,7 +3130,10 @@
         </button>
         ${players.map(p => `
           <button class="player-row ${currentRole === 'player' && activeViewerPlayerId === p.id ? 'is-active' : ''}" style="width: 100%; cursor: pointer; text-align: left;" onclick="switchToProfile('player', ${p.id})">
-            <div class="flex-row"><div class="avatar-circle" style="background:${p.color}; width: 34px; height: 34px; overflow:hidden; padding:0;">${renderAvatarContent(p)}</div><div><div style="font-weight: 700;">${p.name}</div><div style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Código: ${p.accessCode}</div></div></div>
+            <div class="flex-row">
+              <span class="avatar-standee-btn" style="height:36px;min-width:28px;">${renderStandeeAvatar(p, 'sidebar')}</span>
+              <div><div style="font-weight: 700;">${p.name}</div><div style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Código: ${p.accessCode}</div></div>
+            </div>
             ${currentRole === 'player' && activeViewerPlayerId === p.id ? '<span class="pill-tag" style="background: var(--lilac); color: #FFFFFF;">Ativo</span>' : ''}
           </button>
         `).join('')}
