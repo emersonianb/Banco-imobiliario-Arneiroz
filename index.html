@@ -1948,12 +1948,12 @@
 
     /* STATE */
     let setupDraft = [
-      { name: 'Emerson', color: PAWN_COLORS[0], avatarUrl: PRESET_AVATARS[0].url },
-      { name: 'Bia', color: PAWN_COLORS[1], avatarUrl: PRESET_AVATARS[1].url },
-      { name: 'Clara', color: PAWN_COLORS[2], avatarUrl: PRESET_AVATARS[2].url },
-      { name: 'Alicia', color: PAWN_COLORS[3], avatarUrl: PRESET_AVATARS[3].url },
-      { name: 'Pai', color: PAWN_COLORS[4], avatarUrl: PRESET_AVATARS[4].url },
-      { name: 'Pedro', color: PAWN_COLORS[5], avatarUrl: PRESET_AVATARS[5].url }
+      { name: 'Emerson', color: PAWN_COLORS[0], avatarUrl: '' },
+      { name: 'Bia', color: PAWN_COLORS[1], avatarUrl: '' },
+      { name: 'Clara', color: PAWN_COLORS[2], avatarUrl: '' },
+      { name: 'Alicia', color: PAWN_COLORS[3], avatarUrl: '' },
+      { name: 'Pai', color: PAWN_COLORS[4], avatarUrl: '' },
+      { name: 'Pedro', color: PAWN_COLORS[5], avatarUrl: '' }
     ];
     let players = [];
     let ownership = {};
@@ -2116,7 +2116,7 @@
       players = Array.isArray(data.players) ? data.players.map(p => ({
         ...p, id: Number(p.id), money: Number(p.money), debt: Number(p.debt) || 0,
         pos: Number(p.pos) || 0, jailTurns: Number(p.jailTurns) || 0, bankrupt: Boolean(p.bankrupt),
-        avatarUrl: p.avatarUrl || (PRESET_AVATARS[(Number(p.id) - 1) % PRESET_AVATARS.length]?.url || '')
+        avatarUrl: p.avatarUrl || ''
       })) : players;
       ownership = normalizeOwnership(data.ownership || {});
       currentPlayerIndex = Number(data.currentPlayerIndex) || 0;
@@ -2233,6 +2233,10 @@
         return;
       }
       avatarsUnlocked = true;
+      setupDraft = setupDraft.map((p, i) => ({
+        ...p,
+        avatarUrl: p.avatarUrl || (PRESET_AVATARS[i % PRESET_AVATARS.length]?.url || '')
+      }));
       if (err) err.classList.add('hidden');
       if (input) input.value = '';
       renderSetupList();
@@ -2242,6 +2246,7 @@
 
     function lockAvatars() {
       avatarsUnlocked = false;
+      setupDraft = setupDraft.map(p => ({ ...p, avatarUrl: '' }));
       renderSetupList();
       syncAvatarGateUI();
       showToast('🔒 Avatares travados novamente.');
@@ -3235,7 +3240,7 @@
       setupDraft.push({
         name: `Amigo ${idx + 1}`,
         color: PAWN_COLORS[idx % PAWN_COLORS.length],
-        avatarUrl: PRESET_AVATARS[idx % PRESET_AVATARS.length].url
+        avatarUrl: avatarsUnlocked ? (PRESET_AVATARS[idx % PRESET_AVATARS.length]?.url || '') : ''
       });
       renderSetupList();
       syncAvatarGateUI();
@@ -3252,7 +3257,7 @@
       if (!roomCode) roomCode = generateRoomCode();
       players = setupDraft.map((p, i) => ({
         id: i + 1, name: (p.name || `Jogador ${i + 1}`).trim(), color: p.color,
-        avatarUrl: p.avatarUrl || PRESET_AVATARS[i % PRESET_AVATARS.length].url,
+        avatarUrl: avatarsUnlocked ? (p.avatarUrl || '') : '',
         accessCode: generateAccessCode(), money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
       }));
       ownership = {}; currentPlayerIndex = 0; hasRolledThisTurn = false;
@@ -3338,7 +3343,7 @@
       } else {
         players = setupDraft.map((p, i) => ({
           id: i + 1, name: p.name, color: p.color,
-          avatarUrl: p.avatarUrl || PRESET_AVATARS[i % PRESET_AVATARS.length].url,
+          avatarUrl: avatarsUnlocked ? (p.avatarUrl || '') : '',
           accessCode: generateAccessCode(), money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
         }));
         roomCode = generateRoomCode();
