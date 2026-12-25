@@ -1339,6 +1339,26 @@
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('setupModal')">✕</button>
       </div>
 
+      <!-- SELETOR DE MODO DE JOGO -->
+      <div class="cozy-card-sm" style="padding: 12px 14px; margin-bottom: 12px; background: var(--surface-alt);">
+        <div class="flex-between flex-wrap" style="gap: 8px;">
+          <div>
+            <div style="font-weight: 700; font-size: 0.9rem;">🎮 Modo de Jogo</div>
+            <div id="gameModeDesc" style="font-size: 0.74rem; font-weight: 600; color: var(--ink-muted);">
+              Normal: início com R$ 500.000
+            </div>
+          </div>
+          <div class="flex-row" style="gap: 6px;">
+            <button type="button" id="modeNormalBtn" class="cozy-btn btn-butter" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setGameMode('normal')">
+              🏡 Normal
+            </button>
+            <button type="button" id="modeFastBtn" class="cozy-btn btn-cream" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setGameMode('fast')">
+              ⚡ Modo Rápido
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- SELETOR DE CONDIÇÃO DE VITÓRIA -->
       <div class="cozy-card-sm" style="padding: 12px 14px; margin-bottom: 12px; background: var(--surface-alt);">
         <div class="flex-between flex-wrap" style="gap: 8px;">
@@ -1500,7 +1520,7 @@
       { label: 'Valney', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Pai.png' },
       { label: 'Pedro', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Pedro.png' },
       { label: 'Walleska', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Walleska.png' },
-      { label: 'Vanderlênia', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Mae.png' },
+      { label: 'Vanderlenia', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Mae.png' },
       { label: 'Joao', url: 'https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Joao.png' }
     ];
 
