@@ -176,17 +176,28 @@
     .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: var(--butter);
-      border: 3px solid var(--border);
+      width: auto;
+      height: 76px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
-      box-shadow: var(--shadow-sm);
+      font-size: 2.2rem;
       transform: rotate(-3deg);
+      overflow: visible;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      height: 100%;
+      width: auto;
+      max-width: 90px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0px 4px 3px rgba(30, 27, 24, 0.45));
     }
 
     .brand-title {
@@ -278,7 +289,7 @@
     }
 
     .tile:hover {
-      transform: scale(1.04) rotate(-0.6deg);
+      transform: scale(1.03);
       z-index: 25;
       box-shadow: 4px 4px 0px var(--border);
     }
@@ -349,7 +360,6 @@
       height: 11px;
       border-radius: 999px;
       border: 2px solid #1E1B18;
-      z-index: 12;
     }
 
     .tile-buildings {
@@ -360,14 +370,14 @@
       line-height: 1;
     }
 
-    /* AVATARES EM PÉ NO TABULEIRO (PROPORÇÃO ADAPTATIVA POR QUANTIDADE) */
     .tile-pawns {
       position: absolute;
-      inset: 14px 2px 2px;
-      display: grid;
-      align-items: end;
-      justify-items: center;
-      gap: 2px;
+      inset: 12px 2px 2px 2px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1px;
       padding: 0;
       pointer-events: none;
       z-index: 10;
@@ -375,113 +385,41 @@
     }
 
     .tile-corner .tile-pawns {
-      inset: 3px 2px 2px;
-    }
-
-    .tile-pawns[data-count="1"] {
-      grid-template-columns: 1fr;
-      grid-template-rows: 1fr;
-      place-items: end center;
-    }
-    .tile-pawns[data-count="1"] .pawn-standee {
-      width: 78%;
-      height: 82%;
-    }
-
-    .tile-pawns[data-count="2"] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: 1fr;
-      place-items: end center;
-    }
-    .tile-pawns[data-count="2"] .pawn-standee {
-      width: 92%;
-      height: 68%;
-    }
-
-    .tile-pawns[data-count="3"] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      place-items: end center;
-    }
-    .tile-pawns[data-count="3"] .pawn-standee {
-      width: 88%;
-      height: 88%;
-    }
-    .tile-pawns[data-count="3"] .pawn-standee:nth-child(3) {
-      grid-column: 1 / -1;
-      width: 46%;
-      height: 90%;
-    }
-
-    .tile-pawns[data-count="4"] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      place-items: end center;
-    }
-    .tile-pawns[data-count="4"] .pawn-standee {
-      width: 86%;
-      height: 86%;
-    }
-
-    .tile-pawns[data-count="5"],
-    .tile-pawns[data-count="6"] {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      place-items: end center;
-    }
-    .tile-pawns[data-count="5"] .pawn-standee,
-    .tile-pawns[data-count="6"] .pawn-standee {
-      width: 90%;
-      height: 82%;
-    }
-
-    .tile-pawns[data-count="7"],
-    .tile-pawns[data-count="8"],
-    .tile-pawns[data-count="many"] {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      place-items: end center;
-    }
-    .tile-pawns[data-count="7"] .pawn-standee,
-    .tile-pawns[data-count="8"] .pawn-standee,
-    .tile-pawns[data-count="many"] .pawn-standee {
-      width: 94%;
-      height: 78%;
+      inset: 2px;
     }
 
     .pawn-standee {
       pointer-events: auto;
       position: relative;
-      width: 100%;
-      height: 100%;
+      flex: 1 1 0;
       min-width: 0;
-      min-height: 0;
+      height: 88%;
+      max-height: 100%;
+      max-width: 96%;
       padding: 0;
       border: none;
       background: transparent;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: flex-end;
       justify-content: center;
       margin: 0;
-      overflow: hidden;
-      filter: drop-shadow(0px 2px 2px rgba(30, 27, 24, 0.6));
+      filter: drop-shadow(0px 3px 2px rgba(30, 27, 24, 0.65));
       transition: transform 0.14s ease, filter 0.14s ease;
     }
 
     .pawn-standee:hover {
-      transform: translateY(-2px) scale(1.06);
+      transform: translateY(-2px) scale(1.08);
       z-index: 35;
-      filter: drop-shadow(0px 4px 3px rgba(30, 27, 24, 0.8));
+      filter: drop-shadow(0px 5px 4px rgba(30, 27, 24, 0.8));
     }
 
     .pawn-standee img {
-      width: 100%;
       height: 100%;
+      width: auto;
       max-width: 100%;
-      max-height: 100%;
       object-fit: contain;
-      object-position: center bottom;
+      object-position: bottom center;
       display: block;
     }
 
@@ -1016,7 +954,7 @@
     @media (max-width: 640px) {
       .app-shell { padding: 8px 8px 24px; }
       .top-header { gap: 8px; margin-bottom: 10px; padding-bottom: 10px; }
-      .brand-icon { width: 40px; height: 40px; font-size: 1.3rem; border-radius: 10px; }
+      .brand-icon { width: auto; height: 56px; font-size: 1.6rem; }
       .brand-title { font-size: 1.12rem; }
       .brand-sub { font-size: 0.7rem; }
       .header-actions { width: 100%; gap: 6px; }
@@ -1098,7 +1036,13 @@
     <!-- TOP HEADER -->
     <header class="top-header">
       <div class="brand">
-        <div class="brand-icon">🏡</div>
+        <div class="brand-icon">
+          <img
+            src="https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Emerson-Traje.png"
+            alt="Mascote Banco Imobiliário de Arneiroz"
+            onerror="this.parentElement.textContent='🏡';"
+          />
+        </div>
         <div>
           <h1 class="brand-title">Banco Imobiliário de Arneiroz</h1>
           <p id="roleSubtitle" class="brand-sub">Edição Retrô Anos 60 • 32 Casas</p>
@@ -1108,6 +1052,9 @@
       <div class="header-actions">
         <span id="roomBadge" class="room-badge hidden">
           Sala: <span id="headerRoomCode">-</span>
+        </span>
+        <span id="timerBadge" class="room-badge hidden" style="background: var(--coral); color: #FFFDF5;">
+          ⏱️ <span id="timerDisplay">30:00</span>
         </span>
         <button id="toggleMoneyModeBtn" class="cozy-btn btn-sage" onclick="toggleMoneyMode()">
           <span>💳</span> <span id="moneyModeLabel">Banco Digital</span>
@@ -1288,7 +1235,13 @@
   <div id="accessModal" class="modal-backdrop">
     <div class="cozy-card modal-box" style="max-width: 720px;">
       <div style="text-align: center; margin-bottom: 18px;">
-        <div class="brand-icon" style="margin: 0 auto 10px; width: 64px; height: 64px; font-size: 2.1rem;">🏡</div>
+        <div class="brand-icon" style="margin: 0 auto 10px; height: 112px; font-size: 2.5rem;">
+          <img
+            src="https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Emerson-Traje.png"
+            alt="Mascote Banco Imobiliário de Arneiroz"
+            onerror="this.parentElement.textContent='🏡';"
+          />
+        </div>
         <span class="pill-tag" style="background: var(--sage-strong); color: #FFFFFF; display: inline-block; margin-bottom: 6px;">
           Edição Retrô Anos 60 • Acesso por Perfil
         </span>
@@ -1383,6 +1336,59 @@
           <p style="font-size: 0.78rem; font-weight: 600; color: var(--ink-muted);">De 2 a 8 amigos. Escolha ou edite os avatares protegidos por senha.</p>
         </div>
         <button class="cozy-btn btn-coral close-btn" onclick="closeModal('setupModal')">✕</button>
+      </div>
+
+      <!-- SELETOR DE MODO DE JOGO -->
+      <div class="cozy-card-sm" style="padding: 12px 14px; margin-bottom: 12px; background: var(--surface-alt);">
+        <div class="flex-between flex-wrap" style="gap: 8px;">
+          <div>
+            <div style="font-weight: 700; font-size: 0.9rem;">🎮 Modo de Jogo</div>
+            <div id="gameModeDesc" style="font-size: 0.74rem; font-weight: 600; color: var(--ink-muted);">
+              Normal: início com R$ 500.000
+            </div>
+          </div>
+          <div class="flex-row" style="gap: 6px;">
+            <button type="button" id="modeNormalBtn" class="cozy-btn btn-butter" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setGameMode('normal')">
+              🏡 Normal
+            </button>
+            <button type="button" id="modeFastBtn" class="cozy-btn btn-cream" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setGameMode('fast')">
+              ⚡ Modo Rápido
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SELETOR DE CONDIÇÃO DE VITÓRIA -->
+      <div class="cozy-card-sm" style="padding: 12px 14px; margin-bottom: 12px; background: var(--surface-alt);">
+        <div class="flex-between flex-wrap" style="gap: 8px;">
+          <div>
+            <div style="font-weight: 700; font-size: 0.9rem;">🏆 Como Ganhar</div>
+            <div id="winModeDesc" style="font-size: 0.74rem; font-weight: 600; color: var(--ink-muted);">
+              Normal: ganha quem não falir (último sobrevivente).
+            </div>
+          </div>
+          <div class="flex-row flex-wrap" style="gap: 6px;">
+            <button type="button" id="winSurvivalBtn" class="cozy-btn btn-butter" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setWinMode('survival')">
+              💪 Não Falir
+            </button>
+            <button type="button" id="winTimerBtn" class="cozy-btn btn-cream" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setWinMode('timer')">
+              ⏱️ Por Tempo
+            </button>
+          </div>
+        </div>
+        <div id="winTimerConfig" class="hidden" style="margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--border);">
+          <div class="flex-row flex-wrap" style="gap: 8px;">
+            <label for="winTimerMinutes" style="font-size: 0.8rem; font-weight: 700;">Tempo de jogo (minutos):</label>
+            <select id="winTimerMinutes" class="field-select" style="width: auto; padding: 6px 10px;" onchange="setWinTimerMinutes(this.value)">
+              <option value="15">15 min</option>
+              <option value="30" selected>30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">60 min (1h)</option>
+              <option value="90">90 min (1h30)</option>
+              <option value="120">120 min (2h)</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <!-- SELETOR DE AVATARES BLOQUEADO POR SENHA -->
@@ -1964,6 +1970,12 @@
     let isRolling = false;
     let digitalMoney = true;
     let manualDiceMode = false;
+    let gameMode = 'normal';
+    let winMode = 'survival';
+    let winTimerMinutes = 30;
+    let gameEndsAt = null;
+    let timerIntervalId = null;
+    let timerEndedAnnounced = false;
     let roomCode = '';
     let currentRole = 'admin';
     let activeViewerPlayerId = null;
@@ -2100,6 +2112,7 @@
         const payload = {
           roomCode, stateVersion, players, ownership: normalizeOwnership(ownership),
           currentPlayerIndex, hasRolledThisTurn, digitalMoney, manualDiceMode,
+          gameMode, winMode, winTimerMinutes, gameEndsAt,
           currentRole, activeViewerPlayerId, screenMode: 'board', lastDie1, lastDie2,
           lastDiceEvent, sharedChanceCard, sharedActionEvent, sharedDismissEventId, chanceDeckIds, logs, updatedAt: Date.now()
         };
@@ -2140,6 +2153,11 @@
       hasRolledThisTurn = Boolean(data.hasRolledThisTurn);
       if (typeof data.digitalMoney === 'boolean') digitalMoney = data.digitalMoney;
       if (typeof data.manualDiceMode === 'boolean') manualDiceMode = data.manualDiceMode;
+      if (data.gameMode === 'fast' || data.gameMode === 'normal') gameMode = data.gameMode;
+      if (data.winMode === 'timer' || data.winMode === 'survival') winMode = data.winMode;
+      if (Number(data.winTimerMinutes) > 0) winTimerMinutes = Number(data.winTimerMinutes);
+      gameEndsAt = data.gameEndsAt ? Number(data.gameEndsAt) : null;
+      syncGameTimerLoop();
       if (typeof data.lastDie1 === 'number') lastDie1 = data.lastDie1;
       if (typeof data.lastDie2 === 'number') lastDie2 = data.lastDie2;
       if (data.lastDiceEvent) { lastDiceEvent = data.lastDiceEvent; if (lastSeenDiceEventId === 0) lastSeenDiceEventId = Number(data.lastDiceEvent.id) || 0; }
@@ -3258,9 +3276,111 @@
 
     function openSetupModal() {
       activeSetupAvatarSlot = 0;
+      updateGameModeUI();
+      updateWinModeUI();
       renderSetupList();
       syncAvatarGateUI();
       document.getElementById('setupModal').classList.remove('hidden');
+    }
+    function setGameMode(mode) {
+      gameMode = mode === 'fast' ? 'fast' : 'normal';
+      updateGameModeUI();
+    }
+    function updateGameModeUI() {
+      const normalBtn = document.getElementById('modeNormalBtn');
+      const fastBtn = document.getElementById('modeFastBtn');
+      const desc = document.getElementById('gameModeDesc');
+      if (normalBtn) normalBtn.className = gameMode === 'normal' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      if (fastBtn) fastBtn.className = gameMode === 'fast' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      if (desc) {
+        desc.textContent = gameMode === 'fast'
+          ? 'Modo Rápido: início com R$ 150.000 para partidas mais curtas.'
+          : 'Normal: início com R$ 500.000.';
+      }
+    }
+    function setWinMode(mode) {
+      winMode = mode === 'timer' ? 'timer' : 'survival';
+      updateWinModeUI();
+    }
+    function setWinTimerMinutes(mins) {
+      winTimerMinutes = Math.max(1, Number(mins) || 30);
+    }
+    function updateWinModeUI() {
+      const survivalBtn = document.getElementById('winSurvivalBtn');
+      const timerBtn = document.getElementById('winTimerBtn');
+      const desc = document.getElementById('winModeDesc');
+      const cfg = document.getElementById('winTimerConfig');
+      const sel = document.getElementById('winTimerMinutes');
+      if (survivalBtn) survivalBtn.className = winMode === 'survival' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      if (timerBtn) timerBtn.className = winMode === 'timer' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      if (cfg) cfg.classList.toggle('hidden', winMode !== 'timer');
+      if (sel) sel.value = String(winTimerMinutes);
+      if (desc) {
+        desc.textContent = winMode === 'timer'
+          ? 'Por Tempo: quando o cronômetro zerar, ganha quem tiver o maior patrimônio!'
+          : 'Normal: ganha quem não falir (último sobrevivente).';
+      }
+    }
+    function formatRemainingTime(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+    function syncGameTimerLoop() {
+      if (timerIntervalId) { clearInterval(timerIntervalId); timerIntervalId = null; }
+      const badge = document.getElementById('timerBadge');
+      const display = document.getElementById('timerDisplay');
+      if (winMode !== 'timer' || !gameEndsAt) {
+        if (badge) badge.classList.add('hidden');
+        return;
+      }
+      if (badge) badge.classList.remove('hidden');
+      const tick = () => {
+        const rem = gameEndsAt - Date.now();
+        if (display) display.textContent = formatRemainingTime(rem);
+        if (rem <= 0) {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
+          if (!timerEndedAnnounced && players.length) {
+            timerEndedAnnounced = true;
+            finishGameByTimer();
+          }
+        }
+      };
+      tick();
+      timerIntervalId = setInterval(tick, 1000);
+    }
+    function finishGameByTimer() {
+      const alive = players.filter(p => !p.bankrupt);
+      const pool = alive.length ? alive : players;
+      const ranked = [...pool].sort((a, b) => getPlayerNetWorth(b) - getPlayerNetWorth(a));
+      const winner = ranked[0];
+      if (!winner) return;
+      const worth = getPlayerNetWorth(winner);
+      addLog(`⏱️ Tempo esgotado! 🏆 <b>${winner.name}</b> venceu com patrimônio de <b>${formatMoney(worth)}</b>!`);
+      saveRoomState();
+      showActionModal(
+        '⏱️ Tempo Esgotado! Temos um(a) Campeão(ã)!',
+        `<div style="text-align:center;"><div style="font-size: 2.8rem; margin-bottom: 6px;">🏆⏱️🎉</div><div style="font-size: 1.4rem; font-weight:700; margin-bottom: 6px;"><b>${winner.name}</b> venceu pelo maior patrimônio!</div><p style="font-size: 0.9rem;">Patrimônio final: <b>${formatMoney(worth)}</b></p></div>`,
+        `<button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); openRankingModal();">🏆 Ver Ranking</button><button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`
+      );
+    }
+    function setGameMode(mode) {
+      gameMode = mode === 'fast' ? 'fast' : 'normal';
+      updateGameModeUI();
+    }
+    function updateGameModeUI() {
+      const normalBtn = document.getElementById('modeNormalBtn');
+      const fastBtn = document.getElementById('modeFastBtn');
+      const desc = document.getElementById('gameModeDesc');
+      if (normalBtn) normalBtn.className = gameMode === 'normal' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      if (fastBtn) fastBtn.className = gameMode === 'fast' ? 'cozy-btn btn-butter' : 'cozy-btn btn-cream';
+      if (desc) {
+        desc.textContent = gameMode === 'fast'
+          ? 'Modo Rápido: início com R$ 150.000 para partidas mais curtas.'
+          : 'Normal: início com R$ 500.000.';
+      }
     }
     function renderSetupList() {
       document.getElementById('setupPlayersList').innerHTML = setupDraft.map((p, i) => {
@@ -3298,19 +3418,24 @@
 
     function saveSetupAndStart() {
       if (!roomCode) roomCode = generateRoomCode();
+      const startMoney = gameMode === 'fast' ? 150000 : 500000;
+      timerEndedAnnounced = false;
+      gameEndsAt = winMode === 'timer' ? (Date.now() + winTimerMinutes * 60 * 1000) : null;
       players = setupDraft.map((p, i) => ({
         id: i + 1, name: (p.name || `Jogador ${i + 1}`).trim(), color: p.color,
         avatarUrl: avatarsUnlocked ? (p.avatarUrl || '') : '',
-        accessCode: generateAccessCode(), money: 500000, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
+        accessCode: generateAccessCode(), money: startMoney, pos: 0, inJail: false, jailTurns: 0, getOutJailCards: 0
       }));
       ownership = {}; currentPlayerIndex = 0; hasRolledThisTurn = false;
       chanceDeck = shuffle(CHANCE_CARDS); chanceDeckIds = chanceDeck.map(c => c.id);
-      logs = [t('logRoomStarted', { room: roomCode, count: players.length })];
-      saveRoomState(); closeModal('setupModal'); renderBoard(); renderPlayers(); renderLogs();
+      const modeTag = gameMode === 'fast' ? ' (⚡ Modo Rápido)' : '';
+      const winTag = winMode === 'timer' ? ` • ⏱️ ${winTimerMinutes} min` : ' • 💪 Normal';
+      logs = [t('logRoomStarted', { room: roomCode, count: players.length }) + modeTag + winTag];
+      saveRoomState(); syncGameTimerLoop(); closeModal('setupModal'); renderBoard(); renderPlayers(); renderLogs();
     }
 
     function createAdminRoom() { roomCode = generateRoomCode(); currentRole = 'admin'; activeViewerPlayerId = null; saveRoomState(); subscribeToCloudRoom(roomCode); closeModal('accessModal'); openSetupModal(); }
-    function startDemoRoomAndSwitch() { roomCode = generateRoomCode(); currentRole = 'admin'; activeViewerPlayerId = null; saveSetupAndStart(); subscribeToCloudRoom(roomCode); closeModal('accessModal'); openProfileSwitcherModal(); }
+    function startDemoRoomAndSwitch() { gameMode = 'fast'; roomCode = generateRoomCode(); currentRole = 'admin'; activeViewerPlayerId = null; saveSetupAndStart(); subscribeToCloudRoom(roomCode); closeModal('accessModal'); openProfileSwitcherModal(); }
 
     async function joinAsPlayer() {
       let rc = (document.getElementById('joinRoomInput').value || '').trim().toUpperCase();
