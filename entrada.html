@@ -84,12 +84,37 @@
       transform: rotate(-1.2deg);
     }
 
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 3vw, 28px);
+      flex-wrap: wrap;
+      margin: 16px 0 12px;
+    }
+
+    .hero-mascot {
+      height: clamp(120px, 21vw, 195px);
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0px 8px 6px rgba(0, 0, 0, 0.55));
+      transform: rotate(-4deg);
+      animation: mascotFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50%      { transform: rotate(-1deg) translateY(-8px); }
+    }
+
     .hero-title {
       font-family: var(--font-retro);
       font-size: clamp(2.4rem, 6.2vw, 4.5rem);
       font-weight: 400;
       line-height: 1.05;
-      margin: 18px 0 12px;
+      margin: 0;
       color: var(--paper);
       -webkit-text-stroke: 2px var(--outline);
       paint-order: stroke fill;
@@ -531,7 +556,14 @@
         <span>🎲</span> Noite de Jogos da Panelinha • Edição Retrô
       </div>
 
-      <h1 class="hero-title">Banco Imobiliário<br />de Arneiroz</h1>
+      <div class="hero-title-row">
+        <img
+          src="https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Emerson-Traje.png"
+          alt="Emerson Mascote Banco Imobiliário de Arneiroz"
+          class="hero-mascot"
+        />
+        <h1 class="hero-title">Banco Imobiliário<br />de Arneiroz</h1>
+      </div>
 
       <p class="hero-intro">
         Siga a trilha pelo tabuleiro! A <b>Panelinha</b> já está andando pelas casas de Arneiroz.
