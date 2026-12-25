@@ -6,26 +6,27 @@
   <title>Noite de Jogos da Panelinha • Banco Imobiliário de Arneiroz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Fredoka:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
        NOVA PALETA: NOITE DE JOGOS (VERDE-PETRÓLEO + CREME + DOURADO + CORAL)
+       ESTILO: RETRO POP (SYNE 800 + SPACE GROTESK)
        ===================================================================== */
     :root {
       --bg-deep: #1E3A34;         /* Verde-petróleo aconchegante */
       --bg-deep-2: #162B26;
       --paper: #FFF8E7;           /* Creme quente para as casas */
       --paper-2: #F3E5C3;
-      --gold: #F5B82E;            /* Dourado retrô */
-      --coral: #E05A47;           /* Coral vibrante */
-      --teal: #3B8EA5;
-      --sage: #5E9E6E;
+      --gold: #FFC567;            /* Amarelo pop da paleta retrô */
+      --coral: #FD5A46;           /* Coral vibrante */
+      --teal: #058CD7;
+      --sage: #00995E;
       --ink: #1A1614;
       --cream-text: #FFF8E7;
       --cream-muted: #D5E2DC;
       --outline: #12100E;
-      --font-retro: 'Shrikhand', 'Fraunces', cursive;
-      --font-body: 'Fredoka', system-ui, sans-serif;
+      --font-retro: 'Syne', sans-serif;
+      --font-body: 'Space Grotesk', system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -37,35 +38,82 @@
       background-color: var(--bg-deep);
       background-image:
         radial-gradient(rgba(255, 248, 231, 0.08) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 20% 10%, rgba(245, 184, 46, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 60%, rgba(224, 90, 71, 0.14), transparent 45%),
+        radial-gradient(circle at 20% 10%, rgba(255, 197, 103, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(253, 90, 70, 0.14), transparent 45%),
         linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
       background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
       color: var(--cream-text);
       font-family: var(--font-body);
       overflow-x: hidden;
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
     }
 
     /* =====================================================================
-       MOLDURA / CONTORNO EXTERNO SUTIL DO SITE
+       CONTAINER FLUIDO (OCUPA A TELA TODA NO NOTEBOOK)
        ===================================================================== */
     .page-frame {
-      max-width: 1120px;
-      margin: 18px auto 34px;
-      padding: 28px 18px 40px;
-      border: 3px solid rgba(245, 184, 46, 0.45);
-      border-radius: 32px;
-      background: rgba(22, 43, 38, 0.45);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), inset 0 0 0 6px rgba(255, 248, 231, 0.05);
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 48px) 32px;
       position: relative;
     }
 
+    .snap-section {
+      min-height: 100vh;
+      min-height: 100svh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding: 20px 0;
+    }
+
     /* =====================================================================
-       HEADER COM NOVO CONTRASTE (SEM CAIXAS PESADAS)
+       MÓDULO 1: CAPA EM TELA CHEIA (SÓ NOME + ÍCONE)
        ===================================================================== */
     .hero-header {
       text-align: center;
-      padding: 12px 12px 26px;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 12px 44px;
+    }
+
+    /* =====================================================================
+       MÓDULO 1: CAPA EM TELA CHEIA (SÓ NOME + ÍCONE)
+       ===================================================================== */
+    .hero-header {
+      text-align: center;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 12px 56px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--cream-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.9;
+      animation: bounceHint 1.8s ease-in-out infinite;
+    }
+    .scroll-hint span:last-child {
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+    @keyframes bounceHint {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 7px); }
     }
 
     .top-badge {
@@ -88,9 +136,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(12px, 3vw, 28px);
+      gap: clamp(10px, 2.2vw, 20px);
       flex-wrap: wrap;
-      margin: 16px 0 12px;
+      margin: 8px 0 6px;
     }
 
     .hero-mascot {
@@ -111,14 +159,16 @@
 
     .hero-title {
       font-family: var(--font-retro);
-      font-size: clamp(2.4rem, 6.2vw, 4.5rem);
-      font-weight: 400;
-      line-height: 1.05;
+      font-size: clamp(2.1rem, 5.4vw, 4.1rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
       margin: 0;
-      color: var(--paper);
-      -webkit-text-stroke: 2px var(--outline);
+      color: var(--gold);
+      -webkit-text-stroke: 2.5px var(--outline);
       paint-order: stroke fill;
-      text-shadow: 0 6px 0px var(--coral), 0 12px 24px rgba(0, 0, 0, 0.45);
+      text-shadow: 5px 5px 0px var(--outline), 9px 9px 0px var(--coral);
     }
 
     .hero-intro {
@@ -157,7 +207,7 @@
       transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
     .cta-btn:hover {
-      background: #F06D5B;
+      background: #FF6F5E;
       transform: translate(-2px, -2px);
       box-shadow: 6px 6px 0px var(--outline);
     }
@@ -172,9 +222,9 @@
     .trail-section {
       position: relative;
       width: 100%;
-      max-width: 920px;
-      margin: 18px auto 26px;
-      padding: 10px 8px;
+      max-width: 1240px;
+      margin: 8px auto 12px;
+      padding: 8px 8px;
     }
 
     /* Linha tracejada SVG conectando as casas de cima para baixo */
@@ -193,7 +243,7 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 14px;
     }
 
     /* Cada parada da trilha é posicionada em zigue-zague organizado */
@@ -201,7 +251,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       width: min(82%, 520px);
       transition: transform 0.2s ease;
     }
@@ -236,7 +286,7 @@
       justify-content: space-between;
       padding: 0 12px;
       font-size: 0.66rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink);
@@ -248,19 +298,19 @@
 
     .tile-title {
       font-family: var(--font-retro);
-      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-      font-weight: 400;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 800;
       line-height: 1.1;
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       color: var(--ink);
     }
 
     .tile-desc {
       margin: 0;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #4A4038;
-      line-height: 1.38;
+      line-height: 1.4;
     }
 
     .tile-tag {
@@ -318,20 +368,20 @@
     /* Casa final (chegada) */
     .finish-banner {
       text-align: center;
-      margin: 34px auto 8px;
+      margin: 20px auto 6px;
       max-width: 620px;
       background: var(--paper);
       color: var(--ink);
       border: 3px solid var(--outline);
       border-radius: 22px;
-      padding: 22px 20px;
+      padding: 18px 18px;
       box-shadow: 6px 6px 0px var(--outline);
     }
 
     .finish-banner h2 {
       font-family: var(--font-retro);
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      font-weight: 400;
+      font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+      font-weight: 800;
       margin: 0 0 8px;
       color: var(--ink);
     }
@@ -339,17 +389,17 @@
     .finish-banner p {
       margin: 0 0 16px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #4A4038;
     }
 
     .quick-info {
       max-width: 900px;
-      margin: 18px auto 0;
+      margin: 12px auto 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px 24px;
+      gap: 8px 20px;
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--cream-muted);
@@ -360,11 +410,30 @@
        SEÇÃO COMO JOGAR (HOW TO PLAY) + PISTA DE CORRIDA DOS PERSONAGENS
        ===================================================================== */
     .howto-section {
-      max-width: 920px;
+      width: 100%;
+      max-width: 1240px;
+      margin: 16px auto 8px;
+      padding: 18px 16px 20px;
+      background: rgba(255, 248, 231, 0.08);
+      border: 3px dashed rgba(255, 197, 103, 0.55);
+      border-radius: 26px;
+    }
+
+    .howto-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* =====================================================================
+       SEÇÃO COMO JOGAR (HOW TO PLAY) + PISTA DE CORRIDA DOS PERSONAGENS
+       ===================================================================== */
+    .howto-section {
+      width: 100%;
+      max-width: 1240px;
       margin: 34px auto 12px;
       padding: 24px 20px 26px;
       background: rgba(255, 248, 231, 0.08);
-      border: 3px dashed rgba(245, 184, 46, 0.55);
+      border: 3px dashed rgba(255, 197, 103, 0.55);
       border-radius: 26px;
     }
 
@@ -375,25 +444,28 @@
 
     .howto-header h2 {
       font-family: var(--font-retro);
-      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
-      font-weight: 400;
-      color: var(--paper);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold);
+      -webkit-text-stroke: 1.5px var(--outline);
+      paint-order: stroke fill;
       margin: 0 0 6px;
-      text-shadow: 0 3px 0px var(--outline);
+      text-shadow: 3px 3px 0px var(--outline);
     }
 
     .howto-header p {
       margin: 0;
       font-size: 0.94rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--cream-muted);
     }
 
     /* Pista animada onde os avatares correm pelas casas */
     .run-track-wrap {
       position: relative;
-      height: 112px;
-      margin: 14px 0 22px;
+      height: 104px;
+      margin: 10px 0 14px;
       border: 3px solid var(--outline);
       border-radius: 20px;
       background:
@@ -418,7 +490,7 @@
       display: flex;
       justify-content: space-around;
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #5C4E3E;
@@ -502,7 +574,7 @@
       background: var(--gold);
       color: var(--ink);
       border: 2.5px solid var(--outline);
-      font-weight: 800;
+      font-weight: 700;
       font-size: 0.9rem;
       margin-bottom: 8px;
       box-shadow: 2px 2px 0px var(--outline);
@@ -510,8 +582,8 @@
 
     .howto-card h3 {
       font-family: var(--font-retro);
-      font-size: 1.05rem;
-      font-weight: 400;
+      font-size: 1rem;
+      font-weight: 800;
       margin: 0 0 6px;
       color: var(--ink);
     }
@@ -519,16 +591,17 @@
     .howto-card p {
       margin: 0;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #4A4038;
       line-height: 1.4;
     }
 
     @media (max-width: 700px) {
       .page-frame {
-        margin: 8px;
-        padding: 18px 10px 26px;
-        border-radius: 22px;
+        padding: 0 10px 24px;
+      }
+      .snap-section {
+        padding: 28px 0;
       }
       .trail-stop {
         width: 100%;
@@ -550,8 +623,8 @@
 </head>
 <body>
   <div class="page-frame">
-    <!-- HEADER -->
-    <header class="hero-header">
+    <!-- MÓDULO 1: CAPA EM TELA CHEIA (NOME + MASCOTE) -->
+    <header id="modulo-capa" class="hero-header snap-section">
       <div class="top-badge">
         <span>🎲</span> Noite de Jogos da Panelinha • Edição Retrô
       </div>
@@ -565,25 +638,19 @@
         <h1 class="hero-title">Banco Imobiliário<br />de Arneiroz</h1>
       </div>
 
-      <p class="hero-intro">
-        Siga a trilha pelo tabuleiro! A <b>Panelinha</b> já está andando pelas casas de Arneiroz.
-        Entre na sala da TV ou jogue direto do celular com seu código secreto.
-      </p>
-
-      <div class="hero-actions">
-        <a href="index.html" class="cta-btn">
-          <span>🏁</span> Começar a Partida Agora!
-        </a>
-      </div>
+      <a href="#modulo-trilha" class="scroll-hint" aria-label="Rolar para a trilha">
+        <span>Role para baixo</span>
+        <span>↓</span>
+      </a>
     </header>
 
-    <!-- TRILHA SINUOSA DE CIMA PARA BAIXO -->
-    <section class="trail-section" aria-label="Trilha do Tabuleiro de Arneiroz">
+    <!-- MÓDULO 2: TRILHA SINUOSA COM OS AVATARES -->
+    <section id="modulo-trilha" class="trail-section snap-section" aria-label="Trilha do Tabuleiro de Arneiroz">
       <!-- Linha guia tracejada -->
       <svg class="trail-svg-bg" viewBox="0 0 800 1000" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
           d="M 180 60 C 520 120, 660 220, 610 310 C 560 400, 170 430, 190 540 C 210 650, 640 670, 600 790 C 560 890, 320 930, 400 980"
-          stroke="#F5B82E"
+          stroke="#FFC567"
           stroke-width="8"
           stroke-dasharray="18 16"
           stroke-linecap="round"
@@ -593,65 +660,67 @@
       <div id="trailList" class="trail-list"></div>
     </section>
 
-    <!-- CHEGADA / CALL TO ACTION FINAL -->
-    <section class="finish-banner">
-      <h2>Pronto para jogar a sua vez?</h2>
-      <p>Abra o tabuleiro completo com 32 casas, 19 cartas de Sorte ou Revés e sincronização em tempo real.</p>
-      <a href="index.html" class="cta-btn">
-        <span>🎮</span> Entrar no Tabuleiro
-      </a>
-    </section>
-
-    <!-- HOW TO PLAY + ANIMAÇÃO DOS PERSONAGENS CORRENDO PELAS CASAS -->
-    <section class="howto-section" aria-label="Como Jogar">
-      <div class="howto-header">
-        <h2>Como Jogar</h2>
-        <p>Veja a Panelinha correndo pelas casas e aprenda os passos em segundos!</p>
-      </div>
-
-      <!-- Pista animada -->
-      <div class="run-track-wrap" aria-hidden="true">
-        <div class="run-track-labels">
-          <span>🏁 Partida</span>
-          <span>🏡 Vilas</span>
-          <span>❓ Sorte</span>
-          <span>🌅 Barras</span>
-          <span>⛪ Matriz</span>
-          <span>🏙️ Centro</span>
+    <!-- MÓDULO 3: COMO JOGAR + CHEGADA -->
+    <section id="modulo-como-jogar" class="snap-section" aria-label="Como Jogar">
+      <div class="howto-section" style="margin-top: 0;">
+        <div class="howto-header">
+          <h2>Como Jogar</h2>
+          <p>Veja a Panelinha correndo pelas casas e aprenda os passos em segundos!</p>
         </div>
-        <div id="runTrack"></div>
+
+        <!-- Pista animada -->
+        <div class="run-track-wrap" aria-hidden="true">
+          <div class="run-track-labels">
+            <span>🏁 Partida</span>
+            <span>🏡 Vilas</span>
+            <span>❓ Sorte</span>
+            <span>🌅 Barras</span>
+            <span>⛪ Matriz</span>
+            <span>🏙️ Centro</span>
+          </div>
+          <div id="runTrack"></div>
+        </div>
+
+        <div class="howto-grid">
+          <article class="howto-card">
+            <span class="step-badge">1</span>
+            <h3>Crie a Sala</h3>
+            <p>O Admin abre na TV, configura os amigos e envia o código de 4 letras para cada um.</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-badge">2</span>
+            <h3>Jogue o Dado</h3>
+            <p>Na sua vez, use o dado virtual ou o presencial para correr pelas 32 casas de Arneiroz.</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-badge">3</span>
+            <h3>Compre e Construa</h3>
+            <p>Feche todo o grupo de uma cor para construir Casa, Comércio, Capela ou Shopping.</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-badge">4</span>
+            <h3>Negocie e Vença</h3>
+            <p>Use Sorte ou Revés, faça trocas e empréstimos. Quem tiver o maior patrimônio vence!</p>
+          </article>
+        </div>
       </div>
 
-      <div class="howto-grid">
-        <article class="howto-card">
-          <span class="step-badge">1</span>
-          <h3>Crie a Sala</h3>
-          <p>O Admin abre na TV, configura os amigos e envia o código de 4 letras para cada um.</p>
-        </article>
-        <article class="howto-card">
-          <span class="step-badge">2</span>
-          <h3>Jogue o Dado</h3>
-          <p>Na sua vez, use o dado virtual ou o presencial para correr pelas 32 casas de Arneiroz.</p>
-        </article>
-        <article class="howto-card">
-          <span class="step-badge">3</span>
-          <h3>Compre e Construa</h3>
-          <p>Feche todo o grupo de uma cor para construir Casa, Comércio, Capela ou Shopping.</p>
-        </article>
-        <article class="howto-card">
-          <span class="step-badge">4</span>
-          <h3>Negocie e Vença</h3>
-          <p>Use Sorte ou Revés, faça trocas e empréstimos. Quem tiver o maior patrimônio vence!</p>
-        </article>
+      <!-- CHEGADA / CALL TO ACTION FINAL -->
+      <div class="finish-banner">
+        <h2>Pronto para jogar a sua vez?</h2>
+        <p>Abra o tabuleiro completo com 32 casas, 19 cartas de Sorte ou Revés e sincronização em tempo real.</p>
+        <a href="index.html" class="cta-btn">
+          <span>🎮</span> Entrar no Tabuleiro
+        </a>
       </div>
+
+      <footer class="quick-info">
+        <span>📺 TV + Celulares em tempo real</span>
+        <span>🗺️ 32 Casas de Arneiroz</span>
+        <span>❓ 19 Cartas de Sorte ou Revés</span>
+        <span>🏦 Banco Digital ou Papel</span>
+      </footer>
     </section>
-
-    <footer class="quick-info">
-      <span>📺 TV + Celulares em tempo real</span>
-      <span>🗺️ 32 Casas de Arneiroz</span>
-      <span>❓ 19 Cartas de Sorte ou Revés</span>
-      <span>🏦 Banco Digital ou Papel</span>
-    </footer>
   </div>
 
   <script>
@@ -659,7 +728,7 @@
     const TRAIL_STOPS = [
       {
         pos: 'pos-left',
-        bandColor: '#F5B82E',
+        bandColor: '#FFC567',
         bandLabel: 'Casa 00 • Início',
         icon: '🏁',
         title: 'Ponto de Partida',
@@ -683,7 +752,7 @@
       },
       {
         pos: 'pos-center',
-        bandColor: '#5E9E6E',
+        bandColor: '#00995E',
         bandLabel: 'Carta Surpresa',
         icon: '❓',
         title: 'Sorte ou Revés',
@@ -695,7 +764,7 @@
       },
       {
         pos: 'pos-left',
-        bandColor: '#F2A3B8',
+        bandColor: '#FB7DA8',
         bandLabel: 'Barras • 24k',
         icon: '🌅',
         title: 'Barra do Jucá & Jordão',
@@ -707,7 +776,7 @@
       },
       {
         pos: 'pos-right',
-        bandColor: '#3B8EA5',
+        bandColor: '#058CD7',
         bandLabel: 'Casa 16 • Paz',
         icon: '⛪',
         title: 'Igreja Matriz',
@@ -719,7 +788,7 @@
       },
       {
         pos: 'pos-center',
-        bandColor: '#9C80D4',
+        bandColor: '#552CB7',
         bandLabel: 'Coração • 60k',
         icon: '🏙️',
         title: 'Labigó & Centro',
@@ -740,7 +809,7 @@
             style="--bob-delay: ${stop.delay};"
             src="${stop.avatar}"
             alt="${stop.name}"
-            onerror="this.src='https://placehold.co/96x120/F5B82E/1A1614?text=${encodeURIComponent(stop.name.slice(0,2).toUpperCase())}'"
+            onerror="this.src='https://placehold.co/96x120/FFC567/1A1614?text=${encodeURIComponent(stop.name.slice(0,2).toUpperCase())}'"
           />
           <span class="walker-pill">${stop.name}</span>
         </div>
@@ -775,7 +844,7 @@
           <img
             src="${r.avatar}"
             alt="${r.name}"
-            onerror="this.src='https://placehold.co/64x76/F5B82E/1A1614?text=${encodeURIComponent(r.name.slice(0,2).toUpperCase())}'"
+            onerror="this.src='https://placehold.co/64x76/FFC567/1A1614?text=${encodeURIComponent(r.name.slice(0,2).toUpperCase())}'"
           />
           <span class="runner-name">${r.name}</span>
         </div>
