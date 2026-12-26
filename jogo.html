@@ -1136,6 +1136,9 @@
         <button class="cozy-btn btn-butter" onclick="openRankingModal()" title="Ver ranking por patrimônio ou encerrar a partida">
           🏆 Ranking / Fim
         </button>
+        <button id="audioToggleBtn" class="cozy-btn btn-cream" onclick="toggleGameAudio()" title="Ligar ou desligar música e efeitos">
+          🔊 Som: Ligado
+        </button>
       </div>
     </header>
 
@@ -3637,5 +3640,117 @@
 
     initCloudSync();
   </script>
+  <script>
+  const GameAudio = (() => {
+    let ctx = null;
+    let enabled = true;
+    let bgmTimer = null;
+    let step = 0;
+
+    try {
+      const saved = localStorage.getItem('arneiroz_audio_enabled');
+      if (saved === '0') enabled = false;
+    } catch (_) {}
+
+    // Progressão curta estilo jogo de tabuleiro retrô (em Hz)
+    const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+
+    function ensureContext() {
+      if (!enabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function playTone(freq, duration = 0.08, type = 'triangle', gainPeak = 0.06, delay = 0) {
+      const c = ensureContext();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function click() {
+      playTone(520, 0.045, 'triangle', 0.05);
+    }
+
+    function dice() {
+      [0, 0.06, 0.12].forEach((d, i) => playTone(220 + i * 75, 0.05, 'square', 0.03, d));
+    }
+
+    function buy() {
+      playTone(523.25, 0.09, 'triangle', 0.07, 0);
+      playTone(659.25, 0.14, 'triangle', 0.07, 0.08);
+    }
+
+    function startBgm() {
+      if (!enabled || bgmTimer) return;
+      ensureContext();
+      bgmTimer = setInterval(() => {
+        if (!enabled || document.hidden) return;
+        const accessModal = document.getElementById('accessModal');
+        const onBoard = !accessModal || accessModal.classList.contains('hidden');
+        if (!onBoard) return;
+        const note = melody[step % melody.length];
+        playTone(note, 0.22, 'sine', 0.022);
+        step += 1;
+      }, 460);
+    }
+
+    function stopBgm() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function setEnabled(next) {
+      enabled = Boolean(next);
+      try { localStorage.setItem('arneiroz_audio_enabled', enabled ? '1' : '0'); } catch (_) {}
+      if (!enabled) stopBgm();
+      else startBgm();
+      syncButton();
+    }
+
+    function toggle() {
+      setEnabled(!enabled);
+      if (enabled) click();
+    }
+
+    function syncButton() {
+      const btn = document.getElementById('audioToggleBtn');
+      if (btn) btn.textContent = enabled ? '🔊 Som: Ligado' : '🔇 Som: Mudo';
+    }
+
+    return { click, dice, buy, startBgm, stopBgm, toggle, syncButton, isEnabled: () => enabled };
+  })();
+
+  function toggleGameAudio() {
+    GameAudio.toggle();
+  }
+
+  // Inicia a música no primeiro gesto do usuário e toca som leve nos botões
+  document.addEventListener('pointerdown', (e) => {
+    if (GameAudio.isEnabled()) GameAudio.startBgm();
+    if (e.target.closest('button')) GameAudio.click();
+  }, { passive: true });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    GameAudio.syncButton();
+  });
+</script>
 </body>
 </html>
