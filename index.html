@@ -50,6 +50,142 @@
     }
 
     /* =====================================================================
+       ABERTURA COM DADO 3D — MESMO TEMA DA CAPA (VERDE + AMARELO)
+       ===================================================================== */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(rgba(255, 248, 231, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 20% 10%, rgba(255, 197, 103, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(253, 90, 70, 0.16), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
+      background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 24px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #intro-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .dice-scene {
+      width: 108px;
+      height: 108px;
+      perspective: 560px;
+    }
+
+    .dice-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rollDiceIntro {
+      0%   { transform: rotateX(0deg) rotateY(0deg) translateY(-56px) scale(0.75); }
+      40%  { transform: rotateX(360deg) rotateY(270deg) translateY(0) scale(1.06); }
+      75%  { transform: rotateX(680deg) rotateY(540deg) translateY(-10px) scale(1); }
+      100% { transform: rotateX(720deg) rotateY(720deg) translateY(0) scale(1); }
+    }
+
+    .dice-face {
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      background: var(--paper);
+      border: 4px solid var(--outline);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0px var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-retro);
+      font-weight: 800;
+      font-size: 42px;
+      color: var(--coral);
+    }
+
+    .face-1 { transform: rotateY(0deg) translateZ(54px); }
+    .face-2 { transform: rotateY(90deg) translateZ(54px); }
+    .face-3 { transform: rotateY(180deg) translateZ(54px); }
+    .face-4 { transform: rotateY(-90deg) translateZ(54px); }
+    .face-5 { transform: rotateX(90deg) translateZ(54px); }
+    .face-6 { transform: rotateX(-90deg) translateZ(54px); }
+
+    .intro-title {
+      font-family: var(--font-retro);
+      font-weight: 800;
+      font-size: clamp(2.1rem, 5.4vw, 4.1rem);
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      color: var(--gold);
+      -webkit-text-stroke: 2.5px var(--outline);
+      paint-order: stroke fill;
+      text-shadow: 5px 5px 0px var(--outline), 9px 9px 0px var(--coral);
+      max-width: 900px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .intro-title.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .intro-skip {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--outline);
+      box-shadow: 4px 4px 0px var(--outline);
+      padding: 8px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .replay-intro-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      background: rgba(255, 248, 231, 0.95);
+      color: var(--ink);
+      border: 2.5px solid var(--outline);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: 3px 3px 0px var(--outline);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .replay-intro-btn:hover {
+      background: var(--gold);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--outline);
+    }
+
+    /* =====================================================================
        CONTAINER FLUIDO (OCUPA A TELA TODA NO NOTEBOOK)
        ===================================================================== */
     .page-frame {
@@ -69,16 +205,6 @@
       justify-content: center;
       position: relative;
       padding: 20px 0;
-    }
-
-    /* =====================================================================
-       MÓDULO 1: CAPA EM TELA CHEIA (SÓ NOME + ÍCONE)
-       ===================================================================== */
-    .hero-header {
-      text-align: center;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 12px 44px;
     }
 
     /* =====================================================================
@@ -171,23 +297,6 @@
       text-shadow: 5px 5px 0px var(--outline), 9px 9px 0px var(--coral);
     }
 
-    .hero-intro {
-      max-width: 650px;
-      font-size: clamp(1rem, 2vw, 1.22rem);
-      font-weight: 600;
-      color: var(--cream-muted);
-      line-height: 1.5;
-      margin: 0 auto 22px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
     .cta-btn {
       display: inline-flex;
       align-items: center;
@@ -217,17 +326,16 @@
     }
 
     /* =====================================================================
-       TRILHA SINUOSA DO TABULEIRO (DE CIMA ATÉ EMBAIXO)
+       MÓDULO 2: TRILHA SINUOSA DO TABULEIRO
        ===================================================================== */
     .trail-section {
       position: relative;
       width: 100%;
       max-width: 1240px;
       margin: 8px auto 12px;
-      padding: 8px 8px;
+      padding: 8px;
     }
 
-    /* Linha tracejada SVG conectando as casas de cima para baixo */
     .trail-svg-bg {
       position: absolute;
       inset: 0;
@@ -246,7 +354,6 @@
       gap: 14px;
     }
 
-    /* Cada parada da trilha é posicionada em zigue-zague organizado */
     .trail-stop {
       position: relative;
       display: flex;
@@ -260,12 +367,10 @@
       z-index: 10;
     }
 
-    /* Alinhamentos suaves alternados (sem parecer colunas!) */
     .pos-left   { align-self: flex-start; margin-left: 2%; }
     .pos-center { align-self: center; }
     .pos-right  { align-self: flex-end; margin-right: 2%; flex-direction: row-reverse; text-align: right; }
 
-    /* Casa do tabuleiro (card compacto com faixa colorida) */
     .board-tile {
       flex: 1;
       background: var(--paper);
@@ -292,14 +397,13 @@
       color: var(--ink);
     }
 
-    .tile-body {
-      padding: 12px 16px 14px;
-    }
+    .tile-body { padding: 12px 16px 14px; }
 
     .tile-title {
       font-family: var(--font-retro);
       font-size: clamp(1rem, 2vw, 1.25rem);
       font-weight: 800;
+      text-transform: uppercase;
       line-height: 1.1;
       margin: 0 0 6px;
       color: var(--ink);
@@ -325,7 +429,6 @@
       color: var(--ink);
     }
 
-    /* Personagem "andando" ao lado de cada casa */
     .walker-wrap {
       position: relative;
       flex-shrink: 0;
@@ -365,72 +468,13 @@
       white-space: nowrap;
     }
 
-    /* Casa final (chegada) */
-    .finish-banner {
-      text-align: center;
-      margin: 20px auto 6px;
-      max-width: 620px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 3px solid var(--outline);
-      border-radius: 22px;
-      padding: 18px 18px;
-      box-shadow: 6px 6px 0px var(--outline);
-    }
-
-    .finish-banner h2 {
-      font-family: var(--font-retro);
-      font-size: clamp(1.3rem, 2.7vw, 1.85rem);
-      font-weight: 800;
-      margin: 0 0 8px;
-      color: var(--ink);
-    }
-
-    .finish-banner p {
-      margin: 0 0 16px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: #4A4038;
-    }
-
-    .quick-info {
-      max-width: 900px;
-      margin: 12px auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 20px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--cream-muted);
-      text-align: center;
-    }
-
     /* =====================================================================
-       SEÇÃO COMO JOGAR (HOW TO PLAY) + PISTA DE CORRIDA DOS PERSONAGENS
+       MÓDULO 3: COMO JOGAR + PISTA ANIMADA + CHEGADA
        ===================================================================== */
     .howto-section {
       width: 100%;
       max-width: 1240px;
-      margin: 16px auto 8px;
-      padding: 18px 16px 20px;
-      background: rgba(255, 248, 231, 0.08);
-      border: 3px dashed rgba(255, 197, 103, 0.55);
-      border-radius: 26px;
-    }
-
-    .howto-header {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    /* =====================================================================
-       SEÇÃO COMO JOGAR (HOW TO PLAY) + PISTA DE CORRIDA DOS PERSONAGENS
-       ===================================================================== */
-    .howto-section {
-      width: 100%;
-      max-width: 1240px;
-      margin: 34px auto 12px;
+      margin: 0 auto 12px;
       padding: 24px 20px 26px;
       background: rgba(255, 248, 231, 0.08);
       border: 3px dashed rgba(255, 197, 103, 0.55);
@@ -461,7 +505,6 @@
       color: var(--cream-muted);
     }
 
-    /* Pista animada onde os avatares correm pelas casas */
     .run-track-wrap {
       position: relative;
       height: 104px;
@@ -560,9 +603,7 @@
       transition: transform 0.16s ease;
     }
 
-    .howto-card:hover {
-      transform: translateY(-4px);
-    }
+    .howto-card:hover { transform: translateY(-4px); }
 
     .step-badge {
       display: inline-flex;
@@ -584,6 +625,7 @@
       font-family: var(--font-retro);
       font-size: 1rem;
       font-weight: 800;
+      text-transform: uppercase;
       margin: 0 0 6px;
       color: var(--ink);
     }
@@ -596,21 +638,52 @@
       line-height: 1.4;
     }
 
+    .finish-banner {
+      text-align: center;
+      margin: 20px auto 6px;
+      max-width: 620px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--outline);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 6px 6px 0px var(--outline);
+    }
+
+    .finish-banner h2 {
+      font-family: var(--font-retro);
+      font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .finish-banner p {
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #4A4038;
+    }
+
+    .quick-info {
+      max-width: 900px;
+      margin: 12px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cream-muted);
+      text-align: center;
+    }
+
     @media (max-width: 700px) {
-      .page-frame {
-        padding: 0 10px 24px;
-      }
-      .snap-section {
-        padding: 28px 0;
-      }
-      .trail-stop {
-        width: 100%;
-        gap: 10px;
-      }
-      .pos-left, .pos-right, .pos-center {
-        margin-left: 0;
-        margin-right: 0;
-      }
+      .page-frame { padding: 0 10px 24px; }
+      .snap-section { padding: 28px 0; }
+      .trail-stop { width: 100%; gap: 10px; }
+      .pos-left, .pos-right, .pos-center { margin-left: 0; margin-right: 0; }
       .walker-wrap { width: 78px; }
       .walker-img { height: 88px; max-width: 74px; }
       .tile-body { padding: 10px 12px 12px; }
@@ -622,6 +695,28 @@
   </style>
 </head>
 <body>
+  <!-- ABERTURA COM DADO 3D -> NOME -> PÁGINA -->
+  <div id="intro-overlay" role="dialog" aria-label="Abertura do jogo">
+    <div class="dice-scene">
+      <div id="introDiceCube" class="dice-cube">
+        <div class="dice-face face-1">1</div>
+        <div class="dice-face face-2">2</div>
+        <div class="dice-face face-3">3</div>
+        <div class="dice-face face-4">4</div>
+        <div class="dice-face face-5">5</div>
+        <div class="dice-face face-6">6</div>
+      </div>
+    </div>
+    <div id="intro-title" class="intro-title">
+      Banco Imobiliário<br />de Arneiroz
+    </div>
+    <button type="button" class="intro-skip" onclick="fecharIntro()">Pular</button>
+  </div>
+
+  <button type="button" class="replay-intro-btn" onclick="replayIntro()">
+    🎲 Ver abertura do dado
+  </button>
+
   <div class="page-frame">
     <!-- MÓDULO 1: CAPA EM TELA CHEIA (NOME + MASCOTE) -->
     <header id="modulo-capa" class="hero-header snap-section">
@@ -634,6 +729,7 @@
           src="https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Emerson-Traje.png"
           alt="Emerson Mascote Banco Imobiliário de Arneiroz"
           class="hero-mascot"
+          onerror="this.src='https://placehold.co/160x190/FFC567/1A1614?text=EMERSON'"
         />
         <h1 class="hero-title">Banco Imobiliário<br />de Arneiroz</h1>
       </div>
@@ -646,7 +742,6 @@
 
     <!-- MÓDULO 2: TRILHA SINUOSA COM OS AVATARES -->
     <section id="modulo-trilha" class="trail-section snap-section" aria-label="Trilha do Tabuleiro de Arneiroz">
-      <!-- Linha guia tracejada -->
       <svg class="trail-svg-bg" viewBox="0 0 800 1000" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
           d="M 180 60 C 520 120, 660 220, 610 310 C 560 400, 170 430, 190 540 C 210 650, 640 670, 600 790 C 560 890, 320 930, 400 980"
@@ -662,13 +757,12 @@
 
     <!-- MÓDULO 3: COMO JOGAR + CHEGADA -->
     <section id="modulo-como-jogar" class="snap-section" aria-label="Como Jogar">
-      <div class="howto-section" style="margin-top: 0;">
+      <div class="howto-section">
         <div class="howto-header">
           <h2>Como Jogar</h2>
           <p>Veja a Panelinha correndo pelas casas e aprenda os passos em segundos!</p>
         </div>
 
-        <!-- Pista animada -->
         <div class="run-track-wrap" aria-hidden="true">
           <div class="run-track-labels">
             <span>🏁 Partida</span>
@@ -705,7 +799,6 @@
         </div>
       </div>
 
-      <!-- CHEGADA / CALL TO ACTION FINAL -->
       <div class="finish-banner">
         <h2>Pronto para jogar a sua vez?</h2>
         <p>Abra o tabuleiro completo com 32 casas, 19 cartas de Sorte ou Revés e sincronização em tempo real.</p>
@@ -724,6 +817,40 @@
   </div>
 
   <script>
+    // Controle da abertura com dado 3D -> título -> landing page
+    let introTimers = [];
+    function clearIntroTimers() {
+      introTimers.forEach(id => clearTimeout(id));
+      introTimers = [];
+    }
+    function fecharIntro() {
+      clearIntroTimers();
+      const overlay = document.getElementById('intro-overlay');
+      if (overlay) overlay.classList.add('hide');
+      document.body.style.overflowY = '';
+    }
+    function runIntroSequence() {
+      clearIntroTimers();
+      const overlay = document.getElementById('intro-overlay');
+      const cube = document.getElementById('introDiceCube');
+      const title = document.getElementById('intro-title');
+      if (!overlay || !cube || !title) return;
+
+      title.classList.remove('show');
+      overlay.classList.remove('hide');
+      document.body.style.overflowY = 'hidden';
+
+      cube.style.animation = 'none';
+      void cube.offsetWidth;
+      cube.style.animation = 'rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+
+      introTimers.push(setTimeout(() => title.classList.add('show'), 1450));
+      introTimers.push(setTimeout(() => fecharIntro(), 3250));
+    }
+    function replayIntro() {
+      runIntroSequence();
+    }
+
     // Trilha do tabuleiro com a Panelinha "andando" por cada parada
     const TRAIL_STOPS = [
       {
@@ -850,6 +977,8 @@
         </div>
       `).join('');
     }
+
+    runIntroSequence();
   </script>
 </body>
 </html>
