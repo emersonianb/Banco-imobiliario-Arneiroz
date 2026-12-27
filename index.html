@@ -899,43 +899,51 @@
   <script>
     // Controle da abertura com dado 3D -> título -> landing page
     let introTimers = [];
+  
     function clearIntroTimers() {
       introTimers.forEach(id => clearTimeout(id));
       introTimers = [];
     }
+  
     function fecharIntro() {
       clearIntroTimers();
       const overlay = document.getElementById('intro-overlay');
       if (overlay) overlay.classList.add('hide');
       document.body.style.overflowY = '';
     }
+  
     function runIntroSequence() {
       clearIntroTimers();
       const overlay = document.getElementById('intro-overlay');
       const cube = document.getElementById('introDiceCube');
       const title = document.getElementById('intro-title');
       if (!overlay || !cube || !title) return;
-
-      if (window.IntroAudio) {
-        IntroAudio.startBgm();
-        IntroAudio.diceSpin();
+  
+      const audio = window.IntroAudio;
+      if (audio) {
+        if (typeof audio.unlock === 'function') audio.unlock();
+        if (typeof audio.startBgm === 'function') audio.startBgm();
+        if (typeof audio.diceSpin === 'function') audio.diceSpin();
       }
-
+  
       title.classList.remove('show');
       overlay.classList.remove('hide');
       document.body.style.overflowY = 'hidden';
-
+  
       cube.style.animation = 'none';
       void cube.offsetWidth;
       cube.style.animation = 'rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
-
+  
       introTimers.push(setTimeout(() => title.classList.add('show'), 1450));
       introTimers.push(setTimeout(() => fecharIntro(), 3250));
     }
+  
     function replayIntro() {
+      if (window.IntroAudio && typeof window.IntroAudio.unlock === 'function') {
+        window.IntroAudio.unlock();
+      }
       runIntroSequence();
     }
-
     // Trilha do tabuleiro com a Panelinha "andando" por cada parada
     const TRAIL_STOPS = [
       {
