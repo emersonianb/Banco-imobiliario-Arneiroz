@@ -10,76 +10,77 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     /* Rodapé de créditos: Desenvolvido por Emerson */
-      .dev-footer {
-        display: flex;
-        justify-content: center;
-        padding: 20px 16px 32px;
-        margin-top: 12px;
-      }
-      
-      .dev-credit {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: #FFF8E7;
-        color: #1A1614;
-        border: 2.5px solid #12100E;
-        border-radius: 999px;
-        padding: 6px 18px 6px 6px;
-        text-decoration: none;
-        font-family: 'Space Grotesk', system-ui, sans-serif;
-        font-size: 0.88rem;
-        font-weight: 700;
-        box-shadow: 4px 4px 0px #12100E;
-        transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
-      }
-      
-      .dev-credit:hover {
-        background: #FFC567;
-        transform: translate(-2px, -2px);
-        box-shadow: 6px 6px 0px #12100E;
-      }
-      
-      .dev-credit:active {
-        transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0px #12100E;
-      }
-      
-      .dev-avatar {
-        width: 34px;
-        height: 34px;
-        border-radius: 999px;
-        object-fit: cover;
-        object-position: top center;
-        border: 2px solid #12100E;
-        background: #FFC567;
-        flex-shrink: 0;
-      }
-      
-      .dev-linkedin {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #0A66C2;
-        color: #FFFFFF;
-        font-size: 0.72rem;
-        font-weight: 800;
-        padding: 2px 7px;
-        border-radius: 6px;
-        border: 1.5px solid #12100E;
-        margin-left: 2px;
-      }
+    .dev-footer {
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 32px;
+      margin-top: 12px;
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFF8E7;
+      color: #1A1614;
+      border: 2.5px solid #12100E;
+      border-radius: 999px;
+      padding: 6px 18px 6px 6px;
+      text-decoration: none;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 4px 4px 0px #12100E;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .dev-credit:hover {
+      background: #FFC567;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #12100E;
+    }
+
+    .dev-credit:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #12100E;
+    }
+
+    .dev-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid #12100E;
+      background: #FFC567;
+      flex-shrink: 0;
+    }
+
+    .dev-linkedin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #0A66C2;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1.5px solid #12100E;
+      margin-left: 2px;
+    }
+
     /* =====================================================================
        NOVA PALETA: NOITE DE JOGOS (VERDE-PETRÓLEO + CREME + DOURADO + CORAL)
        ESTILO: RETRO POP (SYNE 800 + SPACE GROTESK)
        ===================================================================== */
     :root {
-      --bg-deep: #1E3A34;         /* Verde-petróleo aconchegante */
+      --bg-deep: #1E3A34;
       --bg-deep-2: #162B26;
-      --paper: #FFF8E7;           /* Creme quente para as casas */
+      --paper: #FFF8E7;
       --paper-2: #F3E5C3;
-      --gold: #FFC567;            /* Amarelo pop da paleta retrô */
-      --coral: #FD5A46;           /* Coral vibrante */
+      --gold: #FFC567;
+      --coral: #FD5A46;
       --teal: #058CD7;
       --sage: #00995E;
       --ink: #1A1614;
@@ -110,9 +111,7 @@
       scroll-snap-type: y proximity;
     }
 
-    /* =====================================================================
-       ABERTURA COM DADO 3D — MESMO TEMA DA CAPA (VERDE + AMARELO)
-       ===================================================================== */
+    /* ABERTURA COM DADO 3D */
     #intro-overlay {
       position: fixed;
       inset: 0;
@@ -240,15 +239,14 @@
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
+
     .replay-intro-btn:hover {
       background: var(--gold);
       transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0px var(--outline);
     }
 
-    /* =====================================================================
-       CONTAINER FLUIDO (OCUPA A TELA TODA NO NOTEBOOK)
-       ===================================================================== */
+    /* CONTAINER FLUIDO */
     .page-frame {
       width: 100%;
       max-width: none;
@@ -268,9 +266,7 @@
       padding: 20px 0;
     }
 
-    /* =====================================================================
-       MÓDULO 1: CAPA EM TELA CHEIA (SÓ NOME + ÍCONE)
-       ===================================================================== */
+    /* MÓDULO 1: CAPA */
     .hero-header {
       text-align: center;
       align-items: center;
@@ -294,10 +290,12 @@
       opacity: 0.9;
       animation: bounceHint 1.8s ease-in-out infinite;
     }
+
     .scroll-hint span:last-child {
       font-size: 1.35rem;
       color: var(--gold);
     }
+
     @keyframes bounceHint {
       0%, 100% { transform: translate(-50%, 0); }
       50% { transform: translate(-50%, 7px); }
@@ -376,19 +374,19 @@
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
+
     .cta-btn:hover {
       background: #FF6F5E;
       transform: translate(-2px, -2px);
       box-shadow: 6px 6px 0px var(--outline);
     }
+
     .cta-btn:active {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px var(--outline);
     }
 
-    /* =====================================================================
-       MÓDULO 2: TRILHA SINUOSA DO TABULEIRO
-       ===================================================================== */
+    /* MÓDULO 2: TRILHA SINUOSA */
     .trail-section {
       position: relative;
       width: 100%;
@@ -423,6 +421,7 @@
       width: min(82%, 520px);
       transition: transform 0.2s ease;
     }
+
     .trail-stop:hover {
       transform: translateY(-4px) scale(1.015);
       z-index: 10;
@@ -529,9 +528,7 @@
       white-space: nowrap;
     }
 
-    /* =====================================================================
-       MÓDULO 3: COMO JOGAR + PISTA ANIMADA + CHEGADA
-       ===================================================================== */
+    /* MÓDULO 3: COMO JOGAR + PISTA ANIMADA + CHEGADA */
     .howto-section {
       width: 100%;
       max-width: 1240px;
@@ -771,17 +768,16 @@
     <div id="intro-title" class="intro-title">
       Banco Imobiliário<br />de Arneiroz
     </div>
+    <button id="introAudioBtn" type="button" class="intro-skip" style="right: 118px;" onclick="window.IntroAudio && window.IntroAudio.toggle()">🔊 Som</button>
     <button type="button" class="intro-skip" onclick="fecharIntro()">Pular</button>
   </div>
-
-  
 
   <button type="button" class="replay-intro-btn" onclick="replayIntro()">
     🎲 Ver abertura do dado
   </button>
 
   <div class="page-frame">
-    <!-- MÓDULO 1: CAPA EM TELA CHEIA (NOME + MASCOTE) -->
+    <!-- MÓDULO 1: CAPA EM TELA CHEIA -->
     <header id="modulo-capa" class="hero-header snap-section">
       <div class="top-badge">
         <span>🎲</span> Noite de Jogos da Panelinha • Edição Retrô
@@ -803,7 +799,7 @@
       </a>
     </header>
 
-    <!-- MÓDULO 2: TRILHA SINUOSA COM OS AVATARES -->
+    <!-- MÓDULO 2: TRILHA SINUOSA -->
     <section id="modulo-trilha" class="trail-section snap-section" aria-label="Trilha do Tabuleiro de Arneiroz">
       <svg class="trail-svg-bg" viewBox="0 0 800 1000" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -880,23 +876,170 @@
   </div>
 
   <footer class="dev-footer">
-  <a
-    href="https://www.linkedin.com/in/emerson-sousa-054a951b0"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="dev-credit"
-  >
-    <img
-      src="https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Emerson-Avatar.png"
-      alt="Avatar de Emerson"
-      class="dev-avatar"
-    />
-    <span>Developed by <b>Emerson Sousa</b></span>
-    <span class="dev-linkedin">in</span>
-  </a>
-</footer>
+    <a
+      href="https://www.linkedin.com/in/emerson-sousa-054a951b0"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="dev-credit"
+    >
+      <img
+        src="https://lyogfqrnvlmmqkkhpeiu.supabase.co/storage/v1/object/public/Mapas/Emerson-Avatar.png"
+        alt="Avatar de Emerson"
+        class="dev-avatar"
+      />
+      <span>Developed by <b>Emerson Sousa</b></span>
+      <span class="dev-linkedin">in</span>
+    </a>
+  </footer>
 
+    <div id="intro-title" class="intro-title">
+      Banco Imobiliário<br />de Arneiroz
+    </div>
+    <button id="introAudioBtn" type="button" class="intro-skip" style="right: 118px;" onclick="window.IntroAudio && window.IntroAudio.toggle()">🔊 Som</button>
+    <button type="button" class="intro-skip" onclick="fecharIntro()">Pular</button>
+  </div>
+
+  
+
+  <button type="button" class="replay-intro-btn" onclick="replayIntro()">
+<!-- ... existing code ... -->
   <script>
+    // Módulo de áudio Web Audio API (trilha retrô + giro do dado + efeitos)
+    window.IntroAudio = (() => {
+      let ctx = null;
+      let enabled = true;
+      let bgmTimer = null;
+      let step = 0;
+      let pendingSpin = false;
+
+      try {
+        const saved = localStorage.getItem('arneiroz_audio_enabled');
+        if (saved === '0') enabled = false;
+      } catch (_) {}
+
+      const melody = [
+        { f: 261.63, d: 0.20 }, { f: 329.63, d: 0.20 }, { f: 392.00, d: 0.20 }, { f: 523.25, d: 0.28 },
+        { f: 392.00, d: 0.20 }, { f: 349.23, d: 0.20 }, { f: 440.00, d: 0.20 }, { f: 392.00, d: 0.30 }
+      ];
+
+      function getCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) ctx = new AudioCtx();
+        return ctx;
+      }
+
+      async function unlock() {
+        if (!enabled) return null;
+        const c = getCtx();
+        if (!c) return null;
+        if (c.state === 'suspended') {
+          try { await c.resume(); } catch (_) {}
+        }
+        if (c.state === 'running' && pendingSpin) {
+          pendingSpin = false;
+          diceSpinNow();
+        }
+        return c;
+      }
+
+      function tone(freq, duration = 0.08, type = 'triangle', peak = 0.05, delay = 0) {
+        if (!enabled) return;
+        const c = getCtx();
+        if (!c || c.state !== 'running') return;
+
+        const t = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(peak, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + duration + 0.03);
+      }
+
+      function diceSpinNow() {
+        const hits = [0, 0.07, 0.14, 0.22, 0.31, 0.41, 0.52, 0.64, 0.77];
+        hits.forEach((d, i) => {
+          const freq = 175 + ((i * 59) % 230);
+          tone(freq, 0.05, 'square', 0.035, d);
+        });
+        tone(523.25, 0.10, 'triangle', 0.07, 0.92);
+        tone(659.25, 0.18, 'triangle', 0.07, 1.02);
+      }
+
+      async function diceSpin() {
+        if (!enabled) return;
+        const c = getCtx();
+        if (!c || c.state !== 'running') {
+          pendingSpin = true;
+          await unlock();
+          return;
+        }
+        diceSpinNow();
+      }
+
+      function startBgm() {
+        if (!enabled || bgmTimer) return;
+        bgmTimer = setInterval(() => {
+          if (!enabled || document.hidden) return;
+          const c = getCtx();
+          if (!c || c.state !== 'running') return;
+          const note = melody[step % melody.length];
+          tone(note.f, note.d, 'sine', 0.032);
+          step += 1;
+        }, 360);
+      }
+
+      function stopBgm() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      function setEnabled(next) {
+        enabled = Boolean(next);
+        try { localStorage.setItem('arneiroz_audio_enabled', enabled ? '1' : '0'); } catch (_) {}
+        if (!enabled) {
+          pendingSpin = false;
+          stopBgm();
+        } else {
+          unlock().then(() => startBgm());
+        }
+        syncBtn();
+      }
+
+      function toggle() {
+        setEnabled(!enabled);
+        if (enabled) tone(540, 0.05, 'triangle', 0.05);
+      }
+
+      function syncBtn() {
+        const btn = document.getElementById('introAudioBtn');
+        if (btn) btn.textContent = enabled ? '🔊 Som' : '🔇 Mudo';
+      }
+
+      return { unlock, diceSpin, startBgm, stopBgm, setEnabled, toggle, syncBtn, isEnabled: () => enabled };
+    })();
+
+    // Desbloqueia no primeiro gesto real do usuário e toca clique suave em botões/links
+    document.addEventListener('pointerdown', (e) => {
+      if (!window.IntroAudio || !window.IntroAudio.isEnabled()) return;
+      window.IntroAudio.unlock().then(() => {
+        window.IntroAudio.startBgm();
+        if (e.target && e.target.closest && e.target.closest('button, a')) {
+          window.IntroAudio.diceSpin ? null : null;
+        }
+      });
+    }, { passive: true });
+
     // Controle da abertura com dado 3D -> título -> landing page
     let introTimers = [];
   
@@ -912,19 +1055,12 @@
       document.body.style.overflowY = '';
     }
   
-    function runIntroSequence() {
+    async function runIntroSequence() {
       clearIntroTimers();
       const overlay = document.getElementById('intro-overlay');
       const cube = document.getElementById('introDiceCube');
       const title = document.getElementById('intro-title');
       if (!overlay || !cube || !title) return;
-  
-      const audio = window.IntroAudio;
-      if (audio) {
-        if (typeof audio.unlock === 'function') audio.unlock();
-        if (typeof audio.startBgm === 'function') audio.startBgm();
-        if (typeof audio.diceSpin === 'function') audio.diceSpin();
-      }
   
       title.classList.remove('show');
       overlay.classList.remove('hide');
@@ -934,13 +1070,19 @@
       void cube.offsetWidth;
       cube.style.animation = 'rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
   
+      if (window.IntroAudio) {
+        window.IntroAudio.startBgm();
+        await window.IntroAudio.diceSpin();
+      }
+  
       introTimers.push(setTimeout(() => title.classList.add('show'), 1450));
       introTimers.push(setTimeout(() => fecharIntro(), 3250));
     }
   
     function replayIntro() {
-      if (window.IntroAudio && typeof window.IntroAudio.unlock === 'function') {
-        window.IntroAudio.unlock();
+      if (window.IntroAudio) {
+        window.IntroAudio.unlock().then(() => runIntroSequence());
+        return;
       }
       runIntroSequence();
     }
@@ -1021,32 +1163,34 @@
     ];
 
     const list = document.getElementById('trailList');
-    list.innerHTML = TRAIL_STOPS.map(stop => `
-      <article class="trail-stop ${stop.pos}">
-        <div class="walker-wrap">
-          <img
-            class="walker-img"
-            style="--bob-delay: ${stop.delay};"
-            src="${stop.avatar}"
-            alt="${stop.name}"
-            onerror="this.src='https://placehold.co/96x120/FFC567/1A1614?text=${encodeURIComponent(stop.name.slice(0,2).toUpperCase())}'"
-          />
-          <span class="walker-pill">${stop.name}</span>
-        </div>
+    if (list) {
+      list.innerHTML = TRAIL_STOPS.map(stop => `
+        <article class="trail-stop ${stop.pos}">
+          <div class="walker-wrap">
+            <img
+              class="walker-img"
+              style="--bob-delay: ${stop.delay};"
+              src="${stop.avatar}"
+              alt="${stop.name}"
+              onerror="this.src='https://placehold.co/96x120/FFC567/1A1614?text=${encodeURIComponent(stop.name.slice(0,2).toUpperCase())}'"
+            />
+            <span class="walker-pill">${stop.name}</span>
+          </div>
 
-        <div class="board-tile">
-          <div class="tile-band" style="background:${stop.bandColor};">
-            <span>${stop.bandLabel}</span>
-            <span>${stop.icon}</span>
+          <div class="board-tile">
+            <div class="tile-band" style="background:${stop.bandColor};">
+              <span>${stop.bandLabel}</span>
+              <span>${stop.icon}</span>
+            </div>
+            <div class="tile-body">
+              <h3 class="tile-title">${stop.title}</h3>
+              <p class="tile-desc">${stop.desc}</p>
+              <span class="tile-tag">${stop.tag}</span>
+            </div>
           </div>
-          <div class="tile-body">
-            <h3 class="tile-title">${stop.title}</h3>
-            <p class="tile-desc">${stop.desc}</p>
-            <span class="tile-tag">${stop.tag}</span>
-          </div>
-        </div>
-      </article>
-    `).join('');
+        </article>
+      `).join('');
+    }
 
     // Personagens correndo na pista animada do "Como Jogar"
     const RUNNERS = [
@@ -1071,190 +1215,8 @@
       `).join('');
     }
 
-    runIntroSequence();
-  </script>
-  <script>
-    window.IntroAudio = (() => {
-      let ctx = null;
-      let enabled = true;
-      let bgmTimer = null;
-      let step = 0;
-      let pendingSpin = false;
-  
-      try {
-        const saved = localStorage.getItem('arneiroz_audio_enabled');
-        if (saved === '0') enabled = false;
-      } catch (_) {}
-  
-      // Melodia curta retrô para acompanhar a abertura e a trilha
-      const melody = [
-        { f: 261.63, d: 0.20 }, { f: 329.63, d: 0.20 }, { f: 392.00, d: 0.20 }, { f: 523.25, d: 0.28 },
-        { f: 392.00, d: 0.20 }, { f: 349.23, d: 0.20 }, { f: 440.00, d: 0.20 }, { f: 392.00, d: 0.30 }
-      ];
-  
-      function getCtx() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        if (!ctx) ctx = new AudioCtx();
-        return ctx;
-      }
-  
-      async function unlock() {
-        if (!enabled) return null;
-        const c = getCtx();
-        if (!c) return null;
-        if (c.state === 'suspended') {
-          try { await c.resume(); } catch (_) {}
-        }
-        if (c.state === 'running' && pendingSpin) {
-          pendingSpin = false;
-          diceSpinNow();
-        }
-        return c;
-      }
-  
-      function tone(freq, duration = 0.08, type = 'triangle', peak = 0.05, delay = 0) {
-        if (!enabled) return;
-        const c = getCtx();
-        if (!c || c.state !== 'running') return;
-  
-        const t = c.currentTime + delay;
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-  
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(peak, t + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-  
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start(t);
-        osc.stop(t + duration + 0.03);
-      }
-  
-      function diceSpinNow() {
-        const hits = [0, 0.07, 0.14, 0.22, 0.31, 0.41, 0.52, 0.64, 0.77];
-        hits.forEach((d, i) => {
-          const freq = 175 + ((i * 59) % 230);
-          tone(freq, 0.05, 'square', 0.035, d);
-        });
-        // "Toc" final quando o dado assenta
-        tone(523.25, 0.10, 'triangle', 0.07, 0.92);
-        tone(659.25, 0.18, 'triangle', 0.07, 1.02);
-      }
-  
-      async function diceSpin() {
-        if (!enabled) return;
-        const c = getCtx();
-        if (!c || c.state !== 'running') {
-          pendingSpin = true;
-          await unlock();
-          return;
-        }
-        diceSpinNow();
-      }
-  
-      function startBgm() {
-        if (!enabled || bgmTimer) return;
-        bgmTimer = setInterval(() => {
-          if (!enabled || document.hidden) return;
-          const c = getCtx();
-          if (!c || c.state !== 'running') return;
-          const note = melody[step % melody.length];
-          tone(note.f, note.d, 'sine', 0.032);
-          step += 1;
-        }, 360);
-      }
-  
-      function stopBgm() {
-        if (bgmTimer) {
-          clearInterval(bgmTimer);
-          bgmTimer = null;
-        }
-      }
-  
-      function setEnabled(next) {
-        enabled = Boolean(next);
-        try { localStorage.setItem('arneiroz_audio_enabled', enabled ? '1' : '0'); } catch (_) {}
-        if (!enabled) {
-          pendingSpin = false;
-          stopBgm();
-        } else {
-          unlock().then(() => startBgm());
-        }
-        syncBtn();
-      }
-  
-      function toggle() {
-        setEnabled(!enabled);
-        if (enabled) tone(540, 0.05, 'triangle', 0.05);
-      }
-  
-      function syncBtn() {
-        const btn = document.getElementById('introAudioBtn');
-        if (btn) btn.textContent = enabled ? '🔊 Som' : '🔇 Mudo';
-      }
-  
-      return { unlock, diceSpin, startBgm, stopBgm, setEnabled, toggle, syncBtn, isEnabled: () => enabled };
-    })();
-  
-    // Desbloqueia no primeiro gesto real do usuário (obrigatório em Chrome/Safari/Mobile)
-    document.addEventListener('pointerdown', () => {
-      if (!window.IntroAudio || !window.IntroAudio.isEnabled()) return;
-      window.IntroAudio.unlock().then(() => window.IntroAudio.startBgm());
-    }, { passive: true });
-  
-    // Controle da abertura com dado 3D -> título -> landing page
-    let introTimers = [];
-  
-    function clearIntroTimers() {
-      introTimers.forEach(id => clearTimeout(id));
-      introTimers = [];
-    }
-  
-    function fecharIntro() {
-      clearIntroTimers();
-      const overlay = document.getElementById('intro-overlay');
-      if (overlay) overlay.classList.add('hide');
-      document.body.style.overflowY = '';
-    }
-  
-    async function runIntroSequence() {
-      clearIntroTimers();
-      const overlay = document.getElementById('intro-overlay');
-      const cube = document.getElementById('introDiceCube');
-      const title = document.getElementById('intro-title');
-      if (!overlay || !cube || !title) return;
-  
-      title.classList.remove('show');
-      overlay.classList.remove('hide');
-      document.body.style.overflowY = 'hidden';
-  
-      cube.style.animation = 'none';
-      void cube.offsetWidth;
-      cube.style.animation = 'rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
-  
-      if (window.IntroAudio) {
-        window.IntroAudio.startBgm();
-        await window.IntroAudio.diceSpin();
-      }
-  
-      introTimers.push(setTimeout(() => title.classList.add('show'), 1450));
-      introTimers.push(setTimeout(() => fecharIntro(), 3250));
-    }
-  
-    function replayIntro() {
-      if (window.IntroAudio) {
-        window.IntroAudio.unlock().then(() => runIntroSequence());
-        return;
-      }
-      runIntroSequence();
-    }
-  
     window.addEventListener('DOMContentLoaded', () => {
-      window.IntroAudio.syncBtn();
+      if (window.IntroAudio) window.IntroAudio.syncBtn();
       runIntroSequence();
     });
   </script>
