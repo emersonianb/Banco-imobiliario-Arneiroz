@@ -394,18 +394,18 @@
      pointer-events: auto;
     position: relative;
     flex: 0 0 auto;             /* NÃO esmaga até virar linha preta */
-    width: clamp(18px, 2.8vw, 34px);
-    height: clamp(18px, 2.8vw, 34px);
+    width: auto;
+    height: clamp(28px, 4.4vw, 54px);
     padding: 0;
-    border: 1.5px solid #1E1B18;
-    border-radius: 999px;
-    background: #FFF8E7;
+    border: none;
+    border-radius: 0;
+    background: transparent;
     cursor: pointer;
     display: inline-flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    overflow: hidden;
-    box-shadow: 1px 1px 0px #1E1B18;
+    overflow: visible;
+    box-shadow: none;
     }
 
     .pawn-standee:hover {
@@ -415,11 +415,13 @@
     }
 
     .pawn-standee img {
-      width: 100%;
+      width: auto;
       height: 100%;
-      object-fit: cover;
-      object-position: top center;
+      max-width: none;
+      object-fit: contain;
+      object-position: bottom center;
       display: block;
+      filter: drop-shadow(0px 2px 2px rgba(30, 27, 24, 0.55));
     }
 
     /* Quando há muitos jogadores na mesma casa, compacta um pouco */
@@ -429,9 +431,9 @@
     .tile-pawns[data-count="7"] .pawn-standee,
     .tile-pawns[data-count="8"] .pawn-standee,
     .tile-pawns[data-count="many"] .pawn-standee {
-      width: clamp(14px, 2.2vw, 24px);
-      height: clamp(14px, 2.2vw, 24px);
-      margin-left: -4px;          /* leve sobreposição em leque, estilo Monopoly */
+      width: auto;
+      height: clamp(22px, 3.2vw, 38px);
+      margin-left: -6px;          /* leve sobreposição em leque, estilo Monopoly */
     }
     
     .tile-pawns[data-count="4"] .pawn-standee:first-child,
@@ -448,8 +450,8 @@
         overflow: visible;        /* ou mantenha overflow: hidden só se o fundo não vazar */
       }
       .pawn-standee {
-        width: 16px;
-        height: 16px;
+        width: auto;
+        height: 28px;
       }
       .tile-pawns[data-count="4"] .pawn-standee,
       .tile-pawns[data-count="5"] .pawn-standee,
@@ -457,9 +459,9 @@
       .tile-pawns[data-count="7"] .pawn-standee,
       .tile-pawns[data-count="8"] .pawn-standee,
       .tile-pawns[data-count="many"] .pawn-standee {
-        width: 13px;
-        height: 13px;
-        margin-left: -5px;
+        width: auto;
+        height: 22px;
+        margin-left: -6px;
       }
       .pawn-standee-tag {
         display: none;            /* economiza espaço no celular */
