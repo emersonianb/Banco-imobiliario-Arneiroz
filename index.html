@@ -774,6 +774,8 @@
     <button type="button" class="intro-skip" onclick="fecharIntro()">Pular</button>
   </div>
 
+  
+
   <button type="button" class="replay-intro-btn" onclick="replayIntro()">
     🎲 Ver abertura do dado
   </button>
@@ -913,6 +915,11 @@
       const cube = document.getElementById('introDiceCube');
       const title = document.getElementById('intro-title');
       if (!overlay || !cube || !title) return;
+
+      if (window.IntroAudio) {
+        IntroAudio.startBgm();
+        IntroAudio.diceSpin();
+      }
 
       title.classList.remove('show');
       overlay.classList.remove('hide');
@@ -1058,5 +1065,116 @@
 
     runIntroSequence();
   </script>
+  <script>
+  const IntroAudio = (() => {
+    let ctx = null;
+    let enabled = true;
+    let bgmTimer = null;
+    let step = 0;
+
+    try {
+      const saved = localStorage.getItem('arneiroz_audio_enabled');
+      if (saved === '0') enabled = false;
+    } catch (_) {}
+
+    // Trilha curta retrô (acompanha a abertura e a rolagem)
+    const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 349.23, 440.00, 392.00];
+
+    function ensureContext() {
+      if (!enabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function tone(freq, duration = 0.08, type = 'triangle', peak = 0.045, delay = 0) {
+      const c = ensureContext();
+      if (!c) return;
+      const t = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(peak, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + duration + 0.02);
+    }
+
+    function click() {
+      tone(540, 0.045, 'triangle', 0.05);
+    }
+
+    // Som de dado girando + "toc" final
+    function diceSpin() {
+      if (!enabled) return;
+      const hits = [0, 0.07, 0.14, 0.22, 0.31, 0.41, 0.52, 0.64];
+      hits.forEach((d, i) => {
+        const freq = 180 + ((i * 47) % 190);
+        tone(freq, 0.045, 'square', 0.022, d);
+      });
+      tone(660, 0.14, 'triangle', 0.06, 0.76);
+    }
+
+    function startBgm() {
+      if (!enabled || bgmTimer) return;
+      ensureContext();
+      bgmTimer = setInterval(() => {
+        if (!enabled || document.hidden) return;
+        const freq = notes[step % notes.length];
+        tone(freq, 0.24, 'sine', 0.02);
+        step += 1;
+      }, 450);
+    }
+
+    function stopBgm() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function toggle() {
+      enabled = !enabled;
+      try { localStorage.setItem('arneiroz_audio_enabled', enabled ? '1' : '0'); } catch (_) {}
+      if (!enabled) stopBgm();
+      else {
+        startBgm();
+        click();
+      }
+      syncBtn();
+    }
+
+    function syncBtn() {
+      const btn = document.getElementById('introAudioBtn');
+      if (btn) btn.textContent = enabled ? '🔊 Som' : '🔇 Mudo';
+    }
+
+    return { click, diceSpin, startBgm, stopBgm, toggle, syncBtn, isEnabled: () => enabled };
+  })();
+
+  function toggleIntroAudio() {
+    IntroAudio.toggle();
+  }
+
+  // Desbloqueia áudio no primeiro toque/clique e toca som nos botões
+  document.addEventListener('pointerdown', (e) => {
+    if (IntroAudio.isEnabled()) IntroAudio.startBgm();
+    if (e.target.closest('button, a')) IntroAudio.click();
+  }, { passive: true });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    IntroAudio.syncBtn();
+    // Tenta tocar o giro do dado na abertura (se o navegador permitir autoplay)
+    setTimeout(() => IntroAudio.diceSpin(), 120);
+  });
+</script>
 </body>
 </html>
