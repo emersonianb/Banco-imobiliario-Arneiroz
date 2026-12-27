@@ -149,6 +149,10 @@
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
+      transform: rotateX(-16deg) rotateY(22deg);
+    }
+
+    .dice-cube.rolling {
       animation: rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -768,12 +772,15 @@
     <div id="intro-title" class="intro-title">
       Banco Imobiliário<br />de Arneiroz
     </div>
+    <button id="introRollBtn" type="button" class="cta-btn" onclick="startIntroRoll()">
+      🎲 Girar o Dado
+    </button>
     <button id="introAudioBtn" type="button" class="intro-skip" style="right: 118px;" onclick="window.IntroAudio && window.IntroAudio.toggle()">🔊 Som</button>
     <button type="button" class="intro-skip" onclick="fecharIntro()">Pular</button>
   </div>
 
   <button type="button" class="replay-intro-btn" onclick="replayIntro()">
-    🎲 Ver abertura do dado
+    🎲 Girar o dado
   </button>
 
   <div class="page-frame">
@@ -892,17 +899,6 @@
     </a>
   </footer>
 
-    <div id="intro-title" class="intro-title">
-      Banco Imobiliário<br />de Arneiroz
-    </div>
-    <button id="introAudioBtn" type="button" class="intro-skip" style="right: 118px;" onclick="window.IntroAudio && window.IntroAudio.toggle()">🔊 Som</button>
-    <button type="button" class="intro-skip" onclick="fecharIntro()">Pular</button>
-  </div>
-
-  
-
-  <button type="button" class="replay-intro-btn" onclick="replayIntro()">
-<!-- ... existing code ... -->
   <script>
     // Módulo de áudio Web Audio API (trilha retrô + giro do dado + efeitos)
     window.IntroAudio = (() => {
@@ -979,7 +975,7 @@
         const c = getCtx();
         if (!c || c.state !== 'running') {
           pendingSpin = true;
-          await unlock();
+          unlock();
           return;
         }
         diceSpinNow();
@@ -1023,68 +1019,112 @@
 
       function syncBtn() {
         const btn = document.getElementById('introAudioBtn');
-        if (btn) btn.textContent = enabled ? '🔊 Som' : '🔇 Mudo';
+        if (btn) {
+          btn.textContent = enabled ? '🔊 Som' : '🔇 Mudo';
+          btn.setAttribute('aria-pressed', String(!enabled));
+        }
       }
 
-      return { unlock, diceSpin, startBgm, stopBgm, setEnabled, toggle, syncBtn, isEnabled: () => enabled };
+      return {
+        unlock,
+        tone,
+        diceSpin,
+        startBgm,
+        stopBgm,
+        setEnabled,
+        toggle,
+        syncBtn,
+        isEnabled: () => enabled
+      };
     })();
 
-    // Desbloqueia no primeiro gesto real do usuário e toca clique suave em botões/links
-    document.addEventListener('pointerdown', (e) => {
+    // Desbloqueia automaticamente no primeiro gesto do usuário em qualquer lugar da página
+    function tryUnlockAudioOnce() {
       if (!window.IntroAudio || !window.IntroAudio.isEnabled()) return;
       window.IntroAudio.unlock().then(() => {
         window.IntroAudio.startBgm();
-        if (e.target && e.target.closest && e.target.closest('button, a')) {
-          window.IntroAudio.diceSpin ? null : null;
+        const c = (window.AudioContext || window.webkitAudioContext);
+        if (c) {
+          ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+            document.removeEventListener(evt, tryUnlockAudioOnce);
+          });
         }
       });
-    }, { passive: true });
+    }
+
+    ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+      document.addEventListener(evt, tryUnlockAudioOnce, { passive: true });
+    });
 
     // Controle da abertura com dado 3D -> título -> landing page
     let introTimers = [];
-  
     function clearIntroTimers() {
       introTimers.forEach(id => clearTimeout(id));
       introTimers = [];
     }
-  
+
     function fecharIntro() {
       clearIntroTimers();
       const overlay = document.getElementById('intro-overlay');
       if (overlay) overlay.classList.add('hide');
       document.body.style.overflowY = '';
     }
-  
-    async function runIntroSequence() {
+
+    function showIdleIntro() {
       clearIntroTimers();
       const overlay = document.getElementById('intro-overlay');
       const cube = document.getElementById('introDiceCube');
       const title = document.getElementById('intro-title');
+      const rollBtn = document.getElementById('introRollBtn');
       if (!overlay || !cube || !title) return;
-  
+
+      cube.classList.remove('rolling');
+      cube.style.animation = 'none';
+      title.classList.remove('show');
+      if (rollBtn) rollBtn.style.display = 'inline-flex';
+      overlay.classList.remove('hide');
+      document.body.style.overflowY = 'hidden';
+    }
+
+    function runIntroSequence() {
+      clearIntroTimers();
+      const overlay = document.getElementById('intro-overlay');
+      const cube = document.getElementById('introDiceCube');
+      const title = document.getElementById('intro-title');
+      const rollBtn = document.getElementById('introRollBtn');
+      if (!overlay || !cube || !title) return;
+
+      if (rollBtn) rollBtn.style.display = 'none';
       title.classList.remove('show');
       overlay.classList.remove('hide');
       document.body.style.overflowY = 'hidden';
-  
+
+      cube.classList.remove('rolling');
       cube.style.animation = 'none';
       void cube.offsetWidth;
-      cube.style.animation = 'rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
-  
-      if (window.IntroAudio) {
-        window.IntroAudio.startBgm();
-        await window.IntroAudio.diceSpin();
-      }
-  
+      cube.style.animation = '';
+      cube.classList.add('rolling');
+
+      // Agenda o título e o fim da abertura após o giro do dado
       introTimers.push(setTimeout(() => title.classList.add('show'), 1450));
       introTimers.push(setTimeout(() => fecharIntro(), 3250));
+
+      if (window.IntroAudio) {
+        window.IntroAudio.startBgm();
+        window.IntroAudio.diceSpin();
+      }
     }
-  
-    function replayIntro() {
+
+    function startIntroRoll() {
       if (window.IntroAudio) {
         window.IntroAudio.unlock().then(() => runIntroSequence());
         return;
       }
       runIntroSequence();
+    }
+
+    function replayIntro() {
+      showIdleIntro();
     }
     // Trilha do tabuleiro com a Panelinha "andando" por cada parada
     const TRAIL_STOPS = [
@@ -1216,8 +1256,10 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.IntroAudio) window.IntroAudio.syncBtn();
-      runIntroSequence();
+      if (window.IntroAudio) {
+        window.IntroAudio.syncBtn();
+      }
+      showIdleIntro();
     });
   </script>
 </body>
