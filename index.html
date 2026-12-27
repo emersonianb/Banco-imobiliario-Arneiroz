@@ -1074,115 +1074,189 @@
     runIntroSequence();
   </script>
   <script>
-  const IntroAudio = (() => {
-    let ctx = null;
-    let enabled = true;
-    let bgmTimer = null;
-    let step = 0;
-
-    try {
-      const saved = localStorage.getItem('arneiroz_audio_enabled');
-      if (saved === '0') enabled = false;
-    } catch (_) {}
-
-    // Trilha curta retrô (acompanha a abertura e a rolagem)
-    const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 349.23, 440.00, 392.00];
-
-    function ensureContext() {
-      if (!enabled) return null;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!ctx) ctx = new AudioCtx();
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      return ctx;
-    }
-
-    function tone(freq, duration = 0.08, type = 'triangle', peak = 0.045, delay = 0) {
-      const c = ensureContext();
-      if (!c) return;
-      const t = c.currentTime + delay;
-      const osc = c.createOscillator();
-      const gain = c.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t);
-
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(peak, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-
-      osc.connect(gain);
-      gain.connect(c.destination);
-      osc.start(t);
-      osc.stop(t + duration + 0.02);
-    }
-
-    function click() {
-      tone(540, 0.045, 'triangle', 0.05);
-    }
-
-    // Som de dado girando + "toc" final
-    function diceSpin() {
-      if (!enabled) return;
-      const hits = [0, 0.07, 0.14, 0.22, 0.31, 0.41, 0.52, 0.64];
-      hits.forEach((d, i) => {
-        const freq = 180 + ((i * 47) % 190);
-        tone(freq, 0.045, 'square', 0.022, d);
-      });
-      tone(660, 0.14, 'triangle', 0.06, 0.76);
-    }
-
-    function startBgm() {
-      if (!enabled || bgmTimer) return;
-      ensureContext();
-      bgmTimer = setInterval(() => {
-        if (!enabled || document.hidden) return;
-        const freq = notes[step % notes.length];
-        tone(freq, 0.24, 'sine', 0.02);
-        step += 1;
-      }, 450);
-    }
-
-    function stopBgm() {
-      if (bgmTimer) {
-        clearInterval(bgmTimer);
-        bgmTimer = null;
+    window.IntroAudio = (() => {
+      let ctx = null;
+      let enabled = true;
+      let bgmTimer = null;
+      let step = 0;
+      let pendingSpin = false;
+  
+      try {
+        const saved = localStorage.getItem('arneiroz_audio_enabled');
+        if (saved === '0') enabled = false;
+      } catch (_) {}
+  
+      // Melodia curta retrô para acompanhar a abertura e a trilha
+      const melody = [
+        { f: 261.63, d: 0.20 }, { f: 329.63, d: 0.20 }, { f: 392.00, d: 0.20 }, { f: 523.25, d: 0.28 },
+        { f: 392.00, d: 0.20 }, { f: 349.23, d: 0.20 }, { f: 440.00, d: 0.20 }, { f: 392.00, d: 0.30 }
+      ];
+  
+      function getCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) ctx = new AudioCtx();
+        return ctx;
       }
-    }
-
-    function toggle() {
-      enabled = !enabled;
-      try { localStorage.setItem('arneiroz_audio_enabled', enabled ? '1' : '0'); } catch (_) {}
-      if (!enabled) stopBgm();
-      else {
-        startBgm();
-        click();
+  
+      async function unlock() {
+        if (!enabled) return null;
+        const c = getCtx();
+        if (!c) return null;
+        if (c.state === 'suspended') {
+          try { await c.resume(); } catch (_) {}
+        }
+        if (c.state === 'running' && pendingSpin) {
+          pendingSpin = false;
+          diceSpinNow();
+        }
+        return c;
       }
-      syncBtn();
+  
+      function tone(freq, duration = 0.08, type = 'triangle', peak = 0.05, delay = 0) {
+        if (!enabled) return;
+        const c = getCtx();
+        if (!c || c.state !== 'running') return;
+  
+        const t = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+  
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(peak, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + duration + 0.03);
+      }
+  
+      function diceSpinNow() {
+        const hits = [0, 0.07, 0.14, 0.22, 0.31, 0.41, 0.52, 0.64, 0.77];
+        hits.forEach((d, i) => {
+          const freq = 175 + ((i * 59) % 230);
+          tone(freq, 0.05, 'square', 0.035, d);
+        });
+        // "Toc" final quando o dado assenta
+        tone(523.25, 0.10, 'triangle', 0.07, 0.92);
+        tone(659.25, 0.18, 'triangle', 0.07, 1.02);
+      }
+  
+      async function diceSpin() {
+        if (!enabled) return;
+        const c = getCtx();
+        if (!c || c.state !== 'running') {
+          pendingSpin = true;
+          await unlock();
+          return;
+        }
+        diceSpinNow();
+      }
+  
+      function startBgm() {
+        if (!enabled || bgmTimer) return;
+        bgmTimer = setInterval(() => {
+          if (!enabled || document.hidden) return;
+          const c = getCtx();
+          if (!c || c.state !== 'running') return;
+          const note = melody[step % melody.length];
+          tone(note.f, note.d, 'sine', 0.032);
+          step += 1;
+        }, 360);
+      }
+  
+      function stopBgm() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+  
+      function setEnabled(next) {
+        enabled = Boolean(next);
+        try { localStorage.setItem('arneiroz_audio_enabled', enabled ? '1' : '0'); } catch (_) {}
+        if (!enabled) {
+          pendingSpin = false;
+          stopBgm();
+        } else {
+          unlock().then(() => startBgm());
+        }
+        syncBtn();
+      }
+  
+      function toggle() {
+        setEnabled(!enabled);
+        if (enabled) tone(540, 0.05, 'triangle', 0.05);
+      }
+  
+      function syncBtn() {
+        const btn = document.getElementById('introAudioBtn');
+        if (btn) btn.textContent = enabled ? '🔊 Som' : '🔇 Mudo';
+      }
+  
+      return { unlock, diceSpin, startBgm, stopBgm, setEnabled, toggle, syncBtn, isEnabled: () => enabled };
+    })();
+  
+    // Desbloqueia no primeiro gesto real do usuário (obrigatório em Chrome/Safari/Mobile)
+    document.addEventListener('pointerdown', () => {
+      if (!window.IntroAudio || !window.IntroAudio.isEnabled()) return;
+      window.IntroAudio.unlock().then(() => window.IntroAudio.startBgm());
+    }, { passive: true });
+  
+    // Controle da abertura com dado 3D -> título -> landing page
+    let introTimers = [];
+  
+    function clearIntroTimers() {
+      introTimers.forEach(id => clearTimeout(id));
+      introTimers = [];
     }
-
-    function syncBtn() {
-      const btn = document.getElementById('introAudioBtn');
-      if (btn) btn.textContent = enabled ? '🔊 Som' : '🔇 Mudo';
+  
+    function fecharIntro() {
+      clearIntroTimers();
+      const overlay = document.getElementById('intro-overlay');
+      if (overlay) overlay.classList.add('hide');
+      document.body.style.overflowY = '';
     }
-
-    return { click, diceSpin, startBgm, stopBgm, toggle, syncBtn, isEnabled: () => enabled };
-  })();
-
-  function toggleIntroAudio() {
-    IntroAudio.toggle();
-  }
-
-  // Desbloqueia áudio no primeiro toque/clique e toca som nos botões
-  document.addEventListener('pointerdown', (e) => {
-    if (IntroAudio.isEnabled()) IntroAudio.startBgm();
-    if (e.target.closest('button, a')) IntroAudio.click();
-  }, { passive: true });
-
-  window.addEventListener('DOMContentLoaded', () => {
-    IntroAudio.syncBtn();
-    // Tenta tocar o giro do dado na abertura (se o navegador permitir autoplay)
-    setTimeout(() => IntroAudio.diceSpin(), 120);
-  });
-</script>
+  
+    async function runIntroSequence() {
+      clearIntroTimers();
+      const overlay = document.getElementById('intro-overlay');
+      const cube = document.getElementById('introDiceCube');
+      const title = document.getElementById('intro-title');
+      if (!overlay || !cube || !title) return;
+  
+      title.classList.remove('show');
+      overlay.classList.remove('hide');
+      document.body.style.overflowY = 'hidden';
+  
+      cube.style.animation = 'none';
+      void cube.offsetWidth;
+      cube.style.animation = 'rollDiceIntro 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+  
+      if (window.IntroAudio) {
+        window.IntroAudio.startBgm();
+        await window.IntroAudio.diceSpin();
+      }
+  
+      introTimers.push(setTimeout(() => title.classList.add('show'), 1450));
+      introTimers.push(setTimeout(() => fecharIntro(), 3250));
+    }
+  
+    function replayIntro() {
+      if (window.IntroAudio) {
+        window.IntroAudio.unlock().then(() => runIntroSequence());
+        return;
+      }
+      runIntroSequence();
+    }
+  
+    window.addEventListener('DOMContentLoaded', () => {
+      window.IntroAudio.syncBtn();
+      runIntroSequence();
+    });
+  </script>
 </body>
 </html>
