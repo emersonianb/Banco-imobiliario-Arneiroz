@@ -3264,7 +3264,9 @@
       if (titleEl) titleEl.textContent = t('loanModalTitle');
       const body = document.getElementById('loanModalBody');
       if (!body) return;
-      const selectablePlayers = currentRole === 'admin' ? players.filter(p => !p.bankrupt) : players.filter(p => Number(p.id) === Number(activeViewerPlayerId) && !p.bankrupt);
+      const selectablePlayers = currentRole === 'admin'
+      ? players
+      : players.filter(p => Number(p.id) === Number(activeViewerPlayerId));
       if (!selectablePlayers.length) { body.innerHTML = `<p style="font-weight:700;">${t('loanNoPlayers')}</p>`; document.getElementById('loanModal').classList.remove('hidden'); return; }
       body.innerHTML = `
         <div style="font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 12px;">${t('loanInfo')}</div>
@@ -3293,7 +3295,13 @@
       const p = players.find(pl => Number(pl.id) === pid);
       if (!p || amount <= 0) return showToast(t('toastInvalidAmt'));
       const totalWithInterest = Math.round(amount * 1.2);
-      p.money = Number(p.money) + amount; p.debt = (Number(p.debt) || 0) + totalWithInterest;
+      p.money = Number(p.money) + amount;
+      if (p.bankrupt) {
+        p.bankrupt = false;
+        p.jailTurns = 0;
+        p.inJail = false;
+      }
+      p.debt = (Number(p.debt) || 0) + totalWithInterest;
       addLog(t('logLoanTaken', { name: p.name, amount: formatMoney(amount), total: formatMoney(totalWithInterest) }));
       saveRoomState(); renderPlayers(); updateLoanInfo();
       showToast(t('toastLoanOk', { amount: formatMoney(amount) }));
