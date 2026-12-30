@@ -2155,20 +2155,46 @@
     }
 
     function saveRoomState() {
-      try {
-        if (!roomCode || !players.length) return;
-        if (!isApplyingRemote) stateVersion = Math.max(Date.now(), stateVersion + 1);
-        const payload = {
-          roomCode, stateVersion, players, ownership: normalizeOwnership(ownership),
-          currentPlayerIndex, hasRolledThisTurn, digitalMoney, manualDiceMode,
-          gameMode, winMode, winTimerMinutes, gameEndsAt,
-          currentRole, activeViewerPlayerId, screenMode: 'board', lastDie1, lastDie2,
-          lastDiceEvent, sharedChanceCard, sharedActionEvent, sharedDismissEventId, chanceDeckIds, logs, updatedAt: Date.now()
+  try {
+    if (!roomCode || !players.length) return;
+    if (!isApplyingRemote) stateVersion = Math.max(Date.now(), stateVersion + 1);
+
+    const sharedPayload = {
+          roomCode,
+          stateVersion,
+          players,
+          ownership: normalizeOwnership(ownership),
+          currentPlayerIndex,
+          hasRolledThisTurn,
+          digitalMoney,
+          manualDiceMode,
+          gameMode,
+          winMode,
+          winTimerMinutes,
+          gameEndsAt,
+          lastDie1,
+          lastDie2,
+          lastDiceEvent,
+          sharedChanceCard,
+          sharedActionEvent,
+          sharedDismissEventId,
+          chanceDeckIds,
+          logs,
+          updatedAt: Date.now()
         };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        localStorage.setItem(STORAGE_KEY + '_' + roomCode.toUpperCase(), JSON.stringify(payload));
+    
+        const localPayload = {
+          ...sharedPayload,
+          currentRole,
+          activeViewerPlayerId,
+          screenMode: 'board'
+        };
+    
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(localPayload));
+        localStorage.setItem(STORAGE_KEY + '_' + roomCode.toUpperCase(), JSON.stringify(localPayload));
+    
         if (!isApplyingRemote && cloudReady && window.__arneirozCloud) {
-          window.__arneirozCloud.saveRoom(roomCode.toUpperCase(), payload);
+          window.__arneirozCloud.saveRoom(roomCode.toUpperCase(), sharedPayload);
         }
       } catch (e) {}
     }
@@ -3630,7 +3656,10 @@
 
         window.__arneirozCloud = {
           async fetchRoom(code) { if (!auth.currentUser) return null; const snap = await getDoc(roomRef(code)); return snap.exists() ? snap.data() : null; },
-          async saveRoom(code, payload) { if (!auth.currentUser) return; await setDoc(roomRef(code), payload); },
+          async saveRoom(code, payload) {
+            if (!auth.currentUser) return;
+            await setDoc(roomRef(code), payload, { merge: true });
+          },
           subscribeRoom(code, onUpdate) {
             if (!auth.currentUser) return null;
             return onSnapshot(roomRef(code), (snap) => { if (snap.exists()) onUpdate(snap.data()); }, (err) => console.error('Erro na sincronização:', err));
