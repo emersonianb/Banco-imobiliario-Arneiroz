@@ -1071,6 +1071,65 @@
     body.board-fullscreen .board-grid { width: 100%; height: 100%; max-height: none; }
     .exit-fullscreen-btn { position: fixed; top: 12px; right: 12px; z-index: 90; display: none; }
     body.board-fullscreen .exit-fullscreen-btn { display: inline-flex; }
+
+    /* PÓDIO DO RANKING */
+    .ranking-podium {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: end;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .podium-avatar {
+      width: 58px;
+      height: 62px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .podium-avatar img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0px 3px 3px rgba(30, 27, 24, 0.45));
+    }
+    .podium-name {
+      font-weight: 700;
+      font-size: 0.82rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .podium-worth {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .podium-block {
+      width: 100%;
+      border: 2.5px solid var(--border);
+      border-radius: 12px 12px 6px 6px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #1E1B18;
+      padding: 6px 4px;
+    }
+    .podium-1 .podium-block { background: #F6C945; height: 82px; font-size: 1.4rem; }
+    .podium-2 .podium-block { background: #DCE2E6; height: 62px; font-size: 1.2rem; }
+    .podium-3 .podium-block { background: #E8A672; height: 48px; font-size: 1.1rem; }
   </style>
 </head>
 <body>
@@ -2951,15 +3010,102 @@
       saveRoomState(); renderPlayers();
     }
 
-    function getPlayerNetWorth(player) {
-      let total = Math.max(0, Number(player.money) || 0) - (Number(player.debt) || 0);
+    function getPlayerAssetsBreakdown(player) {
+      const cash = Math.max(0, Number(player.money) || 0);
+      const debt = Number(player.debt) || 0;
+      let propsValue = 0;
+      let buildingsValue = 0;
+      let propCount = 0;
+    
       BOARD_SPACES.forEach(s => {
-        const own = ownership[s.id];
+        const own = ownership[s.id] || ownership[String(s.id)];
         if (s.type === 'prop' && own && Number(own.ownerId) === Number(player.id)) {
-          total += (Number(s.price) || 0) + (Number(own.level) || 0) * (Number(s.buildCost) || 0);
+          propCount++;
+          propsValue += Number(s.price) || 0;
+          buildingsValue += (Number(own.level) || 0) * (Number(s.buildCost) || 0);
         }
       });
-      return total;
+    
+      const patrimoine = propsValue + buildingsValue;
+      const total = cash + patrimoine - debt;
+      return { cash, debt, propsValue, buildingsValue, patrimoine, propCount, total };
+    }
+    
+    function getPlayerNetWorth(player) {
+      return getPlayerAssetsBreakdown(player).total;
+    }
+    
+    function openRankingModal() {
+      const ranked = [...players].sort((a, b) => {
+        if (a.bankrupt !== b.bankrupt) return a.bankrupt ? 1 : -1;
+        const ba = getPlayerAssetsBreakdown(a);
+        const bb = getPlayerAssetsBreakdown(b);
+        if (bb.total !== ba.total) return bb.total - ba.total;
+        return bb.propCount - ba.propCount;
+      });
+    
+      const medals = ['🥇', '🥈', '🥉'];
+    
+      // Monta o pódio na ordem visual: 2º | 1º | 3º
+      const top3 = ranked.filter(p => !p.bankrupt).slice(0, 3);
+      const podiumOrder = [
+        { rank: 2, player: top3[1], cls: 'podium-2', medal: '🥈' },
+        { rank: 1, player: top3[0], cls: 'podium-1', medal: '🥇' },
+        { rank: 3, player: top3[2], cls: 'podium-3', medal: '🥉' }
+      ];
+    
+      const podiumHtml = top3.length ? `
+        <div class="ranking-podium">
+          ${podiumOrder.map(slot => {
+            if (!slot.player) return `<div></div>`;
+            const b = getPlayerAssetsBreakdown(slot.player);
+            return `
+              <div class="podium-slot ${slot.cls}">
+                <div class="podium-avatar">${renderStandeeAvatar(slot.player, 'sidebar')}</div>
+                <div class="podium-name">${slot.player.name}</div>
+                <div class="podium-worth">${formatMoney(b.total)}</div>
+                <div class="podium-block">
+                  <span>${slot.medal}</span>
+                  <span style="font-size: 0.72rem;">${slot.rank}º</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+    
+      const rows = ranked.map((p, idx) => {
+        const b = getPlayerAssetsBreakdown(p);
+        const detailText = p.bankrupt
+          ? 'Faliu / Eliminado'
+          : `Caixa: ${formatMoney(b.cash)} • Bairros (${b.propCount}): ${formatMoney(b.propsValue)} • Construções: ${formatMoney(b.buildingsValue)}${b.debt > 0 ? ` • Dívida: -${formatMoney(b.debt)}` : ''}`;
+    
+        return `
+          <div class="player-row ${idx === 0 && !p.bankrupt ? 'is-active' : ''}" style="margin-bottom: 6px; ${p.bankrupt ? 'opacity: 0.55;' : ''}">
+            <div class="flex-row" style="min-width: 0;">
+              <span style="font-size: 1.2rem; width: 26px; text-align: center; flex-shrink: 0;">${p.bankrupt ? '💀' : (medals[idx] || (idx + 1) + 'º')}</span>
+              <button type="button" class="avatar-standee-btn is-sm" onclick="closeModal('actionModal'); openAvatarModal(${p.id});" title="Ver avatar de ${p.name}">
+                ${renderStandeeAvatar(p, 'sidebar')}
+              </button>
+              <div style="min-width: 0;">
+                <div style="font-weight: 700;">${p.name}</div>
+                <div style="font-size: 0.69rem; font-weight: 600; color: var(--ink-muted); line-height: 1.3;">${detailText}</div>
+              </div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <div style="font-weight: 700; font-size: 0.9rem;">${p.bankrupt ? '—' : formatMoney(b.total)}</div>
+              ${!p.bankrupt ? `<div style="font-size: 0.64rem; color: var(--ink-muted);">Patrimônio total</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    
+      showActionModal(
+        t('rankingTitle'),
+        `<div style="margin-bottom: 6px; font-size: 0.78rem; color: var(--ink-muted);">${t('rankingSub')}</div>${podiumHtml}${rows}`,
+        `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">${t('keepPlaying')}</button><button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`
+      );
+      bindAvatarFallbacks(document.getElementById('actionModalBody'));
     }
 
     function checkBankruptcyAndWinner() {
@@ -2991,27 +3137,6 @@
           `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">Fechar</button><button class="cozy-btn btn-sage" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`
         );
       }
-    }
-
-    function openRankingModal() {
-      const ranked = [...players].sort((a, b) => (a.bankrupt !== b.bankrupt ? (a.bankrupt ? 1 : -1) : getPlayerNetWorth(b) - getPlayerNetWorth(a)));
-      const medals = ['🥇', '🥈', '🥉'];
-      const rows = ranked.map((p, idx) => `
-        <div class="player-row ${idx === 0 && !p.bankrupt ? 'is-active' : ''}" style="margin-bottom: 6px; ${p.bankrupt ? 'opacity: 0.55;' : ''}">
-          <div class="flex-row">
-            <span style="font-size: 1.2rem; width: 24px; text-align: center;">${p.bankrupt ? '💀' : (medals[idx] || (idx + 1) + 'º')}</span>
-            <button type="button" class="avatar-standee-btn is-sm" onclick="closeModal('actionModal'); openAvatarModal(${p.id});" title="Ver avatar de ${p.name}">
-              ${renderStandeeAvatar(p, 'sidebar')}
-            </button>
-            <div>
-              <div style="font-weight: 700;">${p.name}</div>
-              <div style="font-size: 0.7rem; font-weight: 600; color: var(--ink-muted);">${p.bankrupt ? 'Faliu / Eliminado' : `Caixa: ${formatMoney(p.money)}`}</div>
-            </div>
-          </div>
-          <div style="font-weight: 700; font-size: 0.9rem;">${p.bankrupt ? '—' : formatMoney(getPlayerNetWorth(p))}</div>
-        </div>
-      `).join('');
-      showActionModal(t('rankingTitle'), `<div style="margin-bottom: 8px; font-size: 0.78rem; color: var(--ink-muted);">${t('rankingSub')}</div>${rows}`, `<button class="cozy-btn btn-cream" onclick="closeModal('actionModal')">${t('keepPlaying')}</button><button class="cozy-btn btn-butter" onclick="closeModal('actionModal'); openSetupModal();">${t('newGame')}</button>`);
     }
 
     function showActionModal(title, htmlBody, buttonsHtml = '') {
